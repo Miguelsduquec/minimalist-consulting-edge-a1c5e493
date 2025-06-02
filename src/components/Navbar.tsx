@@ -18,7 +18,7 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <div className="flex-shrink-0">
-            <h1 className="text-2xl font-bold text-gray-900">ConsultPro</h1>
+            <h1 className="text-2xl font-bold text-gray-900">PowerPlatform Pro</h1>
           </div>
           
           {/* Desktop Navigation */}
@@ -39,7 +39,7 @@ const Navbar = () => {
           {/* CTA Button */}
           <div className="hidden md:block">
             <Button className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2">
-              Get Started
+              Free Consultation
             </Button>
           </div>
 
@@ -70,7 +70,7 @@ const Navbar = () => {
               ))}
               <div className="pt-4">
                 <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white">
-                  Get Started
+                  Free Consultation
                 </Button>
               </div>
             </div>

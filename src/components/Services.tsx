@@ -7,24 +7,24 @@ import { ArrowRight } from 'lucide-react';
 const Services = () => {
   const services = [
     {
-      title: "Strategic Planning",
-      description: "Develop comprehensive strategies that align with your business goals and market opportunities.",
-      features: ["Market Analysis", "Competitive Intelligence", "Growth Roadmaps", "Risk Assessment"]
+      title: "Power Platform Consulting",
+      description: "Comprehensive Microsoft Power Platform solutions to automate and optimize your business processes.",
+      features: ["Power Automate Workflows", "Custom Power Apps", "Power BI Dashboards", "Power Virtual Agents"]
     },
     {
-      title: "Digital Transformation",
-      description: "Modernize your operations with cutting-edge technology solutions and digital workflows.",
-      features: ["Process Automation", "Cloud Migration", "Data Analytics", "Tech Stack Optimization"]
+      title: "Dynamics 365 Consulting",
+      description: "Transform your customer relationships and business operations with tailored Dynamics 365 solutions.",
+      features: ["Sales & Customer Service", "Business Central ERP", "CRM Optimization", "Process Automation"]
     },
     {
-      title: "Operational Excellence",
-      description: "Streamline processes, reduce costs, and improve efficiency across your organization.",
-      features: ["Process Optimization", "Quality Management", "Supply Chain", "Performance Metrics"]
+      title: "AI Integration",
+      description: "Leverage AI Builder and Azure services to incorporate intelligent capabilities into your workflows.",
+      features: ["Form Processing", "Predictive Analytics", "AI-Powered Chatbots", "Document Intelligence"]
     },
     {
-      title: "Change Management",
-      description: "Guide your team through organizational changes with structured methodologies.",
-      features: ["Leadership Coaching", "Team Training", "Communication Strategy", "Culture Development"]
+      title: "Center of Excellence (CoE)",
+      description: "Establish governance frameworks and best practices for sustainable Power Platform adoption.",
+      features: ["Governance Framework", "Best Practices", "Training Programs", "Compliance Management"]
     }
   ];
 
@@ -33,10 +33,10 @@ const Services = () => {
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            Our Consulting Services
+            Our Specialized Services
           </h2>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Comprehensive solutions tailored to your business needs and industry challenges
+            Expert Power Platform and Dynamics 365 consulting tailored to your industry needs
           </p>
         </div>
 
@@ -71,7 +71,7 @@ const Services = () => {
 
         <div className="text-center">
           <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4">
-            Schedule a Consultation
+            Schedule a Free Consultation
           </Button>
         </div>
       </div>

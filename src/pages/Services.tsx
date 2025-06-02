@@ -7,78 +7,78 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { ArrowRight } from 'lucide-react';
 
 const Services = () => {
+  const servicePackages = [
+    {
+      title: "Starter Package",
+      description: "Perfect for small automation projects and getting started with Power Platform.",
+      details: [
+        "Assessment of current processes",
+        "Single automated workflow implementation",
+        "Basic Power Apps solution",
+        "Documentation and training",
+        "1-week delivery timeline"
+      ],
+      price: "€1,000",
+      duration: "1 week"
+    },
+    {
+      title: "Professional Package",
+      description: "Comprehensive solution for medium-scale automation and integration needs.",
+      details: [
+        "Multiple workflow automation",
+        "Custom Power Apps development",
+        "Power BI dashboard creation",
+        "Integration with existing systems",
+        "Training and documentation"
+      ],
+      price: "€4,000",
+      duration: "1 month"
+    },
+    {
+      title: "Enterprise Package",
+      description: "Complete automation strategy with AI integration and governance framework.",
+      details: [
+        "Comprehensive automation strategy",
+        "Center of Excellence setup",
+        "AI integration with AI Builder",
+        "Governance framework implementation",
+        "Ongoing support and optimization"
+      ],
+      price: "€12,000",
+      duration: "3 months"
+    }
+  ];
+
   const services = [
     {
-      title: "Strategic Planning & Advisory",
-      description: "Comprehensive strategic planning services to position your business for long-term success.",
-      details: [
-        "Market analysis and competitive intelligence",
-        "Business model optimization",
-        "Growth strategy development",
-        "Risk assessment and mitigation",
-        "Strategic roadmap creation"
-      ],
-      price: "Starting at $5,000"
+      title: "Power Platform Consulting",
+      description: "End-to-end Power Platform solutions to streamline your business processes.",
+      features: [
+        "Power Automate: Automated workflows and process optimization",
+        "Power Apps: Custom business applications",
+        "Power BI: Interactive dashboards and analytics",
+        "Power Virtual Agents: AI-powered chatbots"
+      ]
     },
     {
-      title: "Digital Transformation",
-      description: "Modernize your operations with cutting-edge technology solutions and digital workflows.",
-      details: [
-        "Digital strategy development",
-        "Process automation implementation",
-        "Cloud migration services",
-        "Data analytics and insights",
-        "Technology stack optimization"
-      ],
-      price: "Starting at $10,000"
+      title: "Dynamics 365 Implementation",
+      description: "Transform your customer relationships and business operations.",
+      features: [
+        "Sales & Customer Service optimization",
+        "Business Central ERP implementation",
+        "CRM customization and integration",
+        "Data migration and training"
+      ]
     },
     {
-      title: "Operational Excellence",
-      description: "Streamline processes, reduce costs, and improve efficiency across your organization.",
-      details: [
-        "Process optimization and reengineering",
-        "Quality management systems",
-        "Supply chain optimization",
-        "Performance measurement frameworks",
-        "Lean methodology implementation"
-      ],
-      price: "Starting at $7,500"
-    },
-    {
-      title: "Change Management",
-      description: "Guide your organization through transformational changes with proven methodologies.",
-      details: [
-        "Change readiness assessment",
-        "Leadership coaching and development",
-        "Employee training programs",
-        "Communication strategy",
-        "Culture transformation"
-      ],
-      price: "Starting at $6,000"
-    },
-    {
-      title: "Management Consulting",
-      description: "Executive-level consulting to address complex business challenges and opportunities.",
-      details: [
-        "Executive coaching",
-        "Board advisory services",
-        "Merger and acquisition support",
-        "Crisis management",
-        "Performance improvement"
-      ],
-      price: "Starting at $15,000"
-    },
-    {
-      title: "Industry-Specific Solutions",
-      description: "Specialized consulting services tailored to your industry's unique challenges.",
-      details: [
-        "Healthcare optimization",
-        "Financial services compliance",
-        "Manufacturing efficiency",
-        "Retail digital transformation",
-        "Technology sector scaling"
-      ],
-      price: "Custom pricing"
+      title: "AI Integration Services",
+      description: "Leverage artificial intelligence to enhance your business processes.",
+      features: [
+        "AI Builder implementation",
+        "Form processing automation",
+        "Predictive analytics solutions",
+        "Document intelligence integration"
+      ]
     }
   ];
 
@@ -90,49 +90,59 @@ const Services = () => {
       <section className="pt-24 pb-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 to-white">
         <div className="max-w-7xl mx-auto text-center">
           <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-            Our Consulting Services
+            Power Platform & Dynamics 365 Services
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
-            Comprehensive business solutions designed to drive growth, efficiency, 
-            and sustainable success for your organization.
+            Specialized consulting services for businesses with €10M+ revenue. 
+            Expert automation solutions for Insurance, Finance, Healthcare, and Manufacturing sectors.
           </p>
           <Button className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4">
-            Schedule Consultation
+            Get Free Consultation
             <ArrowRight className="ml-2 h-5 w-5" />
           </Button>
         </div>
       </section>
 
-      {/* Services Grid */}
+      {/* Service Packages */}
       <section className="py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-            {services.map((service, index) => (
-              <Card key={index} className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-1 bg-white border-0 shadow-lg">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Service Packages
+            </h2>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              Choose the package that best fits your automation needs and business goals
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+            {servicePackages.map((pkg, index) => (
+              <Card key={index} className={`group hover:shadow-xl transition-all duration-300 hover:-translate-y-1 bg-white border-0 shadow-lg ${index === 1 ? 'ring-2 ring-blue-600' : ''}`}>
                 <CardHeader>
                   <CardTitle className="text-2xl font-bold text-gray-900 group-hover:text-blue-600 transition-colors">
-                    {service.title}
+                    {pkg.title}
                   </CardTitle>
                   <CardDescription className="text-gray-600 text-lg">
-                    {service.description}
+                    {pkg.description}
                   </CardDescription>
+                  <div className="pt-4">
+                    <span className="text-3xl font-bold text-blue-600">{pkg.price}</span>
+                    <span className="text-gray-500 ml-2">/ {pkg.duration}</span>
+                  </div>
                 </CardHeader>
                 <CardContent>
                   <ul className="space-y-3 mb-6">
-                    {service.details.map((detail, detailIndex) => (
+                    {pkg.details.map((detail, detailIndex) => (
                       <li key={detailIndex} className="flex items-start text-gray-600">
                         <div className="w-2 h-2 bg-blue-600 rounded-full mr-3 mt-2 flex-shrink-0"></div>
                         {detail}
                       </li>
                     ))}
                   </ul>
-                  <div className="flex justify-between items-center">
-                    <span className="text-lg font-semibold text-blue-600">{service.price}</span>
-                    <Button variant="outline" className="group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-600 transition-all">
-                      Learn More
-                      <ArrowRight className="ml-2 h-4 w-4" />
-                    </Button>
-                  </div>
+                  <Button className={`w-full ${index === 1 ? 'bg-blue-600 hover:bg-blue-700 text-white' : 'variant="outline" border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white'} transition-all`}>
+                    Choose Package
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Button>
                 </CardContent>
               </Card>
             ))}
@@ -140,38 +150,96 @@ const Services = () => {
         </div>
       </section>
 
-      {/* Process Section */}
+      {/* Detailed Services */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Our Proven Process
+              Specialized Consulting Areas
             </h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              A systematic approach that ensures successful outcomes for every project
+              Deep expertise in Microsoft technologies tailored to your industry
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
-            {[
-              { step: "01", title: "Discovery", description: "Understand your challenges and objectives" },
-              { step: "02", title: "Strategy", description: "Develop customized solutions and roadmaps" },
-              { step: "03", title: "Implementation", description: "Execute the plan with your team" },
-              { step: "04", title: "Optimization", description: "Monitor, measure, and refine results" }
-            ].map((phase, index) => (
-              <div key={index} className="text-center">
-                <div className="text-4xl font-bold text-blue-600 mb-4">{phase.step}</div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">{phase.title}</h3>
-                <p className="text-gray-600">{phase.description}</p>
-              </div>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+            {services.map((service, index) => (
+              <Card key={index} className="bg-white border-0 shadow-md hover:shadow-lg transition-shadow">
+                <CardHeader>
+                  <CardTitle className="text-xl font-bold text-gray-900">
+                    {service.title}
+                  </CardTitle>
+                  <CardDescription className="text-gray-600">
+                    {service.description}
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-3">
+                    {service.features.map((feature, featureIndex) => (
+                      <li key={featureIndex} className="flex items-start text-gray-600 text-sm">
+                        <div className="w-2 h-2 bg-blue-600 rounded-full mr-3 mt-2 flex-shrink-0"></div>
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
             ))}
           </div>
 
           <div className="text-center">
             <Button className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4">
-              Start Your Project Today
+              Discuss Your Requirements
             </Button>
           </div>
+        </div>
+      </section>
+
+      {/* Pricing Information */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto text-center">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-8">
+            Flexible Pricing Options
+          </h2>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12 max-w-4xl mx-auto">
+            <Card className="bg-blue-50 border-blue-200">
+              <CardHeader>
+                <CardTitle className="text-xl font-bold text-gray-900">Hourly Consulting</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-3xl font-bold text-blue-600 mb-4">€80 - €120</div>
+                <p className="text-gray-600 mb-4">Per hour, depending on service complexity</p>
+                <ul className="text-sm text-gray-600 space-y-2">
+                  <li>• Flexible engagement model</li>
+                  <li>• Perfect for specific tasks</li>
+                  <li>• No long-term commitment</li>
+                </ul>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-gray-50 border-gray-200">
+              <CardHeader>
+                <CardTitle className="text-xl font-bold text-gray-900">Retainer Support</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-lg font-bold text-gray-900 mb-4">
+                  Basic: €1,000/month<br/>
+                  Premium: €2,500/month
+                </div>
+                <ul className="text-sm text-gray-600 space-y-2">
+                  <li>• 10-30 hours included</li>
+                  <li>• Priority response time</li>
+                  <li>• Dedicated resources</li>
+                </ul>
+              </CardContent>
+            </Card>
+          </div>
+
+          <Button className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4">
+            Get Custom Quote
+            <ArrowRight className="ml-2 h-5 w-5" />
+          </Button>
         </div>
       </section>
 

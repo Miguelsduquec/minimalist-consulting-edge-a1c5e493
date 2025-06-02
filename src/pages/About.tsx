@@ -7,26 +7,21 @@ import { Card, CardContent } from '@/components/ui/card';
 import { ArrowRight } from 'lucide-react';
 
 const About = () => {
-  const team = [
+  const expertise = [
     {
-      name: "Sarah Johnson",
-      role: "Senior Partner",
-      experience: "15+ years in strategic consulting"
+      area: "Telecommunications",
+      duration: "2 years in Germany",
+      description: "Strong foundation in enterprise communications"
     },
     {
-      name: "Michael Chen",
-      role: "Digital Transformation Lead", 
-      experience: "12+ years in technology consulting"
+      area: "RPA Development", 
+      duration: "2 years with UiPath",
+      description: "Process automation and workflow optimization"
     },
     {
-      name: "Emily Rodriguez",
-      role: "Operations Director",
-      experience: "10+ years in process optimization"
-    },
-    {
-      name: "David Kim",
-      role: "Change Management Expert",
-      experience: "8+ years in organizational development"
+      area: "Power Platform",
+      duration: "3 years specialization",
+      description: "Microsoft Power Platform and Azure services expert"
     }
   ];
 
@@ -38,11 +33,12 @@ const About = () => {
       <section className="pt-24 pb-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 to-white">
         <div className="max-w-7xl mx-auto text-center">
           <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-            About ConsultPro
+            About Miguel
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
-            We're a team of experienced consultants passionate about helping businesses 
-            achieve sustainable growth and operational excellence.
+            Electrical Engineer with specialized expertise in Microsoft Power Platform, 
+            Dynamics 365, and AI integration. Passionate about automating business processes 
+            and empowering organizations through technology.
           </p>
           <Button className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4">
             Schedule a Meeting
@@ -51,54 +47,59 @@ const About = () => {
         </div>
       </section>
 
-      {/* Mission Section */}
+      {/* Background & Vision */}
       <section className="py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-                Our Mission
+                Vision & Mission
               </h2>
-              <p className="text-lg text-gray-600 mb-6 leading-relaxed">
-                To empower businesses with innovative strategies and practical solutions 
-                that drive measurable results. We believe in building long-term partnerships 
-                with our clients, understanding their unique challenges, and delivering 
-                customized solutions that create lasting value.
-              </p>
-              <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-                Our approach combines deep industry expertise with cutting-edge methodologies 
-                to ensure your business stays ahead of the competition in today's rapidly 
-                evolving marketplace.
-              </p>
+              <div className="mb-8">
+                <h3 className="text-xl font-semibold text-blue-600 mb-4">Vision</h3>
+                <p className="text-lg text-gray-600 mb-6 leading-relaxed">
+                  To empower businesses by automating processes and integrating AI solutions, 
+                  enhancing efficiency and innovation across all sectors.
+                </p>
+              </div>
+              <div className="mb-8">
+                <h3 className="text-xl font-semibold text-blue-600 mb-4">Mission</h3>
+                <p className="text-lg text-gray-600 mb-8 leading-relaxed">
+                  To provide expert consulting services in Power Platform and Dynamics 365, 
+                  delivering tailored automation and AI integration solutions to B2B clients 
+                  with revenues exceeding €10 million.
+                </p>
+              </div>
               <Button variant="outline" className="border-blue-600 text-blue-600 hover:bg-blue-50">
-                Learn About Our Process
+                View My Services
               </Button>
             </div>
-            <div className="bg-gray-200 h-96 rounded-lg"></div>
+            <div className="bg-gray-200 h-96 rounded-lg flex items-center justify-center">
+              <p className="text-gray-600">Professional Profile Image</p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Team Section */}
+      {/* Experience Timeline */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Meet Our Team
+              Professional Experience
             </h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Experienced professionals dedicated to your success
+              A proven track record in automation, development, and Microsoft technologies
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
-            {team.map((member, index) => (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            {expertise.map((item, index) => (
               <Card key={index} className="text-center bg-white border-0 shadow-md hover:shadow-lg transition-shadow">
                 <CardContent className="p-6">
-                  <div className="w-24 h-24 bg-gray-300 rounded-full mx-auto mb-4"></div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">{member.name}</h3>
-                  <p className="text-blue-600 font-medium mb-2">{member.role}</p>
-                  <p className="text-gray-600 text-sm">{member.experience}</p>
+                  <h3 className="text-xl font-semibold text-gray-900 mb-2">{item.area}</h3>
+                  <p className="text-blue-600 font-medium mb-4">{item.duration}</p>
+                  <p className="text-gray-600 text-sm leading-relaxed">{item.description}</p>
                 </CardContent>
               </Card>
             ))}
@@ -106,45 +107,48 @@ const About = () => {
 
           <div className="text-center">
             <Button className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4">
-              Join Our Team
+              Start Your Project
             </Button>
           </div>
         </div>
       </section>
 
-      {/* Values Section */}
+      {/* Skills & Technologies */}
       <section className="py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-12">
-            Our Values
+            Technical Expertise
           </h2>
           
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
             <div className="p-6">
-              <h3 className="text-xl font-semibold text-gray-900 mb-4">Excellence</h3>
-              <p className="text-gray-600">
-                We strive for excellence in everything we do, delivering superior results 
-                that exceed client expectations.
+              <h3 className="text-xl font-semibold text-gray-900 mb-4">Power Platform</h3>
+              <p className="text-gray-600 text-sm">
+                Power Automate, Power Apps, Power BI, Power Virtual Agents
               </p>
             </div>
             <div className="p-6">
-              <h3 className="text-xl font-semibold text-gray-900 mb-4">Innovation</h3>
-              <p className="text-gray-600">
-                We embrace innovative approaches and cutting-edge solutions to solve 
-                complex business challenges.
+              <h3 className="text-xl font-semibold text-gray-900 mb-4">Dynamics 365</h3>
+              <p className="text-gray-600 text-sm">
+                Sales, Customer Service, Business Central
               </p>
             </div>
             <div className="p-6">
-              <h3 className="text-xl font-semibold text-gray-900 mb-4">Integrity</h3>
-              <p className="text-gray-600">
-                We conduct business with the highest ethical standards and complete 
-                transparency in all our relationships.
+              <h3 className="text-xl font-semibold text-gray-900 mb-4">Azure Services</h3>
+              <p className="text-gray-600 text-sm">
+                Logic Apps, Azure Functions, AI Builder
+              </p>
+            </div>
+            <div className="p-6">
+              <h3 className="text-xl font-semibold text-gray-900 mb-4">Development</h3>
+              <p className="text-gray-600 text-sm">
+                JavaScript, React, Web Development
               </p>
             </div>
           </div>
 
           <Button className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4">
-            Start Your Project
+            Discuss Your Project
             <ArrowRight className="ml-2 h-5 w-5" />
           </Button>
         </div>
