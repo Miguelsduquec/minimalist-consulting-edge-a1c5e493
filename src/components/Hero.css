@@ -78,6 +78,13 @@
   color: white;
   padding: 1rem 2rem;
   font-size: 1.125rem;
+  border: none;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background-color 0.2s;
 }
 
 .hero-button-primary:hover {
@@ -85,10 +92,14 @@
 }
 
 .hero-button-secondary {
-  border-color: #2563eb;
+  border: 2px solid #2563eb;
   color: #2563eb;
+  background: white;
   padding: 1rem 2rem;
   font-size: 1.125rem;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
 }
 
 .hero-button-secondary:hover {
@@ -97,8 +108,6 @@
 
 .hero-icon {
   margin-left: 0.5rem;
-  height: 1.25rem;
-  width: 1.25rem;
 }
 
 .hero-trust {
@@ -118,6 +127,7 @@
   align-items: center;
   gap: 2rem;
   opacity: 0.6;
+  flex-wrap: wrap;
 }
 
 .trust-badge {

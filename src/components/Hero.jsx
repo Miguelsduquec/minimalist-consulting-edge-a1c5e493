@@ -1,7 +1,5 @@
 
 import React from 'react';
-import { Button } from '@/components/ui/button';
-import { ArrowRight } from 'lucide-react';
 import './Hero.css';
 
 const Hero = () => {
@@ -19,17 +17,16 @@ const Hero = () => {
             operations with tailored automation solutions.
           </p>
           <div className="hero-buttons">
-            <Button size="lg" className="hero-button-primary">
+            <button className="hero-button-primary">
               Start Your Automation Journey
-              <ArrowRight className="hero-icon" />
-            </Button>
-            <Button variant="outline" size="lg" className="hero-button-secondary">
+              <span className="hero-icon">→</span>
+            </button>
+            <button className="hero-button-secondary">
               View Service Packages
-            </Button>
+            </button>
           </div>
         </div>
         
-        {/* Trust Indicators */}
         <div className="hero-trust">
           <p className="hero-trust-text">Specialized in Insurance, Finance, Healthcare & Manufacturing</p>
           <div className="hero-trust-badges">
