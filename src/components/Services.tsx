@@ -7,24 +7,24 @@ import { ArrowRight } from 'lucide-react';
 const Services = () => {
   const services = [
     {
-      title: "Power Platform Consulting",
-      description: "Comprehensive Microsoft Power Platform solutions to automate and optimize your business processes.",
-      features: ["Power Automate Workflows", "Custom Power Apps", "Power BI Dashboards", "Power Virtual Agents"]
+      title: "Power Platform",
+      description: "Automate workflows and build custom apps",
+      features: ["Power Automate", "Power Apps", "Power BI", "Virtual Agents"]
     },
     {
-      title: "Dynamics 365 Consulting",
-      description: "Transform your customer relationships and business operations with tailored Dynamics 365 solutions.",
-      features: ["Sales & Customer Service", "Business Central ERP", "CRM Optimization", "Process Automation"]
+      title: "Dynamics 365",
+      description: "Transform customer relationships and operations",
+      features: ["Sales & Service", "Business Central", "CRM", "Process Automation"]
     },
     {
       title: "AI Integration",
-      description: "Leverage AI Builder and Azure services to incorporate intelligent capabilities into your workflows.",
-      features: ["Form Processing", "Predictive Analytics", "AI-Powered Chatbots", "Document Intelligence"]
+      description: "Add intelligent capabilities to your workflows",
+      features: ["Form Processing", "Predictive Analytics", "Chatbots", "Document AI"]
     },
     {
-      title: "Center of Excellence (CoE)",
-      description: "Establish governance frameworks and best practices for sustainable Power Platform adoption.",
-      features: ["Governance Framework", "Best Practices", "Training Programs", "Compliance Management"]
+      title: "Center of Excellence",
+      description: "Governance and best practices framework",
+      features: ["Governance", "Best Practices", "Training", "Compliance"]
     }
   ];
 
@@ -33,10 +33,10 @@ const Services = () => {
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            Our Specialized Services
+            Our Services
           </h2>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Expert Power Platform and Dynamics 365 consulting tailored to your industry needs
+            Expert consulting tailored to your industry
           </p>
         </div>
 
@@ -71,7 +71,7 @@ const Services = () => {
 
         <div className="text-center">
           <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4">
-            Schedule a Free Consultation
+            Free Consultation
           </Button>
         </div>
       </div>
