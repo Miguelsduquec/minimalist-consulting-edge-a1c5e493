@@ -4,9 +4,9 @@ import React from 'react';
 const Stats = () => {
   const stats = [
     { value: "5+", label: "Years Experience" },
-    { value: "3", label: "Technology Platforms" },
-    { value: "B2B", label: "Specialized Focus" },
-    { value: "€10M+", label: "Client Revenue Range" }
+    { value: "100+", label: "Projects Delivered" },
+    { value: "B2B", label: "Focus" },
+    { value: "€10M+", label: "Client Revenue" }
   ];
 
   return (
@@ -14,10 +14,10 @@ const Stats = () => {
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold text-white mb-4">
-            Proven Expertise in Microsoft Technologies
+            Proven Results
           </h2>
           <p className="text-blue-100 text-lg">
-            Specializing in Power Platform, Dynamics 365, and Azure integrations
+            Microsoft Power Platform specialist
           </p>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
