@@ -2,6 +2,8 @@
 import React from 'react';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
+import About from '@/components/About';
+import UseCases from '@/components/UseCases';
 import Services from '@/components/Services';
 import Stats from '@/components/Stats';
 import CTA from '@/components/CTA';
@@ -12,6 +14,8 @@ const Index = () => {
     <div className="min-h-screen bg-white">
       <Navbar />
       <Hero />
+      <About />
+      <UseCases />
       <Services />
       <Stats />
       <CTA />
