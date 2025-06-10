@@ -2,7 +2,8 @@
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { ArrowRight, MapPin, Clock } from 'lucide-react';
+import { ArrowRight, MapPin, Clock, Award } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
 
 const About = () => {
   const timeline = [
@@ -23,6 +24,24 @@ const About = () => {
       title: "Power Platform Consultant",
       location: "Microsoft Technologies",
       description: "Leading automation projects and Center of Excellence implementations"
+    }
+  ];
+
+  const certifications = [
+    {
+      code: "AZ-900",
+      name: "Azure Fundamentals",
+      color: "bg-blue-600"
+    },
+    {
+      code: "PL-900", 
+      name: "Power Platform Fundamentals",
+      color: "bg-purple-600"
+    },
+    {
+      code: "PL-400",
+      name: "Power Platform Developer",
+      color: "bg-green-600"
     }
   ];
 
@@ -58,13 +77,29 @@ const About = () => {
             </Button>
           </div>
           
-          {/* Professional Photo */}
+          {/* Microsoft Certifications */}
           <div className="flex justify-center">
-            <div className="w-80 h-80 bg-gradient-to-br from-gray-200 to-gray-300 rounded-2xl shadow-lg flex items-center justify-center">
-              <div className="text-center text-gray-600">
-                <div className="w-20 h-20 bg-gray-400 rounded-full mx-auto mb-3"></div>
-                <p className="font-medium">Miguel Duque</p>
-                <p className="text-sm">Professional Portrait</p>
+            <div className="w-80 h-80 bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl shadow-lg flex flex-col items-center justify-center p-8">
+              <div className="text-center mb-6">
+                <Award className="w-12 h-12 text-blue-600 mx-auto mb-3" />
+                <h3 className="text-xl font-bold text-gray-900 mb-2">Microsoft Certified</h3>
+                <p className="text-gray-600 text-sm">Azure & Power Platform Expert</p>
+              </div>
+              
+              <div className="space-y-4 w-full">
+                {certifications.map((cert, index) => (
+                  <div key={index} className="bg-white rounded-lg p-4 shadow-sm border border-gray-200 hover:shadow-md transition-shadow">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <div className={`inline-flex items-center px-3 py-1 rounded-full text-white text-sm font-medium ${cert.color} mb-2`}>
+                          {cert.code}
+                        </div>
+                        <p className="text-gray-700 text-sm font-medium">{cert.name}</p>
+                      </div>
+                      <Award className="w-6 h-6 text-gray-400" />
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
