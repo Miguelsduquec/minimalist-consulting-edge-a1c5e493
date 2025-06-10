@@ -15,10 +15,10 @@ const Hero = () => {
               <span className="text-blue-600 block">Microsoft Power Platform</span>
             </h1>
             <p className="text-lg text-gray-700 mb-4 font-medium">
-              Led by Miguel Duque, Microsoft Certified Expert & Founder
+              Led by Miguel Duque, Microsoft Certified Expert & Founder of Polped
             </p>
             <p className="text-xl text-gray-600 mb-8 max-w-2xl lg:mx-0 mx-auto leading-relaxed">
-              I help mid-sized and enterprise companies streamline operations through Power Platform and Dynamics 365 solutions.
+              We help mid-sized and enterprise companies streamline operations through Power Platform and Dynamics 365 solutions.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
               <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 text-lg">
@@ -39,7 +39,7 @@ const Hero = () => {
                 <div className="text-center text-gray-600">
                   <div className="w-24 h-24 bg-gray-300 rounded-full mx-auto mb-4"></div>
                   <p className="font-medium">Miguel Duque</p>
-                  <p className="text-sm">Professional Photo</p>
+                  <p className="text-sm">Founder of Polped</p>
                 </div>
               </div>
               {/* Floating credential badge */}
