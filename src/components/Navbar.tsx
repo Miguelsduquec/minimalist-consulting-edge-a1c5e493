@@ -32,7 +32,6 @@ const Navbar = () => {
         <div className="flex justify-between items-center h-16">
           <div className="flex-shrink-0">
             <h1 className="text-xl font-bold text-gray-900">Polped</h1>
-            <p className="text-xs text-blue-600">Power Platform Consulting</p>
           </div>
           
           {/* Desktop Navigation */}
