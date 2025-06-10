@@ -79,24 +79,24 @@ const About = () => {
           
           {/* Microsoft Certifications */}
           <div className="flex justify-center">
-            <div className="w-80 h-80 bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl shadow-lg flex flex-col items-center justify-center p-8">
-              <div className="text-center mb-6">
-                <Award className="w-12 h-12 text-blue-600 mx-auto mb-3" />
-                <h3 className="text-xl font-bold text-gray-900 mb-2">Microsoft Certified</h3>
-                <p className="text-gray-600 text-sm">Azure & Power Platform Expert</p>
+            <div className="w-80 h-80 bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl shadow-lg flex flex-col items-center justify-center p-6">
+              <div className="text-center mb-4">
+                <Award className="w-10 h-10 text-blue-600 mx-auto mb-2" />
+                <h3 className="text-lg font-bold text-gray-900 mb-1">Microsoft Certified</h3>
+                <p className="text-gray-600 text-xs">Azure & Power Platform Expert</p>
               </div>
               
-              <div className="space-y-4 w-full">
+              <div className="space-y-3 w-full">
                 {certifications.map((cert, index) => (
-                  <div key={index} className="bg-white rounded-lg p-4 shadow-sm border border-gray-200 hover:shadow-md transition-shadow">
+                  <div key={index} className="bg-white rounded-lg p-3 shadow-sm border border-gray-200 hover:shadow-md transition-shadow">
                     <div className="flex items-center justify-between">
                       <div>
-                        <div className={`inline-flex items-center px-3 py-1 rounded-full text-white text-sm font-medium ${cert.color} mb-2`}>
+                        <div className={`inline-flex items-center px-2 py-1 rounded-full text-white text-xs font-medium ${cert.color} mb-1`}>
                           {cert.code}
                         </div>
-                        <p className="text-gray-700 text-sm font-medium">{cert.name}</p>
+                        <p className="text-gray-700 text-xs font-medium">{cert.name}</p>
                       </div>
-                      <Award className="w-6 h-6 text-gray-400" />
+                      <Award className="w-4 h-4 text-gray-400" />
                     </div>
                   </div>
                 ))}
