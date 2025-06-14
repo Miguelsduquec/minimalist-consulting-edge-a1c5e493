@@ -4,6 +4,13 @@ import { Button } from '@/components/ui/button';
 import { ArrowRight, Calendar } from 'lucide-react';
 
 const Hero = () => {
+  const scrollToCalendly = () => {
+    const element = document.querySelector('#calendly');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <section className="pt-24 pb-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 to-white">
       <div className="max-w-7xl mx-auto">
@@ -21,11 +28,20 @@ const Hero = () => {
               We help mid-sized and enterprise companies streamline operations through Power Platform and Dynamics 365 solutions.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-              <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 text-lg">
+              <Button 
+                size="lg" 
+                className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 text-lg"
+                onClick={scrollToCalendly}
+              >
                 <Calendar className="mr-2 h-5 w-5" />
                 Schedule Free Consultation
               </Button>
-              <Button variant="outline" size="lg" className="border-blue-600 text-blue-600 hover:bg-blue-50 px-8 py-4 text-lg">
+              <Button 
+                variant="outline" 
+                size="lg" 
+                className="border-blue-600 text-blue-600 hover:bg-blue-50 px-8 py-4 text-lg"
+                onClick={scrollToCalendly}
+              >
                 See Use Cases
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>

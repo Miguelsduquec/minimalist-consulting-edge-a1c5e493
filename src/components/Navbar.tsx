@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -21,6 +22,14 @@ const Navbar = () => {
       }
     } else {
       window.location.href = href;
+    }
+    setIsOpen(false);
+  };
+
+  const scrollToCalendly = () => {
+    const element = document.querySelector('#calendly');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
     }
     setIsOpen(false);
   };
@@ -50,7 +59,10 @@ const Navbar = () => {
 
           {/* CTA Button */}
           <div className="hidden md:block">
-            <Button className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2">
+            <Button 
+              className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2"
+              onClick={scrollToCalendly}
+            >
               Free Consultation
             </Button>
           </div>
@@ -80,7 +92,10 @@ const Navbar = () => {
                 </button>
               ))}
               <div className="pt-4">
-                <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white">
+                <Button 
+                  className="w-full bg-blue-600 hover:bg-blue-700 text-white"
+                  onClick={scrollToCalendly}
+                >
                   Free Consultation
                 </Button>
               </div>
