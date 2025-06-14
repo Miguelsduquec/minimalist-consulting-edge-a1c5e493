@@ -1,4 +1,3 @@
-
 import React from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -139,7 +138,7 @@ const Services = () => {
                       </li>
                     ))}
                   </ul>
-                  <Button className={`w-full ${index === 1 ? 'bg-blue-600 hover:bg-blue-700 text-white' : 'variant="outline" border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white'} transition-all`}>
+                  <Button className={`w-full ${index === 1 ? 'bg-blue-600 hover:bg-blue-700 text-white' : 'bg-blue-100 hover:bg-blue-200 text-blue-700 border-blue-300'} transition-all`}>
                     Choose Package
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Button>
