@@ -58,11 +58,11 @@ const Hero = () => {
           {/* Professional Photo */}
           <div className="flex justify-center lg:justify-end">
             <div className="relative">
-              <div className="w-64 h-80 rounded-2xl shadow-2xl overflow-hidden">
+              <div className="w-64 h-80 rounded-2xl shadow-2xl overflow-hidden flex items-center justify-center">
                 <img 
                   src="/lovable-uploads/47debf34-84f3-4549-9bd2-b6087b41af77.png"
                   alt="Miguel Duque - Founder of POLPED"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-center"
                 />
               </div>
               {/* Floating credential badge */}
