@@ -47,9 +47,9 @@ const Hero = () => {
                 variant="outline" 
                 size="lg" 
                 className="border-blue-600 text-blue-600 hover:bg-blue-50 px-8 py-4 text-lg"
-                onClick={scrollToUseCases}
+                onClick={scrollToCalendly}
               >
-                See Use Cases
+                Work with Me
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </div>
