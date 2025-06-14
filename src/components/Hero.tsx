@@ -11,6 +11,13 @@ const Hero = () => {
     }
   };
 
+  const scrollToUseCases = () => {
+    const element = document.querySelector('#use-cases');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <section className="pt-24 pb-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 to-white">
       <div className="max-w-7xl mx-auto">
@@ -40,7 +47,7 @@ const Hero = () => {
                 variant="outline" 
                 size="lg" 
                 className="border-blue-600 text-blue-600 hover:bg-blue-50 px-8 py-4 text-lg"
-                onClick={scrollToCalendly}
+                onClick={scrollToUseCases}
               >
                 See Use Cases
                 <ArrowRight className="ml-2 h-5 w-5" />

@@ -5,6 +5,13 @@ import { Button } from '@/components/ui/button';
 import { ArrowRight, TrendingUp, Shield, Wrench } from 'lucide-react';
 
 const UseCases = () => {
+  const scrollToCalendly = () => {
+    const element = document.querySelector('#calendly');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   const cases = [
     {
       icon: Shield,
@@ -94,15 +101,13 @@ const UseCases = () => {
         </div>
 
         <div className="text-center">
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button variant="outline" className="border-blue-600 text-blue-600 hover:bg-blue-50 px-8 py-4">
-              See More Case Studies
-            </Button>
-            <Button className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4">
-              Start a Similar Project
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </Button>
-          </div>
+          <Button 
+            className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4"
+            onClick={scrollToCalendly}
+          >
+            Start a Similar Project
+            <ArrowRight className="ml-2 h-5 w-5" />
+          </Button>
         </div>
       </div>
     </section>
