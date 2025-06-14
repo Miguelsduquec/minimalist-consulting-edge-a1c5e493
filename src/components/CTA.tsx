@@ -46,7 +46,7 @@ const CTA = () => {
               onClick={handlePhoneClick}
               className="text-2xl md:text-3xl font-light text-gray-900 hover:text-blue-600 transition-colors flex items-center justify-center gap-3 mx-auto group"
             >
-              (+351) 961 324 694
+              (+351) 914 394 752
               <ArrowRight className="w-6 h-6 transform group-hover:translate-x-1 transition-transform" />
             </button>
           </div>
