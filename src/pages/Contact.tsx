@@ -106,12 +106,12 @@ const Contact = () => {
                       className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                     >
                       <option value="">Select a service</option>
-                      <option value="strategic">Strategic Planning</option>
-                      <option value="digital">Digital Transformation</option>
-                      <option value="operational">Operational Excellence</option>
-                      <option value="change">Change Management</option>
-                      <option value="management">Management Consulting</option>
-                      <option value="industry">Industry-Specific Solutions</option>
+                      <option value="power-platform">Power Platform</option>
+                      <option value="dynamics-365">Dynamics 365</option>
+                      <option value="ai-integration">AI Integration</option>
+                      <option value="automation">Automation</option>
+                      <option value="consulting">Management Consulting</option>
+                      <option value="custom">Custom Solutions</option>
                     </select>
                   </div>
                   
@@ -146,27 +146,11 @@ const Contact = () => {
                 <CardContent className="space-y-6">
                   <div>
                     <h4 className="font-semibold text-gray-900 mb-2">Email</h4>
-                    <p className="text-gray-600">contact@consultpro.com</p>
+                    <p className="text-gray-600">info@polped.com</p>
                   </div>
                   <div>
                     <h4 className="font-semibold text-gray-900 mb-2">Phone</h4>
-                    <p className="text-gray-600">+1 (555) 123-4567</p>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-gray-900 mb-2">Address</h4>
-                    <p className="text-gray-600">
-                      123 Business Avenue<br />
-                      New York, NY 10001<br />
-                      United States
-                    </p>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-gray-900 mb-2">Business Hours</h4>
-                    <p className="text-gray-600">
-                      Monday - Friday: 9:00 AM - 6:00 PM<br />
-                      Saturday: 10:00 AM - 2:00 PM<br />
-                      Sunday: Closed
-                    </p>
+                    <p className="text-gray-600">+351 914 394 752</p>
                   </div>
                 </CardContent>
               </Card>
@@ -188,11 +172,21 @@ const Contact = () => {
         </div>
       </section>
 
-      {/* Map Placeholder */}
+      {/* Calendly Section */}
       <section className="py-12 px-4 sm:px-6 lg:px-8 bg-gray-50">
         <div className="max-w-7xl mx-auto">
-          <div className="bg-gray-300 h-96 rounded-lg flex items-center justify-center">
-            <p className="text-gray-600 text-lg">Interactive Map Coming Soon</p>
+          <div className="text-center mb-8">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">Schedule a Meeting</h2>
+            <p className="text-lg text-gray-600">Choose a convenient time to discuss your project</p>
+          </div>
+          <div className="bg-white rounded-lg shadow-lg p-4">
+            <iframe 
+              src="https://calendly.com/polped/30min" 
+              width="100%" 
+              height="600" 
+              frameBorder="0"
+              title="Schedule a meeting with POLPED"
+            ></iframe>
           </div>
         </div>
       </section>
