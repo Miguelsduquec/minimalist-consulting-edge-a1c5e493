@@ -35,8 +35,13 @@ const CTA = () => {
         <div className="bg-white rounded-2xl p-12 shadow-xl text-center border border-gray-200">
           <h3 className="text-lg text-gray-500 mb-4">Office</h3>
           <div className="mb-8">
-            <h4 className="text-3xl md:text-4xl font-light text-gray-900 mb-2">Rua Augusta 270</h4>
-            <p className="text-xl text-gray-600">Lisbon, Portugal</p>
+            <button
+              onClick={handlePhoneClick}
+              className="text-2xl md:text-3xl font-light text-gray-900 hover:text-blue-600 transition-colors flex items-center justify-center gap-3 mx-auto group"
+            >
+              R. Dom Pedro V 70<br />Lisbon, Portugal
+              <ArrowRight className="w-6 h-6 transform group-hover:translate-x-1 transition-transform" />
+            </button>
           </div>
           
           <div className="border-t border-gray-200 pt-8 mb-8">
