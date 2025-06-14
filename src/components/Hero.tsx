@@ -56,7 +56,7 @@ const Hero = () => {
           </div>
           
           {/* Professional Photo */}
-          <div className="flex justify-center lg:justify-end">
+          <div className="flex justify-center">
             <div className="relative">
               <div className="w-64 h-80 rounded-2xl shadow-2xl overflow-hidden flex items-center justify-center">
                 <img 
