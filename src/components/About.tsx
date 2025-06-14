@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -22,7 +23,7 @@ const About = () => {
     {
       period: "2019-2021", 
       title: "RPA Developer",
-      location: "UiPath Platform",
+      location: "UiPath and Power Automate Desktop",
       description: "Process automation and workflow optimization specialist"
     },
     {
