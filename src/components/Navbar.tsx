@@ -6,14 +6,24 @@ import { Button } from '@/components/ui/button';
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
 
+  const scrollToHero = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setIsOpen(false);
+  };
+
   const navItems = [
-    { name: 'Home', href: '#' },
+    { name: 'Home', href: '#', action: scrollToHero },
     { name: 'About', href: '#about' },
     { name: 'Use Cases', href: '#use-cases' },
     { name: 'Services', href: '#services' },
   ];
 
-  const scrollToSection = (href: string) => {
+  const scrollToSection = (href: string, customAction?: () => void) => {
+    if (customAction) {
+      customAction();
+      return;
+    }
+    
     if (href.startsWith('#')) {
       const element = document.querySelector(href);
       if (element) {
@@ -38,7 +48,12 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <div className="flex-shrink-0">
-            <h1 className="text-xl font-bold text-gray-900">POLPED</h1>
+            <button
+              onClick={scrollToHero}
+              className="text-xl font-bold text-gray-900 hover:text-blue-600 transition-colors duration-200"
+            >
+              POLPED
+            </button>
           </div>
           
           {/* Desktop Navigation */}
@@ -47,7 +62,7 @@ const Navbar = () => {
               {navItems.map((item) => (
                 <button
                   key={item.name}
-                  onClick={() => scrollToSection(item.href)}
+                  onClick={() => scrollToSection(item.href, item.action)}
                   className="text-gray-600 hover:text-blue-600 px-3 py-2 text-sm font-medium transition-colors duration-200"
                 >
                   {item.name}
@@ -84,7 +99,7 @@ const Navbar = () => {
               {navItems.map((item) => (
                 <button
                   key={item.name}
-                  onClick={() => scrollToSection(item.href)}
+                  onClick={() => scrollToSection(item.href, item.action)}
                   className="text-gray-600 hover:text-blue-600 block px-3 py-2 text-base font-medium transition-colors duration-200 w-full text-left"
                 >
                   {item.name}
