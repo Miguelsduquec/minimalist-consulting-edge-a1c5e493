@@ -1,12 +1,11 @@
-
 import React from 'react';
 
 const Stats = () => {
   const stats = [
     { value: "5+", label: "Years Experience" },
-    { value: "100+", label: "Projects Delivered" },
+    { value: "10+", label: "Projects Delivered" },
     { value: "B2B", label: "Focus" },
-    { value: "€10M+", label: "Client Revenue" }
+    { value: "€1M+", label: "Client Revenue" }
   ];
 
   return (
