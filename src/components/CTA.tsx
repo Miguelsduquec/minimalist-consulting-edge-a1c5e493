@@ -28,13 +28,11 @@ const CTA = () => {
           <h3 className="text-2xl font-bold text-gray-900 mb-4">Discuss Your Project</h3>
           <p className="text-gray-600 mb-6">Book a 30-minute consultation to explore how we can help your business</p>
           <div className="bg-gray-50 rounded-lg p-4">
-            <iframe 
-              src="https://calendly.com/polped/30min" 
-              width="100%" 
-              height="500" 
-              frameBorder="0"
-              title="Schedule a meeting with POLPED"
-            ></iframe>
+            <div 
+              className="calendly-inline-widget" 
+              data-url="https://calendly.com/miguel-duquec/30min"
+              style={{ minWidth: '320px', height: '700px' }}
+            ></div>
           </div>
         </div>
       </div>

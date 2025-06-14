@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
@@ -9,6 +9,19 @@ import { Textarea } from '@/components/ui/textarea';
 import { ArrowRight } from 'lucide-react';
 
 const Contact = () => {
+  useEffect(() => {
+    // Load Calendly script
+    const script = document.createElement('script');
+    script.src = 'https://assets.calendly.com/assets/external/widget.js';
+    script.async = true;
+    document.body.appendChild(script);
+
+    return () => {
+      // Cleanup script on component unmount
+      document.body.removeChild(script);
+    };
+  }, []);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     console.log('Form submitted');
@@ -180,13 +193,11 @@ const Contact = () => {
             <p className="text-lg text-gray-600">Choose a convenient time to discuss your project</p>
           </div>
           <div className="bg-white rounded-lg shadow-lg p-4">
-            <iframe 
-              src="https://calendly.com/polped/30min" 
-              width="100%" 
-              height="600" 
-              frameBorder="0"
-              title="Schedule a meeting with POLPED"
-            ></iframe>
+            <div 
+              className="calendly-inline-widget" 
+              data-url="https://calendly.com/miguel-duquec/30min"
+              style={{ minWidth: '320px', height: '700px' }}
+            ></div>
           </div>
         </div>
       </section>
