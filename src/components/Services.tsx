@@ -18,9 +18,6 @@ const Services = () => {
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
             Flexible Engagement
           </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto mb-8">
-            Prices starting at €120 per hour or project-based, Get a quote now
-          </p>
         </div>
 
         <div className="bg-white rounded-2xl p-8 shadow-md max-w-4xl mx-auto">
