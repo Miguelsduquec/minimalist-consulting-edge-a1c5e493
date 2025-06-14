@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -27,7 +26,7 @@ const UseCases = () => {
       client: "Healthcare Provider", 
       industry: "Healthcare",
       problem: "Scattered patient records across systems",
-      solution: "Unified Dataverse + Custom Power Apps",
+      solution: "AI + Azure + Power Apps",
       outcome: "100% centralized data access",
       stack: ["Power Apps", "Dataverse", "Power BI"]
     },
