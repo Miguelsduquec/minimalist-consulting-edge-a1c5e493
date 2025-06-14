@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -6,6 +5,13 @@ import { ArrowRight, MapPin, Clock, Award } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
 const About = () => {
+  const scrollToCalendly = () => {
+    const element = document.querySelector('#calendly');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   const timeline = [
     {
       period: "2017-2019",
@@ -71,7 +77,10 @@ const About = () => {
                 </div>
               </div>
             </div>
-            <Button className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4">
+            <Button 
+              className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4"
+              onClick={scrollToCalendly}
+            >
               Work with Me
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
