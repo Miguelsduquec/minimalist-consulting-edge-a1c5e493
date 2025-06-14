@@ -29,7 +29,7 @@ const Services = () => {
             </div>
             <div>
               <h4 className="font-semibold text-gray-900 mb-2">Monthly Retainer</h4>
-              <p className="text-2xl font-bold text-blue-600 mb-2">€2,000+</p>
+              <p className="text-2xl font-bold text-blue-600 mb-2">Quote</p>
               <p className="text-gray-600 text-sm">Ongoing support & optimization</p>
             </div>
             <div>
