@@ -11,7 +11,6 @@ const Navbar = () => {
     { name: 'About', href: '#about' },
     { name: 'Use Cases', href: '#use-cases' },
     { name: 'Services', href: '#services' },
-    { name: 'Contact', href: '/contact' },
   ];
 
   const scrollToSection = (href: string) => {
