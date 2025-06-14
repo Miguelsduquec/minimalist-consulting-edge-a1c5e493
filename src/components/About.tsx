@@ -1,7 +1,7 @@
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { ArrowRight, MapPin, Clock, Award } from 'lucide-react';
+import { ArrowRight, MapPin, Clock, Award, Phone, Mail } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
 const About = () => {
@@ -10,6 +10,14 @@ const About = () => {
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
     }
+  };
+
+  const handlePhoneClick = () => {
+    window.open('https://wa.me/351914394752', '_blank');
+  };
+
+  const handleEmailClick = () => {
+    window.open('mailto:info@polped.com', '_blank');
   };
 
   const timeline = [
@@ -132,7 +140,7 @@ const About = () => {
         </div>
 
         {/* Credibility Markers */}
-        <div className="bg-white rounded-2xl p-8 shadow-md">
+        <div className="bg-white rounded-2xl p-8 shadow-md mb-16">
           <h3 className="text-2xl font-bold text-gray-900 mb-8 text-center">Expertise & Credentials</h3>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
             <div>
@@ -140,7 +148,7 @@ const About = () => {
               <p className="text-gray-600 text-sm">Years Experience</p>
             </div>
             <div>
-              <div className="text-2xl font-bold text-blue-600 mb-2">€10M+</div>
+              <div className="text-2xl font-bold text-blue-600 mb-2">€1M+</div>
               <p className="text-gray-600 text-sm">Client Revenue Range</p>
             </div>
             <div>
@@ -151,6 +159,37 @@ const About = () => {
               <div className="text-2xl font-bold text-blue-600 mb-2">100%</div>
               <p className="text-gray-600 text-sm">Remote Capable</p>
             </div>
+          </div>
+        </div>
+
+        {/* Contact Information Section */}
+        <div className="bg-gray-900 rounded-2xl p-12 text-center text-white">
+          <h3 className="text-lg text-gray-400 mb-4">Office</h3>
+          <div className="mb-8">
+            <h4 className="text-3xl md:text-4xl font-light text-white mb-2">Rua Augusta 270</h4>
+            <p className="text-xl text-gray-300">Lisbon, Portugal</p>
+          </div>
+          
+          <div className="border-t border-gray-700 pt-8 mb-8">
+            <h5 className="text-lg text-gray-400 mb-4">Phone</h5>
+            <button
+              onClick={handlePhoneClick}
+              className="text-2xl md:text-3xl font-light text-white hover:text-blue-400 transition-colors flex items-center justify-center gap-3 mx-auto group"
+            >
+              (+351) 961 324 694
+              <ArrowRight className="w-6 h-6 transform group-hover:translate-x-1 transition-transform" />
+            </button>
+          </div>
+          
+          <div className="border-t border-gray-700 pt-8">
+            <h5 className="text-lg text-gray-400 mb-4">Email</h5>
+            <button
+              onClick={handleEmailClick}
+              className="text-2xl md:text-3xl font-light text-white hover:text-blue-400 transition-colors flex items-center justify-center gap-3 mx-auto group"
+            >
+              info@polped.com
+              <ArrowRight className="w-6 h-6 transform group-hover:translate-x-1 transition-transform" />
+            </button>
           </div>
         </div>
       </div>
