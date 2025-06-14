@@ -11,8 +11,8 @@ const Hero = () => {
     }
   };
 
-  const scrollToServices = () => {
-    const element = document.querySelector('#services');
+  const scrollToUseCases = () => {
+    const element = document.querySelector('#use-cases');
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
     }
@@ -47,9 +47,9 @@ const Hero = () => {
                 variant="outline" 
                 size="lg" 
                 className="border-blue-600 text-blue-600 hover:bg-blue-50 px-8 py-4 text-lg"
-                onClick={scrollToServices}
+                onClick={scrollToUseCases}
               >
-                Our Services
+                Use Cases
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </div>
