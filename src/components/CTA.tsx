@@ -1,8 +1,9 @@
+
 import React from 'react';
 
 const CTA = () => {
   return (
-    <section id="calendly" className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-blue-400 to-blue-500">
+    <section id="calendly" className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
       <div className="max-w-4xl mx-auto">
         {/* Calendly Integration */}
         <div className="bg-white rounded-2xl p-8 shadow-xl">
