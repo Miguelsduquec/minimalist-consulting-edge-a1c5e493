@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -70,7 +69,7 @@ const About = () => {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                 <div className="flex items-center text-gray-700">
                   <MapPin className="h-5 w-5 text-blue-600 mr-2" />
-                  <span>Portugal & EU</span>
+                  <span>Lisbon, Portugal</span>
                 </div>
                 <div className="flex items-center text-gray-700">
                   <Clock className="h-5 w-5 text-blue-600 mr-2" />
