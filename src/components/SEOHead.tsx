@@ -13,9 +13,9 @@ interface SEOHeadProps {
 }
 
 const SEOHead: React.FC<SEOHeadProps> = ({
-  title = "Miguel Duque - Power Platform & Dynamics 365 Consultant | Microsoft Copilot & AI Integration | Portugal",
-  description = "Expert Microsoft Power Platform, Dynamics 365, Copilot & AI consulting by Miguel Duque. Specialized automation with Power Apps, Power Automate, AI Builder & Copilot integration. €10M+ revenue businesses. Portugal & EU.",
-  keywords = "Miguel Duque consultant, Microsoft Power Platform expert Portugal, Dynamics 365 automation, Microsoft Copilot integration, AI Builder specialist Portugal, Power Automate RPA, Power Apps development",
+  title = "Miguel Duque - Microsoft Dynamics 365 CRM & ERP Implementation | Business Central Consultant | Lisbon",
+  description = "Expert Microsoft Dynamics 365 CRM and Business Central ERP implementation by Miguel Duque. Specialized consulting for mid-sized and enterprise companies in Lisbon, Portugal. Transform your sales, customer service, and financial operations.",
+  keywords = "Miguel Duque consultant, Microsoft Dynamics 365 CRM implementation Lisbon, Business Central ERP consultant Portugal, Dynamics 365 Sales implementation, Customer Service automation, Finance operations Dynamics, CRM consultant Lisbon Portugal, ERP implementation services",
   image = "https://www.polped.com/miguel-duque-consultant.jpg",
   url = "https://www.polped.com",
   type = "website",
