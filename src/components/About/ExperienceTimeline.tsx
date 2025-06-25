@@ -18,7 +18,7 @@ const ExperienceTimeline = () => {
     },
     {
       period: "2021-Present",
-      title: "Power Platform Consultant",
+      title: "Power Platform and Dynamics 365 consultant",
       location: "Microsoft Technologies",
       description: "Leading automation projects and Center of Excellence implementations"
     }
