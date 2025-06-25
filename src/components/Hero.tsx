@@ -32,7 +32,7 @@ const Hero = () => {
               Expert Implementation & Integration Services by Miguel Duque
             </p>
             <p className="text-xl text-gray-600 mb-8 max-w-2xl lg:mx-0 mx-auto leading-relaxed">
-              We specialize in Microsoft Dynamics 365 CRM and Business Central ERP implementations for mid-sized and enterprise companies. Streamline your sales, customer service, and financial operations with proven Microsoft solutions.
+              We specialize in Microsoft Dynamics 365 CRM and Business Central ERP implementations for mid-sized and enterprise companies worldwide. Streamline your sales, customer service, and financial operations with proven Microsoft solutions.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
               <Button 

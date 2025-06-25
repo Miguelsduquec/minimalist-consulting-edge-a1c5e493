@@ -15,6 +15,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div className="col-span-1">
             <h3 className="text-2xl font-bold mb-4">POLPED</h3>
+            <p className="text-gray-300 mb-4">Microsoft Dynamics 365 CRM & ERP Implementation Services Worldwide</p>
             <div className="space-y-3">
               <div>
                 <h4 className="font-semibold text-white mb-1">Email</h4>
@@ -23,6 +24,10 @@ const Footer = () => {
               <div>
                 <h4 className="font-semibold text-white mb-1">Phone</h4>
                 <p className="text-gray-300">+351 914 394 752</p>
+              </div>
+              <div>
+                <h4 className="font-semibold text-white mb-1">Location</h4>
+                <p className="text-gray-300">Based in Lisbon, Portugal • Serving Clients Worldwide</p>
               </div>
             </div>
           </div>
