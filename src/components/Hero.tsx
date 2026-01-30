@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Calendar } from 'lucide-react';
@@ -11,66 +10,86 @@ const Hero = () => {
     }
   };
 
-  const scrollToUseCases = () => {
-    const element = document.querySelector('#use-cases');
+  const scrollToServices = () => {
+    const element = document.querySelector('#services');
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
   return (
-    <section className="pt-20 sm:pt-24 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 to-white">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
-          {/* Content */}
-          <div className="text-center lg:text-left order-2 lg:order-1">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-4 sm:mb-6 leading-tight">
-              Transform Your Business with
-              <span className="text-blue-600 block">Microsoft Dynamics CRM & ERP</span>
-            </h1>
-            <p className="text-base sm:text-lg text-gray-700 mb-3 sm:mb-4 font-medium">
-              Expert Implementation & Integration Services by Miguel Duque
-            </p>
-            <p className="text-lg sm:text-xl text-gray-600 mb-6 sm:mb-8 max-w-2xl lg:mx-0 mx-auto leading-relaxed">
-              We specialize in Microsoft Dynamics 365 CRM and Business Central ERP implementations for mid-sized and enterprise companies worldwide. Streamline your sales, customer service, and financial operations with proven Microsoft solutions.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
-              <Button 
-                size="lg" 
-                className="bg-blue-600 hover:bg-blue-700 text-white px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg w-full sm:w-auto"
-                onClick={scrollToCalendly}
-              >
-                <Calendar className="mr-2 h-5 w-5" />
-                Get Free CRM/ERP Assessment
-              </Button>
-              <Button 
-                variant="outline" 
-                size="lg" 
-                className="border-blue-600 text-blue-600 hover:bg-blue-50 px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg w-full sm:w-auto"
-                onClick={scrollToUseCases}
-              >
-                View Case Studies
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </div>
+    <section className="relative min-h-screen flex items-center justify-center pt-16 pb-12 px-4 sm:px-6 lg:px-8 bg-gradient-hero overflow-hidden">
+      {/* Background gradient overlay */}
+      <div className="absolute inset-0 bg-gradient-to-br from-background via-secondary/20 to-background opacity-90" />
+      
+      {/* Subtle grid pattern */}
+      <div className="absolute inset-0 opacity-5" style={{
+        backgroundImage: `radial-gradient(circle at 1px 1px, hsl(var(--muted-foreground)) 1px, transparent 0)`,
+        backgroundSize: '40px 40px'
+      }} />
+
+      <div className="relative max-w-5xl mx-auto text-center z-10">
+        {/* Microsoft Partner Badge */}
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-secondary/50 backdrop-blur-sm mb-8">
+          <div className="flex items-center gap-1">
+            <div className="w-1 h-1 bg-accent rounded-full animate-pulse" />
+            <svg width="20" height="20" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="11" height="11" fill="#F25022"/>
+              <rect x="12" width="11" height="11" fill="#7FBA00"/>
+              <rect y="12" width="11" height="11" fill="#00A4EF"/>
+              <rect x="12" y="12" width="11" height="11" fill="#FFB900"/>
+            </svg>
           </div>
-          
-          {/* Professional Photo */}
-          <div className="flex justify-center order-1 lg:order-2">
-            <div className="relative">
-              <div className="w-48 h-60 sm:w-64 sm:h-80 rounded-2xl shadow-2xl overflow-hidden flex items-center justify-center">
-                <img 
-                  src="/lovable-uploads/47debf34-84f3-4549-9bd2-b6087b41af77.png"
-                  alt="Miguel Duque - Microsoft Dynamics CRM & ERP Consultant"
-                  className="w-full h-full object-cover object-center"
-                />
-              </div>
-              {/* Floating credential badge */}
-              <div className="absolute -bottom-3 -left-3 sm:-bottom-4 sm:-left-4 bg-white rounded-lg shadow-lg p-3 sm:p-4 border border-gray-200">
-                <p className="text-xs sm:text-sm font-semibold text-gray-900">Microsoft Certified</p>
-                <p className="text-xs text-gray-600">Dynamics 365 Expert</p>
-              </div>
-            </div>
+          <span className="text-sm font-medium text-muted-foreground">Microsoft Partner • Available for Projects</span>
+        </div>
+
+        {/* Main Headline */}
+        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight tracking-tight">
+          <span className="text-foreground">Automate. Integrate.</span>
+          <br />
+          <span className="text-gradient">Scale.</span>
+        </h1>
+
+        {/* Subheadline */}
+        <p className="text-lg sm:text-xl text-muted-foreground mb-4 max-w-3xl mx-auto leading-relaxed">
+          Intelligent Automation & Dynamics 365 consulting for high-performance operations.
+        </p>
+        
+        <p className="text-base sm:text-lg text-muted-foreground/80 mb-10 max-w-2xl mx-auto">
+          Built for scalable operations, measurable ROI, and enterprise-grade reliability.
+        </p>
+
+        {/* CTA Buttons */}
+        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <Button 
+            size="lg" 
+            className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-6 text-lg font-medium rounded-lg shadow-lg shadow-primary/25 transition-all hover:shadow-xl hover:shadow-primary/30 w-full sm:w-auto"
+            onClick={scrollToCalendly}
+          >
+            <Calendar className="mr-2 h-5 w-5" />
+            Book a Discovery Call
+            <ArrowRight className="ml-2 h-5 w-5" />
+          </Button>
+          <Button 
+            variant="outline" 
+            size="lg" 
+            className="border-border bg-secondary/50 text-foreground hover:bg-secondary px-8 py-6 text-lg font-medium rounded-lg w-full sm:w-auto"
+            onClick={scrollToServices}
+          >
+            Explore Services
+          </Button>
+        </div>
+
+        {/* Trust indicators */}
+        <div className="mt-16 pt-8 border-t border-border/50">
+          <p className="text-sm text-muted-foreground mb-6">
+            Trusted by enterprise environments across multiple industries
+          </p>
+          <div className="flex flex-wrap justify-center gap-6 text-muted-foreground/60 text-sm">
+            <span className="px-4 py-2 rounded-lg bg-secondary/30">Insurance</span>
+            <span className="px-4 py-2 rounded-lg bg-secondary/30">Energy & Utilities</span>
+            <span className="px-4 py-2 rounded-lg bg-secondary/30">Manufacturing</span>
+            <span className="px-4 py-2 rounded-lg bg-secondary/30">Healthcare</span>
           </div>
         </div>
       </div>

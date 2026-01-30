@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 
@@ -13,14 +12,58 @@ interface SEOHeadProps {
 }
 
 const SEOHead: React.FC<SEOHeadProps> = ({
-  title = "Miguel Duque - Microsoft Dynamics 365 CRM & ERP Implementation | Business Central Consultant | Worldwide",
-  description = "Expert Microsoft Dynamics 365 CRM and Business Central ERP implementation by Miguel Duque. Specialized consulting for mid-sized and enterprise companies worldwide. Transform your sales, customer service, and financial operations.",
-  keywords = "Miguel Duque consultant, Microsoft Dynamics 365 CRM implementation, Business Central ERP consultant, Dynamics 365 Sales implementation, Customer Service automation, Finance operations Dynamics, CRM consultant worldwide, ERP implementation services",
+  title = "Intelligent Automation & Dynamics 365 Consulting | Miguel Duque | POLPED",
+  description = "Expert Intelligent Automation, Microsoft Power Platform, and Dynamics 365 consulting for enterprise operations. Scalable solutions for Insurance, Energy, Manufacturing. Book a free discovery call.",
+  keywords = "intelligent automation consulting, business process automation consulting, microsoft power platform consultant, power automate consulting services, dynamics 365 consultant, dynamics 365 field service implementation, dynamics 365 sales consulting, rpa with power automate, enterprise automation solutions, power platform developer, copilot studio, azure integration",
   image = "https://www.polped.com/miguel-duque-consultant.jpg",
   url = "https://www.polped.com",
   type = "website",
   structuredData
 }) => {
+  const defaultStructuredData = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "POLPED - Intelligent Automation & Dynamics 365 Consulting",
+    "description": description,
+    "url": url,
+    "image": image,
+    "telephone": "+351914394752",
+    "email": "info@polped.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "R. Dom Pedro V 70",
+      "addressLocality": "Lisbon",
+      "addressCountry": "Portugal"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "38.7169",
+      "longitude": "-9.1399"
+    },
+    "areaServed": [
+      { "@type": "Place", "name": "Europe" },
+      { "@type": "Place", "name": "United Kingdom" },
+      { "@type": "Place", "name": "United States" },
+      { "@type": "Place", "name": "Worldwide" }
+    ],
+    "serviceType": [
+      "Intelligent Automation Consulting",
+      "Microsoft Power Platform Consulting",
+      "Dynamics 365 Implementation",
+      "RPA Solutions",
+      "Enterprise Integration"
+    ],
+    "founder": {
+      "@type": "Person",
+      "name": "Miguel Duque",
+      "jobTitle": "Automation Consultant",
+      "image": image
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/miguelduque"
+    ]
+  };
+
   return (
     <Helmet>
       {/* Primary Meta Tags */}
@@ -45,13 +88,15 @@ const SEOHead: React.FC<SEOHeadProps> = ({
       
       {/* Canonical URL */}
       <link rel="canonical" href={url} />
+
+      {/* Geographic targeting */}
+      <meta name="geo.region" content="PT" />
+      <meta name="geo.placename" content="Lisbon" />
       
       {/* Structured Data */}
-      {structuredData && (
-        <script type="application/ld+json">
-          {JSON.stringify(structuredData)}
-        </script>
-      )}
+      <script type="application/ld+json">
+        {JSON.stringify(structuredData || defaultStructuredData)}
+      </script>
     </Helmet>
   );
 };

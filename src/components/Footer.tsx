@@ -1,4 +1,3 @@
-
 import React from 'react';
 
 const Footer = () => {
@@ -10,73 +9,93 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-gray-900 text-white py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
+    <footer className="bg-secondary/50 border-t border-border py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+          {/* Brand */}
           <div className="col-span-1">
-            <h3 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">POLPED</h3>
-            <p className="text-gray-300 mb-3 sm:mb-4 text-sm sm:text-base">Microsoft Dynamics 365 CRM & ERP Implementation Services Worldwide</p>
-            <div className="space-y-2 sm:space-y-3">
-              <div>
-                <h4 className="font-semibold text-white mb-1 text-sm sm:text-base">Email</h4>
-                <p className="text-gray-300 text-sm sm:text-base">info@polped.com</p>
+            <div className="flex items-center gap-3 mb-4">
+              <h3 className="text-xl sm:text-2xl font-bold text-foreground">POLPED</h3>
+              <div className="flex items-center gap-1.5 px-2 py-1 rounded bg-background/50 border border-border">
+                <svg width="14" height="14" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="11" height="11" fill="#F25022"/>
+                  <rect x="12" width="11" height="11" fill="#7FBA00"/>
+                  <rect y="12" width="11" height="11" fill="#00A4EF"/>
+                  <rect x="12" y="12" width="11" height="11" fill="#FFB900"/>
+                </svg>
+                <span className="text-xs text-muted-foreground">Microsoft Partner</span>
               </div>
-              <div>
-                <h4 className="font-semibold text-white mb-1 text-sm sm:text-base">Phone</h4>
-                <p className="text-gray-300 text-sm sm:text-base">+351 914 394 752</p>
-              </div>
-              <div>
-                <h4 className="font-semibold text-white mb-1 text-sm sm:text-base">Location</h4>
-                <p className="text-gray-300 text-sm sm:text-base">Based in Lisbon, Portugal • Serving Clients Worldwide</p>
-              </div>
+            </div>
+            <p className="text-muted-foreground mb-4 text-sm sm:text-base max-w-sm">
+              Intelligent Automation & Dynamics 365 Consulting. Enterprise-grade solutions for scalable operations.
+            </p>
+            <div className="space-y-2">
+              <p className="text-muted-foreground text-sm">info@polped.com</p>
+              <p className="text-muted-foreground text-sm">+351 914 394 752</p>
+              <p className="text-muted-foreground text-sm">Lisbon, Portugal • Worldwide</p>
             </div>
           </div>
           
+          {/* Navigation */}
           <div>
-            <h4 className="text-base sm:text-lg font-semibold mb-3 sm:mb-4">Navigation</h4>
-            <ul className="space-y-2 text-gray-300">
+            <h4 className="text-base sm:text-lg font-semibold text-foreground mb-4">Navigation</h4>
+            <ul className="space-y-3">
+              <li>
+                <button 
+                  onClick={() => scrollToSection('#services')} 
+                  className="text-muted-foreground hover:text-foreground transition-colors text-sm sm:text-base"
+                >
+                  Services
+                </button>
+              </li>
+              <li>
+                <button 
+                  onClick={() => scrollToSection('#use-cases')} 
+                  className="text-muted-foreground hover:text-foreground transition-colors text-sm sm:text-base"
+                >
+                  Case Studies
+                </button>
+              </li>
               <li>
                 <button 
                   onClick={() => scrollToSection('#about')} 
-                  className="hover:text-white transition-colors text-left text-sm sm:text-base py-1"
+                  className="text-muted-foreground hover:text-foreground transition-colors text-sm sm:text-base"
                 >
                   About
                 </button>
               </li>
               <li>
                 <button 
-                  onClick={() => scrollToSection('#use-cases')} 
-                  className="hover:text-white transition-colors text-left text-sm sm:text-base py-1"
+                  onClick={() => scrollToSection('#calendly')} 
+                  className="text-muted-foreground hover:text-foreground transition-colors text-sm sm:text-base"
                 >
-                  Use Cases
-                </button>
-              </li>
-              <li>
-                <button 
-                  onClick={() => scrollToSection('#services')} 
-                  className="hover:text-white transition-colors text-left text-sm sm:text-base py-1"
-                >
-                  Services
+                  Contact
                 </button>
               </li>
             </ul>
           </div>
+
+          {/* Services */}
+          <div>
+            <h4 className="text-base sm:text-lg font-semibold text-foreground mb-4">Services</h4>
+            <ul className="space-y-3 text-muted-foreground text-sm sm:text-base">
+              <li>Intelligent Automation</li>
+              <li>Power Platform Solutions</li>
+              <li>Dynamics 365 Field Service</li>
+              <li>Dynamics 365 Sales</li>
+              <li>Enterprise Integrations</li>
+            </ul>
+          </div>
         </div>
         
-        <div className="border-t border-gray-700 mt-6 sm:mt-8 pt-6 sm:pt-8">
+        <div className="border-t border-border pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-gray-400 text-xs sm:text-sm">
+            <p className="text-muted-foreground text-xs sm:text-sm">
               &copy; 2025 POLPED. All rights reserved.
             </p>
-            <div className="flex space-x-4 sm:space-x-6">
-              <a href="/privacy" className="text-gray-400 hover:text-white text-xs sm:text-sm transition-colors py-1">Privacy</a>
-              <a href="/terms" className="text-gray-400 hover:text-white text-xs sm:text-sm transition-colors py-1">Terms</a>
-              <button 
-                onClick={() => scrollToSection('#about')} 
-                className="text-gray-400 hover:text-white text-xs sm:text-sm transition-colors py-1"
-              >
-                About
-              </button>
+            <div className="flex space-x-6">
+              <a href="/privacy" className="text-muted-foreground hover:text-foreground text-xs sm:text-sm transition-colors">Privacy Policy</a>
+              <a href="/terms" className="text-muted-foreground hover:text-foreground text-xs sm:text-sm transition-colors">Terms of Service</a>
             </div>
           </div>
         </div>
