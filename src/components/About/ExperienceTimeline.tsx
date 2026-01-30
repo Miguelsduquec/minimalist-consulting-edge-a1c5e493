@@ -25,16 +25,16 @@ const ExperienceTimeline = () => {
   ];
 
   return (
-    <div className="mb-16">
-      <h3 className="text-2xl font-bold text-gray-900 mb-8 text-center">Professional Journey</h3>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div className="mb-10 sm:mb-16">
+      <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-6 sm:mb-8 text-center">Professional Journey</h3>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-8">
         {timeline.map((item, index) => (
           <Card key={index} className="relative bg-white border-0 shadow-md hover:shadow-lg transition-shadow">
-            <CardContent className="p-6">
-              <div className="text-blue-600 font-semibold text-sm mb-2">{item.period}</div>
-              <h4 className="text-lg font-bold text-gray-900 mb-2">{item.title}</h4>
-              <p className="text-blue-700 text-sm mb-3">{item.location}</p>
-              <p className="text-gray-600 text-sm">{item.description}</p>
+            <CardContent className="p-4 sm:p-6">
+              <div className="text-blue-600 font-semibold text-xs sm:text-sm mb-1 sm:mb-2">{item.period}</div>
+              <h4 className="text-base sm:text-lg font-bold text-gray-900 mb-1 sm:mb-2">{item.title}</h4>
+              <p className="text-blue-700 text-xs sm:text-sm mb-2 sm:mb-3">{item.location}</p>
+              <p className="text-gray-600 text-xs sm:text-sm">{item.description}</p>
             </CardContent>
           </Card>
         ))}
