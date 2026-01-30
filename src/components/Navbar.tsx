@@ -46,22 +46,22 @@ const Navbar = () => {
     <nav className="fixed top-0 left-0 right-0 bg-background/95 backdrop-blur-md border-b border-border z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          <div className="flex-shrink-0 flex items-center gap-3">
+          <div className="flex-shrink-0 flex items-center gap-2 sm:gap-3">
             <button
               onClick={scrollToHero}
-              className="text-xl font-bold text-foreground hover:text-primary transition-colors duration-200"
+              className="text-lg sm:text-xl font-bold text-foreground hover:text-primary transition-colors duration-200"
             >
               POLPED
             </button>
             {/* Microsoft Partner Badge */}
-            <div className="hidden sm:flex items-center gap-1.5 px-2 py-1 rounded bg-secondary/50 border border-border">
-              <svg width="14" height="14" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <div className="hidden xs:flex items-center gap-1 sm:gap-1.5 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded bg-secondary/50 border border-border">
+              <svg width="12" height="12" className="sm:w-3.5 sm:h-3.5" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect width="11" height="11" fill="#F25022"/>
                 <rect x="12" width="11" height="11" fill="#7FBA00"/>
                 <rect y="12" width="11" height="11" fill="#00A4EF"/>
                 <rect x="12" y="12" width="11" height="11" fill="#FFB900"/>
               </svg>
-              <span className="text-xs text-muted-foreground">Microsoft Partner</span>
+              <span className="text-[10px] sm:text-xs text-muted-foreground hidden sm:inline">Microsoft Partner</span>
             </div>
           </div>
           
@@ -83,10 +83,10 @@ const Navbar = () => {
           {/* CTA Button */}
           <div className="hidden md:block">
             <Button 
-              className="bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-2"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground px-3 sm:px-4 md:px-6 py-1.5 sm:py-2 text-[11px] sm:text-xs md:text-sm leading-tight"
               onClick={scrollToCalendly}
             >
-              Free Discovery Call
+              <span className="whitespace-nowrap">Free Discovery Call</span>
             </Button>
           </div>
 
@@ -109,17 +109,17 @@ const Navbar = () => {
                 <button
                   key={item.name}
                   onClick={() => scrollToSection(item.href, item.action)}
-                  className="text-muted-foreground hover:text-foreground block px-3 py-2 text-base font-medium transition-colors duration-200 w-full text-left"
+                  className="text-muted-foreground hover:text-foreground block px-3 py-2.5 text-sm sm:text-base font-medium transition-colors duration-200 w-full text-left"
                 >
                   {item.name}
                 </button>
               ))}
-              <div className="pt-4">
+              <div className="pt-3 sm:pt-4">
                 <Button 
-                  className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
+                  className="w-full bg-primary hover:bg-primary/90 text-primary-foreground text-xs sm:text-sm md:text-base px-4 py-2.5 leading-tight"
                   onClick={scrollToCalendly}
                 >
-                  Free Discovery Call
+                  <span className="whitespace-nowrap">Free Discovery Call</span>
                 </Button>
               </div>
             </div>

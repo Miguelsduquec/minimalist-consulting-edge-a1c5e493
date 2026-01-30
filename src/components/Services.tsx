@@ -102,86 +102,86 @@ const Services = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 mb-8 sm:mb-12">
           {services.slice(0, 2).map((service, index) => (
             <Card key={index} className="bg-card border-border hover:border-primary/50 transition-all duration-300 group">
-              <CardHeader className="pb-4">
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="p-3 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors">
-                    <service.icon className="h-6 w-6 text-primary" />
+              <CardHeader className="pb-4 p-4 sm:p-6">
+                <div className="flex items-start sm:items-center gap-3 sm:gap-4 mb-4">
+                  <div className="p-2.5 sm:p-3 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors flex-shrink-0">
+                    <service.icon className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
                   </div>
-                  <div>
-                    <CardTitle className="text-xl font-bold text-foreground">
+                  <div className="flex-1 min-w-0">
+                    <CardTitle className="text-lg sm:text-xl font-bold text-foreground">
                       {service.title}
                     </CardTitle>
-                    <p className="text-sm text-muted-foreground">{service.subtitle}</p>
+                    <p className="text-xs sm:text-sm text-muted-foreground mt-1">{service.subtitle}</p>
                   </div>
                 </div>
-                <p className="text-muted-foreground">{service.description}</p>
+                <p className="text-sm sm:text-base text-muted-foreground">{service.description}</p>
               </CardHeader>
-              <CardContent className="space-y-6">
+              <CardContent className="space-y-4 sm:space-y-6 p-4 sm:p-6 pt-0">
                 <div>
-                  <h4 className="text-sm font-semibold text-foreground mb-3">What I deliver</h4>
-                  <ul className="space-y-2">
+                  <h4 className="text-xs sm:text-sm font-semibold text-foreground mb-2 sm:mb-3">What I deliver</h4>
+                  <ul className="space-y-1.5 sm:space-y-2">
                     {service.features.map((feature, idx) => (
-                      <li key={idx} className="flex items-start gap-2 text-sm text-muted-foreground">
-                        <div className="w-1.5 h-1.5 rounded-full bg-accent mt-2 flex-shrink-0" />
-                        {feature}
+                      <li key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-muted-foreground">
+                        <div className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 sm:mt-2 flex-shrink-0" />
+                        <span>{feature}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
                 <div>
-                  <h4 className="text-sm font-semibold text-foreground mb-3">Business outcomes</h4>
-                  <div className="flex flex-wrap gap-2">
+                  <h4 className="text-xs sm:text-sm font-semibold text-foreground mb-2 sm:mb-3">Business outcomes</h4>
+                  <div className="flex flex-wrap gap-1.5 sm:gap-2">
                     {service.outcomes.map((outcome, idx) => (
-                      <span key={idx} className="px-3 py-1 text-xs rounded-full bg-accent/10 text-accent border border-accent/20">
+                      <span key={idx} className="px-2.5 py-0.5 sm:px-3 sm:py-1 text-xs rounded-full bg-accent/10 text-accent border border-accent/20">
                         {outcome}
                       </span>
                     ))}
                   </div>
                 </div>
                 <Button 
-                  className="w-full bg-secondary hover:bg-secondary/80 text-foreground"
+                  className="w-full bg-secondary hover:bg-secondary/80 text-foreground text-xs sm:text-sm md:text-base px-3 sm:px-4 py-2 sm:py-2.5 leading-tight"
                   onClick={scrollToCalendly}
                 >
-                  {service.cta}
-                  <ArrowRight className="ml-2 h-4 w-4" />
+                  <span className="whitespace-normal sm:whitespace-nowrap">{service.cta}</span>
+                  <ArrowRight className="ml-2 h-3 w-3 sm:h-4 sm:w-4 flex-shrink-0" />
                 </Button>
               </CardContent>
             </Card>
           ))}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {services.slice(2).map((service, index) => (
             <Card key={index} className="bg-card border-border hover:border-primary/50 transition-all duration-300 group">
-              <CardHeader className="pb-4">
-                <div className="p-3 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors w-fit mb-4">
-                  <service.icon className="h-6 w-6 text-primary" />
+              <CardHeader className="pb-4 p-4 sm:p-6">
+                <div className="p-2.5 sm:p-3 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors w-fit mb-3 sm:mb-4">
+                  <service.icon className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
                 </div>
-                <CardTitle className="text-lg font-bold text-foreground mb-2">
+                <CardTitle className="text-base sm:text-lg font-bold text-foreground mb-2">
                   {service.title}
                 </CardTitle>
-                <p className="text-sm text-muted-foreground">{service.subtitle}</p>
+                <p className="text-xs sm:text-sm text-muted-foreground">{service.subtitle}</p>
               </CardHeader>
-              <CardContent className="space-y-4">
-                <p className="text-sm text-muted-foreground">{service.description}</p>
-                <ul className="space-y-1.5">
+              <CardContent className="space-y-3 sm:space-y-4 p-4 sm:p-6 pt-0">
+                <p className="text-xs sm:text-sm text-muted-foreground">{service.description}</p>
+                <ul className="space-y-1 sm:space-y-1.5">
                   {service.features.slice(0, 4).map((feature, idx) => (
                     <li key={idx} className="flex items-start gap-2 text-xs text-muted-foreground">
                       <div className="w-1 h-1 rounded-full bg-accent mt-1.5 flex-shrink-0" />
-                      {feature}
+                      <span>{feature}</span>
                     </li>
                   ))}
                 </ul>
                 <Button 
                   variant="ghost" 
-                  className="w-full text-primary hover:text-primary hover:bg-primary/10 p-0 h-auto justify-start"
+                  className="w-full text-primary hover:text-primary hover:bg-primary/10 p-0 h-auto justify-start text-[11px] sm:text-xs md:text-sm leading-tight"
                   onClick={scrollToCalendly}
                 >
-                  {service.cta}
-                  <ArrowRight className="ml-2 h-4 w-4" />
+                  <span className="whitespace-normal sm:whitespace-nowrap">{service.cta}</span>
+                  <ArrowRight className="ml-2 h-3 w-3 sm:h-4 sm:w-4 flex-shrink-0" />
                 </Button>
               </CardContent>
             </Card>

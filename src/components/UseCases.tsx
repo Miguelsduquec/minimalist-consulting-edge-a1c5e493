@@ -104,82 +104,82 @@ const UseCases = () => {
           </p>
         </div>
 
-        <div className="space-y-8">
+        <div className="space-y-6 sm:space-y-8">
           {caseStudies.map((study, index) => (
             <Card key={index} className="bg-card border-border overflow-hidden">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
                 {/* Header Section */}
-                <div className="lg:col-span-3 bg-secondary/50 p-6 lg:p-8 flex flex-col justify-center">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="p-3 rounded-lg bg-primary/10">
-                      <study.icon className="h-6 w-6 text-primary" />
+                <div className="lg:col-span-3 bg-secondary/50 p-4 sm:p-6 lg:p-8 flex flex-col justify-center">
+                  <div className="flex items-center gap-3 mb-3 sm:mb-4">
+                    <div className="p-2.5 sm:p-3 rounded-lg bg-primary/10">
+                      <study.icon className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
                     </div>
                   </div>
-                  <p className="text-sm text-accent font-medium mb-1">{study.industry}</p>
-                  <h3 className="text-xl lg:text-2xl font-bold text-foreground mb-3">{study.title}</h3>
-                  <p className="text-sm text-muted-foreground">{study.context}</p>
+                  <p className="text-xs sm:text-sm text-accent font-medium mb-1">{study.industry}</p>
+                  <h3 className="text-lg sm:text-xl lg:text-2xl font-bold text-foreground mb-2 sm:mb-3">{study.title}</h3>
+                  <p className="text-xs sm:text-sm text-muted-foreground">{study.context}</p>
                 </div>
 
                 {/* Content Section */}
-                <div className="lg:col-span-9 p-6 lg:p-8">
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                <div className="lg:col-span-9 p-4 sm:p-6 lg:p-8">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-4 sm:mb-6">
                     <div>
-                      <h4 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
-                        <span className="w-2 h-2 rounded-full bg-destructive" />
+                      <h4 className="text-xs sm:text-sm font-semibold text-foreground mb-2 sm:mb-3 flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-destructive flex-shrink-0" />
                         Business Challenge
                       </h4>
-                      <ul className="space-y-2">
+                      <ul className="space-y-1.5 sm:space-y-2">
                         {study.challenge.map((item, idx) => (
-                          <li key={idx} className="text-sm text-muted-foreground flex items-start gap-2">
-                            <span className="text-muted-foreground/50">•</span>
-                            {item}
+                          <li key={idx} className="text-xs sm:text-sm text-muted-foreground flex items-start gap-2">
+                            <span className="text-muted-foreground/50 flex-shrink-0">•</span>
+                            <span>{item}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
 
                     <div>
-                      <h4 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
-                        <span className="w-2 h-2 rounded-full bg-primary" />
+                      <h4 className="text-xs sm:text-sm font-semibold text-foreground mb-2 sm:mb-3 flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-primary flex-shrink-0" />
                         Solution
                       </h4>
-                      <ul className="space-y-2">
+                      <ul className="space-y-1.5 sm:space-y-2">
                         {study.solution.map((item, idx) => (
-                          <li key={idx} className="text-sm text-muted-foreground flex items-start gap-2">
-                            <span className="text-muted-foreground/50">•</span>
-                            {item}
+                          <li key={idx} className="text-xs sm:text-sm text-muted-foreground flex items-start gap-2">
+                            <span className="text-muted-foreground/50 flex-shrink-0">•</span>
+                            <span>{item}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
 
                     <div>
-                      <h4 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
-                        <span className="w-2 h-2 rounded-full bg-accent" />
+                      <h4 className="text-xs sm:text-sm font-semibold text-foreground mb-2 sm:mb-3 flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-accent flex-shrink-0" />
                         Results
                       </h4>
-                      <ul className="space-y-2">
+                      <ul className="space-y-1.5 sm:space-y-2">
                         {study.results.map((item, idx) => (
-                          <li key={idx} className="text-sm text-muted-foreground flex items-start gap-2">
-                            <span className="text-muted-foreground/50">•</span>
-                            {item}
+                          <li key={idx} className="text-xs sm:text-sm text-muted-foreground flex items-start gap-2">
+                            <span className="text-muted-foreground/50 flex-shrink-0">•</span>
+                            <span>{item}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
                   </div>
 
-                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-4 border-t border-border">
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm font-medium text-accent">Strategic Impact:</span>
-                      <span className="text-sm text-muted-foreground">{study.impact}</span>
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 pt-3 sm:pt-4 border-t border-border">
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
+                      <span className="text-xs sm:text-sm font-medium text-accent">Strategic Impact:</span>
+                      <span className="text-xs sm:text-sm text-muted-foreground">{study.impact}</span>
                     </div>
                     <Button 
-                      className="bg-primary hover:bg-primary/90 text-primary-foreground shrink-0"
+                      className="bg-primary hover:bg-primary/90 text-primary-foreground shrink-0 text-[11px] sm:text-xs md:text-sm w-full sm:w-auto px-3 sm:px-4 py-2 sm:py-2.5 leading-tight"
                       onClick={scrollToCalendly}
                     >
-                      {study.cta}
-                      <ArrowRight className="ml-2 h-4 w-4" />
+                      <span className="whitespace-normal sm:whitespace-nowrap">{study.cta}</span>
+                      <ArrowRight className="ml-2 h-3 w-3 sm:h-4 sm:w-4 flex-shrink-0" />
                     </Button>
                   </div>
                 </div>

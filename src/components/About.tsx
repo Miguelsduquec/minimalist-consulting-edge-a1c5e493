@@ -36,31 +36,31 @@ const About = () => {
               Power Platform, and Dynamics 365.
             </p>
             
-            <div className="flex flex-wrap gap-4 mb-8">
-              <div className="flex items-center gap-2 text-muted-foreground">
-                <MapPin className="h-5 w-5 text-primary" />
+            <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 mb-6 sm:mb-8">
+              <div className="flex items-center gap-2 text-sm sm:text-base text-muted-foreground">
+                <MapPin className="h-4 w-4 sm:h-5 sm:w-5 text-primary flex-shrink-0" />
                 <span>Based in Lisbon, Portugal</span>
               </div>
-              <div className="flex items-center gap-2 text-muted-foreground">
-                <Globe className="h-5 w-5 text-primary" />
+              <div className="flex items-center gap-2 text-sm sm:text-base text-muted-foreground">
+                <Globe className="h-4 w-4 sm:h-5 sm:w-5 text-primary flex-shrink-0" />
                 <span>Remote & On-site Worldwide</span>
               </div>
             </div>
 
             <Button 
-              className="bg-primary hover:bg-primary/90 text-primary-foreground"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground text-sm sm:text-base px-4 sm:px-6 py-2 sm:py-2.5 leading-tight"
               onClick={scrollToCalendly}
             >
-              Work with Me
-              <ArrowRight className="ml-2 h-5 w-5" />
+              <span className="whitespace-nowrap">Work with Me</span>
+              <ArrowRight className="ml-2 h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0" />
             </Button>
           </div>
 
           {/* Photo and Certifications */}
-          <div className="flex flex-col items-center gap-8">
+          <div className="flex flex-col items-center gap-6 sm:gap-8">
             {/* Photo */}
-            <div className="relative">
-              <div className="w-64 h-80 rounded-2xl overflow-hidden border-2 border-border shadow-2xl">
+            <div className="relative w-full max-w-[200px] sm:max-w-[240px] md:max-w-xs lg:max-w-sm">
+              <div className="w-full aspect-[4/5] sm:w-56 sm:h-72 md:w-64 md:h-80 rounded-2xl overflow-hidden border-2 border-border shadow-2xl">
                 <img 
                   src="/lovable-uploads/47debf34-84f3-4549-9bd2-b6087b41af77.png"
                   alt="Miguel Duque - Microsoft Dynamics 365 & Power Platform Consultant"
@@ -68,31 +68,31 @@ const About = () => {
                 />
               </div>
               {/* Microsoft Partner Badge */}
-              <div className="absolute -bottom-4 -right-4 bg-card rounded-lg shadow-lg p-3 border border-border flex items-center gap-2">
-                <svg width="20" height="20" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <div className="absolute -bottom-3 -right-3 sm:-bottom-4 sm:-right-4 bg-card rounded-lg shadow-lg p-2 sm:p-3 border border-border flex items-center gap-1.5 sm:gap-2">
+                <svg width="16" height="16" className="sm:w-5 sm:h-5" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <rect width="11" height="11" fill="#F25022"/>
                   <rect x="12" width="11" height="11" fill="#7FBA00"/>
                   <rect y="12" width="11" height="11" fill="#00A4EF"/>
                   <rect x="12" y="12" width="11" height="11" fill="#FFB900"/>
                 </svg>
-                <span className="text-sm font-medium text-foreground">Microsoft Partner</span>
+                <span className="text-xs sm:text-sm font-medium text-foreground">Microsoft Partner</span>
               </div>
             </div>
 
             {/* Certifications */}
-            <div className="bg-card rounded-xl p-6 border border-border w-full max-w-sm">
-              <div className="flex items-center gap-2 mb-4">
-                <Award className="h-5 w-5 text-primary" />
-                <h3 className="font-semibold text-foreground">Microsoft Certified</h3>
+            <div className="bg-card rounded-xl p-4 sm:p-6 border border-border w-full max-w-sm">
+              <div className="flex items-center gap-2 mb-3 sm:mb-4">
+                <Award className="h-4 w-4 sm:h-5 sm:w-5 text-primary" />
+                <h3 className="text-sm sm:text-base font-semibold text-foreground">Microsoft Certified</h3>
               </div>
-              <div className="space-y-3">
+              <div className="space-y-2 sm:space-y-3">
                 {certifications.map((cert, index) => (
-                  <div key={index} className="flex items-center justify-between p-3 bg-secondary/50 rounded-lg">
+                  <div key={index} className="flex items-center justify-between p-2.5 sm:p-3 bg-secondary/50 rounded-lg">
                     <div>
-                      <span className="text-sm font-medium text-primary">{cert.code}</span>
+                      <span className="text-xs sm:text-sm font-medium text-primary">{cert.code}</span>
                       <p className="text-xs text-muted-foreground">{cert.name}</p>
                     </div>
-                    <Award className="h-4 w-4 text-muted-foreground" />
+                    <Award className="h-3 w-3 sm:h-4 sm:w-4 text-muted-foreground flex-shrink-0" />
                   </div>
                 ))}
               </div>
