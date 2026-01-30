@@ -16,13 +16,6 @@ const About = () => {
     { code: "PL-400", name: "Power Platform Developer" }
   ];
 
-  const stats = [
-    { value: "7+", label: "Years Experience" },
-    { value: "€1M+", label: "Client Revenue Range" },
-    { value: "4", label: "Key Industries" },
-    { value: "Global", label: "Remote Capable" }
-  ];
-
   return (
     <section id="about" className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-secondary/20">
       <div className="max-w-7xl mx-auto">
@@ -104,19 +97,6 @@ const About = () => {
                 ))}
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* Stats */}
-        <div className="bg-card rounded-2xl p-8 border border-border">
-          <h3 className="text-xl font-bold text-foreground mb-8 text-center">Expertise & Credentials</h3>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            {stats.map((stat, index) => (
-              <div key={index}>
-                <div className="text-2xl sm:text-3xl font-bold text-primary mb-2">{stat.value}</div>
-                <p className="text-sm text-muted-foreground">{stat.label}</p>
-              </div>
-            ))}
           </div>
         </div>
       </div>
