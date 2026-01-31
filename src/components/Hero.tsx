@@ -32,10 +32,17 @@ const Hero = () => {
         {/* Microsoft Partner Badge */}
         <div className="inline-flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full border border-border bg-secondary/50 backdrop-blur-sm mb-6 sm:mb-8">
           <div className="flex items-center gap-1">
-            <div className="w-1 h-1 bg-accent rounded-full animate-pulse" />
-            
+            <svg width="16" height="16" className="sm:w-5 sm:h-5" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="11" height="11" fill="#F25022"/>
+              <rect x="12" width="11" height="11" fill="#7FBA00"/>
+              <rect y="12" width="11" height="11" fill="#00A4EF"/>
+              <rect x="12" y="12" width="11" height="11" fill="#FFB900"/>
+            </svg>
           </div>
-          <span className="text-xs sm:text-sm font-medium text-muted-foreground"> Available for Projects</span>
+          <span className="text-xs sm:text-sm font-medium text-muted-foreground">Microsoft Partner</span>
+          <div className="w-1.5 h-1.5 bg-accent rounded-full animate-pulse" />
+          <span className="text-xs sm:text-sm font-medium text-muted-foreground">Available for Projects</span>
+
         </div>
 
         {/* Main Headline */}
