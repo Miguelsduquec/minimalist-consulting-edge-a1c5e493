@@ -83,7 +83,9 @@ const Footer = () => {
               <li>Power Platform Solutions</li>
               <li>Dynamics 365 Field Service</li>
               <li>Dynamics 365 Sales</li>
+              <li>Dynamics 365 Business Central</li>
               <li>Enterprise Integrations</li>
+
             </ul>
           </div>
         </div>

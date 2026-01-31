@@ -36,7 +36,7 @@ const UseCases = () => {
         "Faster turnaround on critical operations"
       ],
       impact: "Automation became a core operational capability, not just a cost-saving initiative.",
-      cta: "See how Intelligent Automation can scale your operations"
+      cta: "See how can we scale your operations"
     },
     {
       icon: Zap,
@@ -62,7 +62,7 @@ const UseCases = () => {
         "Increased service quality and reliability"
       ],
       impact: "Field operations shifted from reactive to proactive, data-driven execution.",
-      cta: "Optimize your field operations with Dynamics 365"
+      cta: "Optimize your Dynamics 365 Field Service"
     },
     {
       icon: Factory,
@@ -88,7 +88,7 @@ const UseCases = () => {
         "Faster sales execution"
       ],
       impact: "Sales operations became measurable, predictable, and scalable.",
-      cta: "Build a scalable sales engine with Dynamics 365"
+      cta: "Build a Scalable Sales Engine"
     }
   ];
 
