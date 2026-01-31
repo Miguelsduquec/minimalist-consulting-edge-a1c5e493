@@ -19,21 +19,22 @@ const UseCases = () => {
       context: "Large organization in the insurance sector with high-volume, compliance-driven back-office operations.",
       challenge: [
         "Repetitive administrative work",
-        "Multiple disconnected systems",
+        "Heavy email inbox management",
         "High error rates",
         "Limited scalability during peak periods"
       ],
       solution: [
         "Power Automate for orchestration",
-        "Power Automate Desktop for RPA where APIs were unavailable",
+        "Power Automate Desktop where manual data entry was required",
         "Centralized monitoring and error handling",
         "Full process ownership, not isolated task automation"
       ],
       results: [
         "Significant reduction in processing time",
-        "Substantial decrease in manual errors",
+        "Manual work reduced by 50%",
         "Improved scalability without increasing headcount",
-        "Faster turnaround on critical operations"
+        "Categorize claims and documents automatically",
+        "Reduced time to resolve claims by 50%"
       ],
       impact: "Automation became a core operational capability, not just a cost-saving initiative.",
       cta: "See how can we scale your operations"
