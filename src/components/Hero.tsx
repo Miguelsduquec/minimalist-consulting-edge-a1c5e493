@@ -18,7 +18,7 @@ const Hero = () => {
   };
 
   return (
-    <section className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-gradient-hero px-4 pb-12 pt-20 sm:px-6 lg:px-8">
+    <section className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-gradient-hero px-4 pb-12 pt-36 sm:px-6 sm:pt-40 lg:px-8 lg:pt-24">
       <div className="absolute left-[-6rem] top-16 size-72 rounded-full bg-primary/12 blur-3xl" />
       <div className="absolute bottom-[-8rem] right-[-5rem] size-80 rounded-full bg-accent/10 blur-3xl" />
       <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-transparent to-background/50" />

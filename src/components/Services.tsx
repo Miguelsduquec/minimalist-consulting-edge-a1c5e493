@@ -99,14 +99,16 @@ const Services = () => {
         </div>
 
         {/* 3 services side by side */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 items-stretch">
+        <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 xl:grid-cols-3 items-stretch">
           {services.map((service, index) => {
             const Icon = service.icon;
 
             return (
               <Card
                 key={index}
-                className="surface-panel h-full transition-all duration-300 hover:-translate-y-1 hover:border-primary/40"
+                className={`surface-panel h-full transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 ${
+                  index === 2 ? 'md:col-span-2 xl:col-span-1' : ''
+                }`}
               >
                 {/* Equal height + CTA pinned to bottom */}
                 <div className="h-full flex flex-col">

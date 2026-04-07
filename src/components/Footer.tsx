@@ -1,10 +1,24 @@
 import React from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 const Footer = () => {
+  const navigate = useNavigate();
+  const location = useLocation();
+
   const scrollToSection = (href: string) => {
+    if (!href.startsWith('#')) {
+      navigate(href);
+      return;
+    }
+
+    if (location.pathname !== '/') {
+      navigate(`/${href}`);
+      return;
+    }
+
     const element = document.querySelector(href);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
@@ -70,6 +84,14 @@ const Footer = () => {
                   className="text-muted-foreground hover:text-foreground transition-colors text-sm sm:text-base"
                 >
                   About
+                </button>
+              </li>
+              <li>
+                <button 
+                  onClick={() => scrollToSection('/blog')}
+                  className="text-muted-foreground hover:text-foreground transition-colors text-sm sm:text-base"
+                >
+                  Blog
                 </button>
               </li>
               <li>

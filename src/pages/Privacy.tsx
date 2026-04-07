@@ -6,7 +6,7 @@ const Privacy = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <div className="pt-24 pb-16 px-4 sm:px-6 lg:px-8">
+      <div className="px-4 pb-16 pt-36 sm:px-6 sm:pt-40 lg:px-8 lg:pt-28">
         <div className="max-w-4xl mx-auto">
           <h1 className="text-4xl font-bold text-foreground mb-8">Privacy Policy</h1>
           <div className="prose prose-lg max-w-none prose-invert">
