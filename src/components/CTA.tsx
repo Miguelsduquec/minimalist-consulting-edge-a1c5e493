@@ -11,17 +11,16 @@ const CTA = () => {
   };
 
   return (
-    <section id="calendly" className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-background">
+    <section id="calendly" className="bg-gradient-subtle px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
       <div className="max-w-4xl mx-auto">
-        {/* Calendly Integration */}
-        <div className="bg-card rounded-2xl p-4 sm:p-6 lg:p-10 border border-border mb-8 sm:mb-12">
+        <div className="surface-panel-strong mb-8 rounded-2xl p-4 sm:mb-12 sm:p-6 lg:p-10">
           <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-foreground mb-3 sm:mb-4 text-center px-2">
             Schedule Your Free Discovery Call
           </h2>
           <p className="text-muted-foreground mb-6 sm:mb-8 text-center text-sm sm:text-base lg:text-lg max-w-2xl mx-auto px-2">
             Book a 30-minute consultation to explore how Intelligent Automation and Dynamics 365 can transform your operations
           </p>
-          <div className="bg-secondary/30 rounded-lg p-2 sm:p-4 overflow-hidden">
+          <div className="overflow-hidden rounded-lg border border-border/70 bg-background/65 p-2 sm:p-4">
             <div 
               className="calendly-inline-widget" 
               data-url="https://calendly.com/miguel-duquec/30min"
@@ -30,8 +29,7 @@ const CTA = () => {
           </div>
         </div>
 
-        {/* Contact Information Section */}
-        <div className="bg-card rounded-2xl p-6 sm:p-8 lg:p-12 border border-border text-center">
+        <div className="surface-panel rounded-2xl p-6 text-center sm:p-8 lg:p-12">
           <h3 className="text-sm sm:text-base lg:text-lg text-muted-foreground mb-3 sm:mb-4">Office</h3>
           <div className="mb-6 sm:mb-8">
             <div className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-light text-foreground px-2">

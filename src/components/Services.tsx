@@ -85,7 +85,7 @@ const Services = () => {
   return (
     <section
       id="services"
-      className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-background"
+      className="bg-gradient-subtle px-4 py-20 sm:px-6 sm:py-28 lg:px-8"
     >
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-14 sm:mb-16">
@@ -106,13 +106,13 @@ const Services = () => {
             return (
               <Card
                 key={index}
-                className="bg-card border-border hover:border-primary/50 transition-all duration-300 h-full"
+                className="surface-panel h-full transition-all duration-300 hover:-translate-y-1 hover:border-primary/40"
               >
                 {/* Equal height + CTA pinned to bottom */}
                 <div className="h-full flex flex-col">
                   <CardHeader className="p-5 sm:p-6 pb-0">
                     <div className="flex items-start gap-3">
-                      <div className="p-3 rounded-xl bg-primary/10 flex-shrink-0">
+                      <div className="flex-shrink-0 rounded-xl bg-primary/10 p-3 ring-1 ring-primary/10">
                         <Icon className="h-6 w-6 text-primary" />
                       </div>
                       <div className="min-w-0">
@@ -173,7 +173,8 @@ const Services = () => {
                     {/* CTA pinned consistently at bottom (horizontal alignment across cards) */}
                     <div className="mt-auto pt-6 border-t border-border">
                       <Button
-                        className="w-full bg-secondary hover:bg-secondary/80 text-foreground text-xs sm:text-sm md:text-base px-4 py-2.5"
+                        variant="outline"
+                        className="w-full justify-between border-border/80 bg-background/80 px-4 py-2.5 text-xs sm:text-sm md:text-base hover:bg-background"
                         onClick={scrollToCalendly}
                       >
                         {service.cta}

@@ -17,7 +17,7 @@ const About = () => {
   return (
     <section
       id="about"
-      className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-secondary/20"
+      className="px-4 py-20 sm:px-6 sm:py-28 lg:px-8 bg-background"
     >
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center mb-16">
@@ -65,7 +65,7 @@ const About = () => {
           <div className="flex flex-col lg:flex-row items-center lg:items-start justify-center gap-6 lg:gap-4">
             {/* Photo + Partner badge */}
             <div className="relative w-full max-w-[220px] sm:max-w-[260px] lg:max-w-[240px] flex-shrink-0">
-              <div className="w-full aspect-[4/5] rounded-2xl overflow-hidden border-2 border-border shadow-2xl">
+              <div className="w-full aspect-[4/5] overflow-hidden rounded-2xl border border-border/70 shadow-[0_34px_90px_-50px_rgba(15,23,42,0.35)]">
                 <img
                   src="/lovable-uploads/47debf34-84f3-4549-9bd2-b6087b41af77.png"
                   alt="Miguel Duque - Microsoft Dynamics 365 & Power Platform Consultant"
@@ -73,9 +73,8 @@ const About = () => {
                 />
               </div>
 
-              {/* Microsoft Partner Badge — overlay, same width as photo */}
               <div className="absolute bottom-3 left-0 w-full px-3">
-                <div className="bg-card/95 backdrop-blur-sm rounded-full shadow-lg border border-border py-2.5 sm:py-3">
+                <div className="surface-panel rounded-full py-2.5 sm:py-3">
                   <div className="flex items-center justify-center gap-2">
                     <svg
                       width="18"
@@ -99,8 +98,7 @@ const About = () => {
               </div>
             </div>
 
-            {/* Certifications — aligned right of photo, nudged left */}
-            <div className="bg-card rounded-xl p-4 sm:p-6 border border-border w-full max-w-sm lg:max-w-[420px] lg:-ml-2">
+            <div className="surface-panel-strong w-full max-w-sm rounded-xl p-4 sm:p-6 lg:-ml-2 lg:max-w-[420px]">
               <div className="flex items-center gap-2 mb-3 sm:mb-4">
                 <Award className="h-4 w-4 sm:h-5 sm:w-5 text-primary" />
                 <h3 className="text-sm sm:text-base font-semibold text-foreground">
@@ -112,7 +110,7 @@ const About = () => {
                 {certifications.map((cert, index) => (
                   <div
                     key={index}
-                    className="flex items-center justify-between p-2.5 sm:p-3 bg-secondary/50 rounded-lg"
+                    className="flex items-center justify-between rounded-lg bg-background/75 p-2.5 sm:p-3"
                   >
                     <div>
                       <span className="text-xs sm:text-sm font-medium text-primary">

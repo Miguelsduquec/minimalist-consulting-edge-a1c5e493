@@ -94,7 +94,7 @@ const UseCases = () => {
   ];
 
   return (
-    <section id="use-cases" className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-secondary/30">
+    <section id="use-cases" className="px-4 py-20 sm:px-6 sm:py-28 lg:px-8 bg-secondary/35">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">
@@ -107,12 +107,11 @@ const UseCases = () => {
 
         <div className="space-y-6 sm:space-y-8">
           {caseStudies.map((study, index) => (
-            <Card key={index} className="bg-card border-border overflow-hidden">
+            <Card key={index} className="surface-panel overflow-hidden">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
-                {/* Header Section */}
-                <div className="lg:col-span-3 bg-secondary/50 p-4 sm:p-6 lg:p-8 flex flex-col justify-center">
+                <div className="lg:col-span-3 bg-secondary/55 p-4 sm:p-6 lg:p-8 flex flex-col justify-center">
                   <div className="flex items-center gap-3 mb-3 sm:mb-4">
-                    <div className="p-2.5 sm:p-3 rounded-lg bg-primary/10">
+                    <div className="rounded-lg bg-primary/10 p-2.5 ring-1 ring-primary/10 sm:p-3">
                       <study.icon className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
                     </div>
                   </div>

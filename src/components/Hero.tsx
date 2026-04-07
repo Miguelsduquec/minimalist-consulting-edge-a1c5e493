@@ -18,19 +18,21 @@ const Hero = () => {
   };
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center pt-16 pb-12 px-4 sm:px-6 lg:px-8 bg-gradient-hero overflow-hidden">
-      {/* Background gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-br from-background via-secondary/20 to-background opacity-90" />
-      
-      {/* Subtle grid pattern */}
-      <div className="absolute inset-0 opacity-5" style={{
+    <section className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-gradient-hero px-4 pb-12 pt-20 sm:px-6 lg:px-8">
+      <div className="absolute left-[-6rem] top-16 size-72 rounded-full bg-primary/12 blur-3xl" />
+      <div className="absolute bottom-[-8rem] right-[-5rem] size-80 rounded-full bg-accent/10 blur-3xl" />
+      <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-transparent to-background/50" />
+
+      <div
+        className="absolute inset-0 opacity-[0.14]"
+        style={{
         backgroundImage: `radial-gradient(circle at 1px 1px, hsl(var(--muted-foreground)) 1px, transparent 0)`,
         backgroundSize: '40px 40px'
-      }} />
+      }}
+      />
 
-      <div className="relative max-w-5xl mx-auto text-center z-10 px-4">
-        {/* Microsoft Partner Badge */}
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full border border-border bg-secondary/50 backdrop-blur-sm mb-6 sm:mb-8">
+      <div className="relative z-10 mx-auto max-w-5xl px-4 text-center">
+        <div className="surface-panel inline-flex items-center gap-2 rounded-full px-4 py-2.5 mb-6 sm:mb-8">
           <div className="flex items-center gap-1">
             <svg width="16" height="16" className="sm:w-5 sm:h-5" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect width="11" height="11" fill="#F25022"/>
@@ -40,32 +42,28 @@ const Hero = () => {
             </svg>
           </div>
           <span className="text-xs sm:text-sm font-medium text-muted-foreground">Microsoft Partner</span>
-          <div className="w-1.5 h-1.5 bg-accent rounded-full animate-pulse" />
+          <div className="size-1.5 rounded-full bg-accent animate-pulse" />
           <span className="text-xs sm:text-sm font-medium text-muted-foreground">Available for Projects</span>
-
         </div>
 
-        {/* Main Headline */}
         <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-4 sm:mb-6 leading-tight tracking-tight px-2">
           <span className="text-foreground">Automate. Integrate.</span>
           <br />
           <span className="text-gradient">Scale.</span>
         </h1>
 
-        {/* Subheadline */}
         <p className="text-base sm:text-lg md:text-xl text-muted-foreground mb-3 sm:mb-4 max-w-3xl mx-auto leading-relaxed px-2">
           Intelligent Automation & Dynamics 365 consulting for high-performance operations.
         </p>
-        
+
         <p className="text-sm sm:text-base md:text-lg text-muted-foreground/80 mb-8 sm:mb-10 max-w-2xl mx-auto px-2">
           Built for scalable operations, measurable ROI, and enterprise-grade reliability.
         </p>
 
-        {/* CTA Buttons */}
         <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center px-2">
           <Button 
             size="lg" 
-            className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 py-4 sm:px-6 sm:py-5 md:px-8 md:py-6 text-sm sm:text-base md:text-lg font-medium rounded-lg shadow-lg shadow-primary/25 transition-all hover:shadow-xl hover:shadow-primary/30 w-full sm:w-auto leading-tight"
+            className="px-4 py-4 sm:px-6 sm:py-5 md:px-8 md:py-6 text-sm sm:text-base md:text-lg font-medium rounded-lg shadow-lg transition-all hover:-translate-y-0.5 w-full sm:w-auto leading-tight"
             onClick={scrollToCalendly}
           >
             <Calendar className="mr-2 h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0" />
@@ -75,23 +73,22 @@ const Hero = () => {
           <Button 
             variant="outline" 
             size="lg" 
-            className="border-border bg-secondary/50 text-foreground hover:bg-secondary px-4 py-4 sm:px-6 sm:py-5 md:px-8 md:py-6 text-sm sm:text-base md:text-lg font-medium rounded-lg w-full sm:w-auto leading-tight"
+            className="border-primary/15 bg-background/80 text-foreground hover:bg-background px-4 py-4 sm:px-6 sm:py-5 md:px-8 md:py-6 text-sm sm:text-base md:text-lg font-medium rounded-lg shadow-sm w-full sm:w-auto leading-tight"
             onClick={scrollToServices}
           >
             <span className="whitespace-nowrap">Explore Services</span>
           </Button>
         </div>
 
-        {/* Trust indicators */}
         <div className="mt-12 sm:mt-16 pt-6 sm:pt-8 border-t border-border/50 px-2">
           <p className="text-xs sm:text-sm text-muted-foreground mb-4 sm:mb-6">
             Trusted by enterprise environments across multiple industries
           </p>
           <div className="flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-6 text-muted-foreground/60 text-xs sm:text-sm">
-            <span className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg bg-secondary/30">Insurance</span>
-            <span className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg bg-secondary/30">Energy & Utilities</span>
-            <span className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg bg-secondary/30">Manufacturing</span>
-            <span className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg bg-secondary/30">Healthcare</span>
+            <span className="rounded-lg border border-border/70 bg-background/70 px-3 py-1.5 sm:px-4 sm:py-2 shadow-sm">Insurance</span>
+            <span className="rounded-lg border border-border/70 bg-background/70 px-3 py-1.5 sm:px-4 sm:py-2 shadow-sm">Energy & Utilities</span>
+            <span className="rounded-lg border border-border/70 bg-background/70 px-3 py-1.5 sm:px-4 sm:py-2 shadow-sm">Manufacturing</span>
+            <span className="rounded-lg border border-border/70 bg-background/70 px-3 py-1.5 sm:px-4 sm:py-2 shadow-sm">Healthcare</span>
           </div>
         </div>
       </div>

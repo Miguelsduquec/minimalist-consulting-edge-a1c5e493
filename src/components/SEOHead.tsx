@@ -20,12 +20,15 @@ const SEOHead: React.FC<SEOHeadProps> = ({
   type = "website",
   structuredData
 }) => {
+  const brandLogo = "https://www.polped.com/logo-polped.png";
+
   const defaultStructuredData = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "name": "POLPED - Intelligent Automation & Dynamics 365 Consulting",
     "description": description,
     "url": url,
+    "logo": brandLogo,
     "image": image,
     "telephone": "+351914394752",
     "email": "info@polped.com",

@@ -9,22 +9,31 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-secondary/50 border-t border-border py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
+    <footer className="border-t border-border/80 bg-secondary/55 px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-          {/* Brand */}
           <div className="col-span-1">
-            <div className="flex items-center gap-3 mb-4">
-              <h3 className="text-xl sm:text-2xl font-bold text-foreground">POLPED</h3>
-              <div className="flex items-center gap-1.5 px-2 py-1 rounded bg-background/50 border border-border">
-                <svg width="14" height="14" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect width="11" height="11" fill="#F25022"/>
-                  <rect x="12" width="11" height="11" fill="#7FBA00"/>
-                  <rect y="12" width="11" height="11" fill="#00A4EF"/>
-                  <rect x="12" y="12" width="11" height="11" fill="#FFB900"/>
-                </svg>
-                <span className="text-xs text-muted-foreground">Microsoft Partner</span>
+            <div className="mb-4 flex items-center gap-3">
+              <img
+                src="/logo-polped.png"
+                alt="Polped logo"
+                className="h-14 w-auto sm:h-16"
+              />
+              <div>
+                <h3 className="text-xl font-bold text-foreground sm:text-2xl">POLPED</h3>
+                <p className="text-xs uppercase tracking-[0.28em] text-muted-foreground">
+                  Consultancy
+                </p>
               </div>
+            </div>
+            <div className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-background/70 px-2.5 py-1 shadow-sm">
+              <svg width="14" height="14" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="11" height="11" fill="#F25022"/>
+                <rect x="12" width="11" height="11" fill="#7FBA00"/>
+                <rect y="12" width="11" height="11" fill="#00A4EF"/>
+                <rect x="12" y="12" width="11" height="11" fill="#FFB900"/>
+              </svg>
+              <span className="text-xs text-muted-foreground">Microsoft Partner</span>
             </div>
             <p className="text-muted-foreground mb-4 text-sm sm:text-base max-w-sm">
               Intelligent Automation & Dynamics 365 Consulting. Enterprise-grade solutions for scalable operations.
@@ -36,7 +45,6 @@ const Footer = () => {
             </div>
           </div>
           
-          {/* Navigation */}
           <div>
             <h4 className="text-base sm:text-lg font-semibold text-foreground mb-4">Navigation</h4>
             <ul className="space-y-3">
@@ -75,7 +83,6 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Services */}
           <div>
             <h4 className="text-base sm:text-lg font-semibold text-foreground mb-4">Services</h4>
             <ul className="space-y-3 text-muted-foreground text-sm sm:text-base">
@@ -90,7 +97,7 @@ const Footer = () => {
           </div>
         </div>
         
-        <div className="border-t border-border pt-8">
+        <div className="border-t border-border/80 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-muted-foreground text-xs sm:text-sm">
               &copy; 2025 POLPED. All rights reserved.
