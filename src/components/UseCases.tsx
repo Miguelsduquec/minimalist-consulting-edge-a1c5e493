@@ -109,19 +109,19 @@ const UseCases = () => {
           {caseStudies.map((study, index) => (
             <Card key={index} className="surface-panel overflow-hidden">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
-                <div className="lg:col-span-3 bg-secondary/55 p-4 sm:p-6 lg:p-8 flex flex-col justify-center">
+                <div className="flex flex-col justify-center bg-secondary/55 p-4 sm:p-6 lg:col-span-3 lg:p-8">
                   <div className="flex items-center gap-3 mb-3 sm:mb-4">
                     <div className="rounded-lg bg-primary/10 p-2.5 ring-1 ring-primary/10 sm:p-3">
                       <study.icon className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
                     </div>
                   </div>
                   <p className="text-xs sm:text-sm text-accent font-medium mb-1">{study.industry}</p>
-                  <h3 className="text-lg sm:text-xl lg:text-2xl font-bold text-foreground mb-2 sm:mb-3">{study.title}</h3>
-                  <p className="text-xs sm:text-sm text-muted-foreground">{study.context}</p>
+                  <h3 className="mb-2 break-words text-lg font-bold text-foreground sm:mb-3 sm:text-xl lg:text-2xl">{study.title}</h3>
+                  <p className="text-xs leading-6 text-muted-foreground sm:text-sm">{study.context}</p>
                 </div>
 
                 {/* Content Section */}
-                <div className="lg:col-span-9 p-4 sm:p-6 lg:p-8">
+                <div className="min-w-0 p-4 sm:p-6 lg:col-span-9 lg:p-8">
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-4 sm:mb-6">
                     <div>
                       <h4 className="text-xs sm:text-sm font-semibold text-foreground mb-2 sm:mb-3 flex items-center gap-2">
@@ -169,13 +169,13 @@ const UseCases = () => {
                     </div>
                   </div>
 
-                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 pt-3 sm:pt-4 border-t border-border">
-                    <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
+                  <div className="flex flex-col items-start justify-between gap-3 border-t border-border pt-3 sm:flex-row sm:items-center sm:gap-4 sm:pt-4">
+                    <div className="flex min-w-0 flex-col gap-1 sm:flex-row sm:items-center sm:gap-2">
                       <span className="text-xs sm:text-sm font-medium text-accent">Strategic Impact:</span>
                       <span className="text-xs sm:text-sm text-muted-foreground">{study.impact}</span>
                     </div>
                     <Button 
-                      className="bg-primary hover:bg-primary/90 text-primary-foreground shrink-0 text-[11px] sm:text-xs md:text-sm w-full sm:w-auto px-3 sm:px-4 py-2 sm:py-2.5 leading-tight"
+                      className="h-auto w-full shrink-0 bg-primary px-3 py-2 text-[11px] leading-tight text-primary-foreground hover:bg-primary/90 sm:w-auto sm:px-4 sm:py-2.5 sm:text-xs md:text-sm"
                       onClick={scrollToCalendly}
                     >
                       <span className="whitespace-normal sm:whitespace-nowrap">{study.cta}</span>

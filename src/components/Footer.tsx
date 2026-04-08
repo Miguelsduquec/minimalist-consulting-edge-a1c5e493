@@ -24,9 +24,9 @@ const Footer = () => {
 
   return (
     <footer className="border-t border-border/80 bg-secondary/55 px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-          <div className="col-span-1">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-10 grid grid-cols-1 gap-6 sm:gap-8 md:mb-12 md:grid-cols-3">
+          <div className="col-span-1 min-w-0">
             <div className="mb-4 flex items-center gap-3">
               <img
                 src="/logo-polped.png"
@@ -49,23 +49,23 @@ const Footer = () => {
               </svg>
               <span className="text-xs text-muted-foreground">Microsoft Partner</span>
             </div>
-            <p className="text-muted-foreground mb-4 text-sm sm:text-base max-w-sm">
+            <p className="mb-4 max-w-sm text-sm text-muted-foreground sm:text-base">
               Intelligent Automation & Dynamics 365 Consulting. Enterprise-grade solutions for scalable operations.
             </p>
             <div className="space-y-2">
-              <p className="text-muted-foreground text-sm">info@polped.com</p>
-              <p className="text-muted-foreground text-sm">+351 914 394 752</p>
-              <p className="text-muted-foreground text-sm">Lisbon, Portugal • Worldwide</p>
+              <p className="break-all text-sm text-muted-foreground">info@polped.com</p>
+              <p className="text-sm text-muted-foreground">+351 914 394 752</p>
+              <p className="text-sm text-muted-foreground">Lisbon, Portugal • Worldwide</p>
             </div>
           </div>
           
-          <div>
+          <div className="min-w-0">
             <h4 className="text-base sm:text-lg font-semibold text-foreground mb-4">Navigation</h4>
             <ul className="space-y-3">
               <li>
                 <button 
                   onClick={() => scrollToSection('#services')} 
-                  className="text-muted-foreground hover:text-foreground transition-colors text-sm sm:text-base"
+                  className="text-left text-sm leading-6 text-muted-foreground transition-colors hover:text-foreground sm:text-base"
                 >
                   Services
                 </button>
@@ -73,7 +73,7 @@ const Footer = () => {
               <li>
                 <button 
                   onClick={() => scrollToSection('#use-cases')} 
-                  className="text-muted-foreground hover:text-foreground transition-colors text-sm sm:text-base"
+                  className="text-left text-sm leading-6 text-muted-foreground transition-colors hover:text-foreground sm:text-base"
                 >
                   Case Studies
                 </button>
@@ -81,7 +81,7 @@ const Footer = () => {
               <li>
                 <button 
                   onClick={() => scrollToSection('#about')} 
-                  className="text-muted-foreground hover:text-foreground transition-colors text-sm sm:text-base"
+                  className="text-left text-sm leading-6 text-muted-foreground transition-colors hover:text-foreground sm:text-base"
                 >
                   About
                 </button>
@@ -89,7 +89,7 @@ const Footer = () => {
               <li>
                 <button 
                   onClick={() => scrollToSection('/blog')}
-                  className="text-muted-foreground hover:text-foreground transition-colors text-sm sm:text-base"
+                  className="text-left text-sm leading-6 text-muted-foreground transition-colors hover:text-foreground sm:text-base"
                 >
                   Blog
                 </button>
@@ -97,7 +97,7 @@ const Footer = () => {
               <li>
                 <button 
                   onClick={() => scrollToSection('#calendly')} 
-                  className="text-muted-foreground hover:text-foreground transition-colors text-sm sm:text-base"
+                  className="text-left text-sm leading-6 text-muted-foreground transition-colors hover:text-foreground sm:text-base"
                 >
                   Contact
                 </button>
@@ -105,7 +105,7 @@ const Footer = () => {
             </ul>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <h4 className="text-base sm:text-lg font-semibold text-foreground mb-4">Services</h4>
             <ul className="space-y-3 text-muted-foreground text-sm sm:text-base">
               <li>Intelligent Automation</li>
@@ -120,13 +120,13 @@ const Footer = () => {
         </div>
         
         <div className="border-t border-border/80 pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-muted-foreground text-xs sm:text-sm">
+          <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-xs text-muted-foreground sm:text-sm">
               &copy; 2025 POLPED. All rights reserved.
             </p>
-            <div className="flex space-x-6">
-              <a href="/privacy" className="text-muted-foreground hover:text-foreground text-xs sm:text-sm transition-colors">Privacy Policy</a>
-              <a href="/terms" className="text-muted-foreground hover:text-foreground text-xs sm:text-sm transition-colors">Terms of Service</a>
+            <div className="flex flex-wrap gap-x-4 gap-y-2 sm:gap-x-6">
+              <a href="/privacy" className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm">Privacy Policy</a>
+              <a href="/terms" className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm">Terms of Service</a>
             </div>
           </div>
         </div>

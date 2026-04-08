@@ -6,9 +6,19 @@ interface SEOHeadProps {
   description?: string;
   keywords?: string;
   image?: string;
+  imageAlt?: string;
   url?: string;
   type?: string;
-  structuredData?: object;
+  canonicalUrl?: string;
+  robots?: string;
+  author?: string;
+  section?: string;
+  publishedTime?: string;
+  modifiedTime?: string;
+  tags?: string[];
+  language?: 'pt-PT' | 'en';
+  structuredData?: object | object[];
+  includeDefaultStructuredData?: boolean;
 }
 
 const SEOHead: React.FC<SEOHeadProps> = ({
@@ -16,11 +26,24 @@ const SEOHead: React.FC<SEOHeadProps> = ({
   description = "Expert Intelligent Automation, Microsoft Power Platform, and Dynamics 365 consulting for enterprise operations. Scalable solutions for Insurance, Energy, Manufacturing. Book a free discovery call.",
   keywords = "intelligent automation consulting, business process automation consulting, microsoft power platform consultant, power automate consulting services, dynamics 365 consultant, dynamics 365 field service implementation, dynamics 365 sales consulting, rpa with power automate, enterprise automation solutions, power platform developer, copilot studio, azure integration",
   image = "https://www.polped.com/miguel-duque-consultant.jpg",
+  imageAlt = 'Polped consulting website preview image',
   url = "https://www.polped.com",
   type = "website",
-  structuredData
+  canonicalUrl,
+  robots = 'index,follow',
+  author,
+  section,
+  publishedTime,
+  modifiedTime,
+  tags = [],
+  language = 'en',
+  structuredData,
+  includeDefaultStructuredData = true,
 }) => {
   const brandLogo = "https://www.polped.com/logo-polped.png";
+  const resolvedCanonicalUrl = canonicalUrl || url;
+  const ogLocale = language === 'pt-PT' ? 'pt_PT' : 'en_GB';
+  const htmlLang = language === 'pt-PT' ? 'pt-PT' : 'en';
 
   const defaultStructuredData = {
     "@context": "https://schema.org",
@@ -67,39 +90,58 @@ const SEOHead: React.FC<SEOHeadProps> = ({
     ]
   };
 
+  const structuredDataEntries = structuredData
+    ? Array.isArray(structuredData)
+      ? structuredData
+      : [structuredData]
+    : includeDefaultStructuredData
+      ? [defaultStructuredData]
+      : [];
+
   return (
     <Helmet>
-      {/* Primary Meta Tags */}
+      <html lang={htmlLang} />
       <title>{title}</title>
       <meta name="title" content={title} />
       <meta name="description" content={description} />
       <meta name="keywords" content={keywords} />
-      
-      {/* Open Graph / Facebook */}
+      <meta name="robots" content={robots} />
+      {author && <meta name="author" content={author} />}
+
       <meta property="og:type" content={type} />
-      <meta property="og:url" content={url} />
+      <meta property="og:url" content={resolvedCanonicalUrl} />
+      <meta property="og:site_name" content="Polped" />
+      <meta property="og:locale" content={ogLocale} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={image} />
-      
-      {/* Twitter */}
+      <meta property="og:image:alt" content={imageAlt} />
+
+      {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+      {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+      {author && <meta property="article:author" content={author} />}
+      {section && <meta property="article:section" content={section} />}
+      {tags.map((tag) => (
+        <meta key={tag} property="article:tag" content={tag} />
+      ))}
+
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:url" content={url} />
+      <meta name="twitter:url" content={resolvedCanonicalUrl} />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={image} />
-      
-      {/* Canonical URL */}
-      <link rel="canonical" href={url} />
+      <meta name="twitter:image:alt" content={imageAlt} />
 
-      {/* Geographic targeting */}
+      <link rel="canonical" href={resolvedCanonicalUrl} />
+
       <meta name="geo.region" content="PT" />
       <meta name="geo.placename" content="Lisbon" />
-      
-      {/* Structured Data */}
-      <script type="application/ld+json">
-        {JSON.stringify(structuredData || defaultStructuredData)}
-      </script>
+
+      {structuredDataEntries.map((entry, index) => (
+        <script key={index} type="application/ld+json">
+          {JSON.stringify(entry)}
+        </script>
+      ))}
     </Helmet>
   );
 };

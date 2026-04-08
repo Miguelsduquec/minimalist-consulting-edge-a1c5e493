@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" fill="none">
+  <rect width="1600" height="900" rx="48" fill="#F7F5EF"/>
+  <rect x="70" y="70" width="1460" height="760" rx="36" fill="url(#bg5)"/>
+  <circle cx="1168" cy="274" r="122" fill="#DCEAF7"/>
+  <path d="M210 234C384 122 620 108 826 188C1030 268 1208 294 1368 230" stroke="#0B3C66" stroke-width="18" stroke-linecap="round"/>
+  <path d="M194 684C398 582 610 560 810 604C1014 648 1168 740 1376 680" stroke="#C9A142" stroke-width="18" stroke-linecap="round"/>
+  <path d="M1008 370L1098 236L1180 402H1128L1210 562H1018L1084 444H1008Z" fill="#0B3C66" opacity="0.9"/>
+  <rect x="1166" y="366" width="128" height="128" rx="26" fill="#FDFCF8" stroke="#D5E0EB" stroke-width="4"/>
+  <rect x="1202" y="406" width="56" height="12" rx="6" fill="#C9A142"/>
+  <rect x="1202" y="436" width="42" height="12" rx="6" fill="#0B3C66"/>
+  <text x="150" y="235" fill="#0B3C66" font-family="Georgia, serif" font-size="38" letter-spacing="4">POLPED INSIGHTS</text>
+  <text x="150" y="420" fill="#0F172A" font-family="Georgia, serif" font-size="82" font-weight="700">Azure e</text>
+  <text x="150" y="518" fill="#0F172A" font-family="Georgia, serif" font-size="82" font-weight="700">Dynamics 365</text>
+  <text x="150" y="616" fill="#0F172A" font-family="Georgia, serif" font-size="82" font-weight="700">em integracao</text>
+  <text x="150" y="724" fill="#526074" font-family="Arial, sans-serif" font-size="34">Quando a camada de integracao cria escala e consistencia.</text>
+  <defs>
+    <linearGradient id="bg5" x1="70" y1="70" x2="1530" y2="830" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFDF8"/>
+      <stop offset="0.54" stop-color="#EEF5FB"/>
+      <stop offset="1" stop-color="#F8FBF8"/>
+    </linearGradient>
+  </defs>
+</svg>

@@ -53,10 +53,10 @@ const About = () => {
             </div>
 
             <Button
-              className="bg-primary hover:bg-primary/90 text-primary-foreground text-sm sm:text-base px-4 sm:px-6 py-2 sm:py-2.5 leading-tight"
+              className="h-auto w-full bg-primary px-4 py-3 text-sm leading-tight text-primary-foreground hover:bg-primary/90 sm:w-auto sm:px-6 sm:text-base"
               onClick={scrollToCalendly}
             >
-              <span className="whitespace-nowrap">Work with Me</span>
+              <span className="whitespace-normal sm:whitespace-nowrap">Work with Me</span>
               <ArrowRight className="ml-2 h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0" />
             </Button>
           </div>
@@ -98,7 +98,7 @@ const About = () => {
               </div>
             </div>
 
-            <div className="surface-panel-strong w-full max-w-sm rounded-xl p-4 sm:p-6 lg:-ml-2 lg:max-w-[420px]">
+            <div className="surface-panel-strong w-full max-w-md rounded-xl p-4 sm:p-6 lg:-ml-2 lg:max-w-[420px]">
               <div className="flex items-center gap-2 mb-3 sm:mb-4">
                 <Award className="h-4 w-4 sm:h-5 sm:w-5 text-primary" />
                 <h3 className="text-sm sm:text-base font-semibold text-foreground">
@@ -110,13 +110,13 @@ const About = () => {
                 {certifications.map((cert, index) => (
                   <div
                     key={index}
-                    className="flex items-center justify-between rounded-lg bg-background/75 p-2.5 sm:p-3"
+                    className="flex items-center justify-between gap-3 rounded-lg bg-background/75 p-2.5 sm:p-3"
                   >
-                    <div>
+                    <div className="min-w-0">
                       <span className="text-xs sm:text-sm font-medium text-primary">
                         {cert.code}
                       </span>
-                      <p className="text-xs text-muted-foreground">
+                      <p className="break-words text-xs text-muted-foreground">
                         {cert.name}
                       </p>
                     </div>

@@ -31,8 +31,8 @@ const Hero = () => {
       }}
       />
 
-      <div className="relative z-10 mx-auto max-w-5xl px-4 text-center">
-        <div className="surface-panel inline-flex items-center gap-2 rounded-full px-4 py-2.5 mb-6 sm:mb-8">
+      <div className="relative z-10 mx-auto max-w-5xl px-2 text-center sm:px-4">
+        <div className="surface-panel inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-full px-4 py-2.5 mb-6 sm:mb-8">
           <div className="flex items-center gap-1">
             <svg width="16" height="16" className="sm:w-5 sm:h-5" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect width="11" height="11" fill="#F25022"/>
@@ -46,28 +46,28 @@ const Hero = () => {
           <span className="text-xs sm:text-sm font-medium text-muted-foreground">Available for Projects</span>
         </div>
 
-        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-4 sm:mb-6 leading-tight tracking-tight px-2">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-4 sm:mb-6 leading-tight tracking-tight px-1 sm:px-2">
           <span className="text-foreground">Automate. Integrate.</span>
           <br />
           <span className="text-gradient">Scale.</span>
         </h1>
 
         <p className="text-base sm:text-lg md:text-xl text-muted-foreground mb-3 sm:mb-4 max-w-3xl mx-auto leading-relaxed px-2">
-          Intelligent Automation & Dynamics 365 consulting for high-performance operations.
+          Microsoft Dynamics 365 & Intelligent Automation consulting for high-performance operations.
         </p>
 
         <p className="text-sm sm:text-base md:text-lg text-muted-foreground/80 mb-8 sm:mb-10 max-w-2xl mx-auto px-2">
           Built for scalable operations, measurable ROI, and enterprise-grade reliability.
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center px-2">
+        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-stretch sm:items-center px-1 sm:px-2">
           <Button 
             size="lg" 
             className="px-4 py-4 sm:px-6 sm:py-5 md:px-8 md:py-6 text-sm sm:text-base md:text-lg font-medium rounded-lg shadow-lg transition-all hover:-translate-y-0.5 w-full sm:w-auto leading-tight"
             onClick={scrollToCalendly}
           >
             <Calendar className="mr-2 h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0" />
-            <span className="whitespace-nowrap">Book a Discovery Call</span>
+            <span className="whitespace-normal sm:whitespace-nowrap">Book a Discovery Call</span>
             <ArrowRight className="ml-2 h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0" />
           </Button>
           <Button 
@@ -76,7 +76,7 @@ const Hero = () => {
             className="border-primary/15 bg-background/80 text-foreground hover:bg-background px-4 py-4 sm:px-6 sm:py-5 md:px-8 md:py-6 text-sm sm:text-base md:text-lg font-medium rounded-lg shadow-sm w-full sm:w-auto leading-tight"
             onClick={scrollToServices}
           >
-            <span className="whitespace-nowrap">Explore Services</span>
+            <span className="whitespace-normal sm:whitespace-nowrap">Explore Services</span>
           </Button>
         </div>
 

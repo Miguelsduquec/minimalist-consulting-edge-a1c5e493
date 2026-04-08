@@ -24,7 +24,7 @@ const CTA = () => {
             <div 
               className="calendly-inline-widget" 
               data-url="https://calendly.com/miguel-duquec/30min"
-              style={{ minWidth: '280px', height: '600px', width: '100%' }}
+              style={{ minWidth: '0', height: '600px', width: '100%' }}
             ></div>
           </div>
         </div>
@@ -41,10 +41,10 @@ const CTA = () => {
             <h5 className="text-sm sm:text-base lg:text-lg text-muted-foreground mb-3 sm:mb-4">Phone</h5>
             <button
               onClick={handlePhoneClick}
-              className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-light text-foreground hover:text-primary transition-colors flex items-center justify-center gap-2 sm:gap-3 mx-auto group px-2"
+              className="group mx-auto flex flex-wrap items-center justify-center gap-2 px-2 text-center text-lg font-light text-foreground transition-colors hover:text-primary sm:flex-nowrap sm:gap-3 sm:text-xl md:text-2xl lg:text-3xl"
             >
               <span className="break-all">(+351) 914 394 752</span>
-              <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 transform group-hover:translate-x-1 transition-transform flex-shrink-0" />
+              <ArrowRight className="h-4 w-4 flex-shrink-0 transition-transform group-hover:translate-x-1 sm:h-5 sm:w-5 lg:h-6 lg:w-6" />
             </button>
           </div>
           
@@ -52,10 +52,10 @@ const CTA = () => {
             <h5 className="text-sm sm:text-base lg:text-lg text-muted-foreground mb-3 sm:mb-4">Email</h5>
             <button
               onClick={handleEmailClick}
-              className="text-base sm:text-lg md:text-xl lg:text-2xl xl:text-3xl font-light text-foreground hover:text-primary transition-colors flex items-center justify-center gap-2 sm:gap-3 mx-auto group break-all px-2"
+              className="group mx-auto flex flex-wrap items-center justify-center gap-2 break-all px-2 text-center text-base font-light text-foreground transition-colors hover:text-primary sm:flex-nowrap sm:gap-3 sm:text-lg md:text-xl lg:text-2xl xl:text-3xl"
             >
               <span>info@polped.com</span>
-              <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 transform group-hover:translate-x-1 transition-transform flex-shrink-0" />
+              <ArrowRight className="h-4 w-4 flex-shrink-0 transition-transform group-hover:translate-x-1 sm:h-5 sm:w-5 lg:h-6 lg:w-6" />
             </button>
           </div>
         </div>

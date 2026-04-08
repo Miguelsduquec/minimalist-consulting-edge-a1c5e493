@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" fill="none">
+  <rect width="1600" height="900" rx="48" fill="#F7F5EF"/>
+  <rect x="70" y="70" width="1460" height="760" rx="36" fill="url(#bg4)"/>
+  <path d="M180 214C418 106 650 98 848 184C1026 262 1228 298 1368 258" stroke="#0B3C66" stroke-width="18" stroke-linecap="round"/>
+  <path d="M156 704C326 620 500 580 690 600C916 624 1128 750 1348 690" stroke="#C9A142" stroke-width="18" stroke-linecap="round"/>
+  <rect x="980" y="214" width="306" height="420" rx="28" fill="#FDFCF8" stroke="#D7E0EA" stroke-width="4"/>
+  <rect x="1040" y="278" width="186" height="18" rx="9" fill="#0B3C66"/>
+  <rect x="1040" y="332" width="146" height="14" rx="7" fill="#C9A142"/>
+  <rect x="1040" y="388" width="196" height="14" rx="7" fill="#CAD7E5"/>
+  <rect x="1040" y="444" width="176" height="14" rx="7" fill="#CAD7E5"/>
+  <rect x="1040" y="500" width="218" height="14" rx="7" fill="#CAD7E5"/>
+  <circle cx="1128" cy="574" r="42" fill="#E1ECF7"/>
+  <text x="150" y="235" fill="#0B3C66" font-family="Georgia, serif" font-size="38" letter-spacing="4">POLPED INSIGHTS</text>
+  <text x="150" y="420" fill="#0F172A" font-family="Georgia, serif" font-size="82" font-weight="700">RPA no backoffice</text>
+  <text x="150" y="518" fill="#0F172A" font-family="Georgia, serif" font-size="82" font-weight="700">financeiro</text>
+  <text x="150" y="626" fill="#526074" font-family="Arial, sans-serif" font-size="34">Automacao para tarefas repetitivas com menos erro manual.</text>
+  <defs>
+    <linearGradient id="bg4" x1="70" y1="70" x2="1530" y2="830" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFDF7"/>
+      <stop offset="0.57" stop-color="#EEF5FB"/>
+      <stop offset="1" stop-color="#F8FBF7"/>
+    </linearGradient>
+  </defs>
+</svg>

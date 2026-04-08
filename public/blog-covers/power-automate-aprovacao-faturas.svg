@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" fill="none">
+  <rect width="1600" height="900" rx="48" fill="#F7F5EF"/>
+  <rect x="70" y="70" width="1460" height="760" rx="36" fill="url(#bg1)"/>
+  <path d="M220 220C390 80 640 55 860 150C1050 232 1264 238 1370 150" stroke="#0B3C66" stroke-width="18" stroke-linecap="round" opacity="0.9"/>
+  <path d="M1210 690C1030 828 760 860 536 756C366 678 220 664 140 726" stroke="#C9A142" stroke-width="18" stroke-linecap="round" opacity="0.9"/>
+  <circle cx="1160" cy="268" r="108" fill="#D9E7F5"/>
+  <circle cx="398" cy="646" r="136" fill="#E8D8A5" opacity="0.8"/>
+  <text x="150" y="235" fill="#0B3C66" font-family="Georgia, serif" font-size="38" letter-spacing="4">POLPED INSIGHTS</text>
+  <text x="150" y="430" fill="#0F172A" font-family="Georgia, serif" font-size="88" font-weight="700">Power Automate</text>
+  <text x="150" y="530" fill="#0F172A" font-family="Georgia, serif" font-size="88" font-weight="700">para aprovacao</text>
+  <text x="150" y="630" fill="#0F172A" font-family="Georgia, serif" font-size="88" font-weight="700">de faturas</text>
+  <text x="150" y="728" fill="#526074" font-family="Arial, sans-serif" font-size="34">Fluxos financeiros com menos atraso, mais controlo e melhor visibilidade.</text>
+  <defs>
+    <linearGradient id="bg1" x1="70" y1="70" x2="1530" y2="830" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFDF6"/>
+      <stop offset="0.55" stop-color="#EEF4FB"/>
+      <stop offset="1" stop-color="#F7FBF9"/>
+    </linearGradient>
+  </defs>
+</svg>

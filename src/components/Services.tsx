@@ -118,7 +118,7 @@ const Services = () => {
                         <Icon className="h-6 w-6 text-primary" />
                       </div>
                       <div className="min-w-0">
-                        <CardTitle className="text-lg sm:text-xl font-bold text-foreground">
+                        <CardTitle className="break-words text-lg font-bold text-foreground sm:text-xl">
                           {service.title}
                         </CardTitle>
 
@@ -176,7 +176,7 @@ const Services = () => {
                     <div className="mt-auto pt-6 border-t border-border">
                       <Button
                         variant="outline"
-                        className="w-full justify-between border-border/80 bg-background/80 px-4 py-2.5 text-xs sm:text-sm md:text-base hover:bg-background"
+                        className="h-auto w-full justify-between border-border/80 bg-background/80 px-4 py-3 text-left text-xs leading-6 hover:bg-background sm:text-sm md:text-base"
                         onClick={scrollToCalendly}
                       >
                         {service.cta}
