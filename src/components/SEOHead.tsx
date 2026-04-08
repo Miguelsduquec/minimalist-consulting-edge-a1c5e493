@@ -22,15 +22,15 @@ interface SEOHeadProps {
 }
 
 const SEOHead: React.FC<SEOHeadProps> = ({
-  title = "Intelligent Automation & Dynamics 365 Consulting | Miguel Duque | POLPED",
-  description = "Expert Intelligent Automation, Microsoft Power Platform, and Dynamics 365 consulting for enterprise operations. Scalable solutions for Insurance, Energy, Manufacturing. Book a free discovery call.",
-  keywords = "intelligent automation consulting, business process automation consulting, microsoft power platform consultant, power automate consulting services, dynamics 365 consultant, dynamics 365 field service implementation, dynamics 365 sales consulting, rpa with power automate, enterprise automation solutions, power platform developer, copilot studio, azure integration",
-  image = "https://www.polped.com/miguel-duque-consultant.jpg",
-  imageAlt = 'Polped consulting website preview image',
+  title = "POLPED | Microsoft Dynamics 365 & Intelligent Automation Consulting",
+  description = "Microsoft Dynamics 365 and Intelligent Automation consulting for B2B operations. Polped designs scalable solutions across Power Platform, Power Automate, Azure integrations and process automation.",
+  keywords = "polped, microsoft dynamics 365 consulting, intelligent automation consulting, power platform consultant, power automate consulting, azure integrations, process automation consulting, dynamics 365 field service, dynamics 365 sales, enterprise automation solutions",
+  image = "https://www.polped.com/logo-polped.png",
+  imageAlt = 'Polped logo',
   url = "https://www.polped.com",
   type = "website",
   canonicalUrl,
-  robots = 'index,follow',
+  robots = 'index,follow,max-image-preview:large',
   author,
   section,
   publishedTime,
@@ -40,62 +40,69 @@ const SEOHead: React.FC<SEOHeadProps> = ({
   structuredData,
   includeDefaultStructuredData = true,
 }) => {
-  const brandLogo = "https://www.polped.com/logo-polped.png";
+  const brandLogo = "https://www.polped.com/favicon-polped.png";
   const resolvedCanonicalUrl = canonicalUrl || url;
   const ogLocale = language === 'pt-PT' ? 'pt_PT' : 'en_GB';
   const htmlLang = language === 'pt-PT' ? 'pt-PT' : 'en';
 
-  const defaultStructuredData = {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "POLPED - Intelligent Automation & Dynamics 365 Consulting",
-    "description": description,
-    "url": url,
-    "logo": brandLogo,
-    "image": image,
-    "telephone": "+351914394752",
-    "email": "info@polped.com",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "R. Dom Pedro V 70",
-      "addressLocality": "Lisbon",
-      "addressCountry": "Portugal"
+  const defaultStructuredData = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": "https://www.polped.com/#organization",
+      "name": "POLPED",
+      "alternateName": "Polped",
+      "description": description,
+      "url": "https://www.polped.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": brandLogo,
+        "width": 216,
+        "height": 216
+      },
+      "image": image,
+      "telephone": "+351914394752",
+      "email": "info@polped.com",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+351914394752",
+          "email": "info@polped.com",
+          "contactType": "sales",
+          "availableLanguage": ["English", "Portuguese"]
+        }
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "R. Dom Pedro V 70",
+        "addressLocality": "Lisbon",
+        "addressCountry": "Portugal"
+      },
+      "areaServed": [
+        { "@type": "Place", "name": "Europe" },
+        { "@type": "Place", "name": "United Kingdom" },
+        { "@type": "Place", "name": "United States" },
+        { "@type": "Place", "name": "Worldwide" }
+      ]
     },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": "38.7169",
-      "longitude": "-9.1399"
-    },
-    "areaServed": [
-      { "@type": "Place", "name": "Europe" },
-      { "@type": "Place", "name": "United Kingdom" },
-      { "@type": "Place", "name": "United States" },
-      { "@type": "Place", "name": "Worldwide" }
-    ],
-    "serviceType": [
-      "Intelligent Automation Consulting",
-      "Microsoft Power Platform Consulting",
-      "Dynamics 365 Implementation",
-      "RPA Solutions",
-      "Enterprise Integration"
-    ],
-    "founder": {
-      "@type": "Person",
-      "name": "Miguel Duque",
-      "jobTitle": "Automation Consultant",
-      "image": image
-    },
-    "sameAs": [
-      "https://www.linkedin.com/in/miguelduque"
-    ]
-  };
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": "https://www.polped.com/#website",
+      "url": "https://www.polped.com",
+      "name": "POLPED",
+      "publisher": {
+        "@id": "https://www.polped.com/#organization"
+      }
+    }
+  ];
 
   const structuredDataEntries = structuredData
     ? Array.isArray(structuredData)
       ? structuredData
       : [structuredData]
     : includeDefaultStructuredData
-      ? [defaultStructuredData]
+      ? defaultStructuredData
       : [];
 
   return (

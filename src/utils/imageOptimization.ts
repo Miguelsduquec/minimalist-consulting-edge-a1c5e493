@@ -39,5 +39,5 @@ export const preloadImages = (images: string[]): void => {
 
 // Critical images that should be preloaded
 export const CRITICAL_IMAGES = [
-  '/lovable-uploads/47debf34-84f3-4549-9bd2-b6087b41af77.png', // Miguel's photo
+  '/logo-polped.png',
 ];

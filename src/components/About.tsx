@@ -68,7 +68,10 @@ const About = () => {
               <div className="w-full aspect-[4/5] overflow-hidden rounded-2xl border border-border/70 shadow-[0_34px_90px_-50px_rgba(15,23,42,0.35)]">
                 <img
                   src="/lovable-uploads/47debf34-84f3-4549-9bd2-b6087b41af77.png"
-                  alt="Miguel Duque - Microsoft Dynamics 365 & Power Platform Consultant"
+                  alt="Portrait of Miguel Duque"
+                  loading="lazy"
+                  decoding="async"
+                  fetchPriority="low"
                   className="w-full h-full object-cover object-center"
                 />
               </div>
