@@ -4,6 +4,7 @@ import {
   azureDynamicsIntegrationsArticle,
   fieldServiceMaintenanceArticle,
   invoiceApprovalsArticle,
+  polpedSeoPackArticles,
   powerBiFinanceArticle,
   rpaBackofficeFinanceArticle,
   scheduledProgrammaticArticles,
@@ -31,6 +32,7 @@ const blogArticles: BlogArticle[] = [
   azureDynamicsIntegrationsArticle,
   powerBiFinanceArticle,
   ...scheduledProgrammaticArticles,
+  ...polpedSeoPackArticles,
 ];
 
 export const sourceBlogArticles = sortArticlesByVisibilityDateDesc(blogArticles);

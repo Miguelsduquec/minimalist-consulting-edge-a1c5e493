@@ -5,6 +5,7 @@ export const PROGRAMMATIC_SEO_IMPLEMENTATION_NOTES = [
   'Upcoming scheduled articles can be reviewed at /editorial-calendar.',
   'Frontend copy must read like genuine editorial content and must not mention SEO tactics explicitly.',
   'Programmatic article generation now covers the archive from 2026-01-01 and the forward schedule until 2028-12-31, with alternating pt-PT and English publication slots.',
+  'Manual editorial packs can be scheduled as same-day overlays when they are curated separately from the daily generated queue.',
   'Technical articles must always be authored in English and are validated as part of the editorial queue rules.',
   'Article covers use a lighter editorial style without embedded titles so the image supports the content instead of competing with the page text.',
   'Validation helpers check metadata quality, minimum content depth and required internal linking elements.',

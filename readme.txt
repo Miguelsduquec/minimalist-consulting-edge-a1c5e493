@@ -42,6 +42,12 @@ Current policy:
 - technical articles must always be in English
 - homepage shows only 3 blog articles
 
+Manual editorial overlays:
+- /src/blog/data/articles/polped-seo-pack.ts contains the English PDF article pack imported on 2026-04-10
+- those 20 articles are scheduled from 2026-04-13 to 2026-05-02
+- they publish in parallel with the already planned daily queue, so some dates intentionally have more than one article
+- because this is an additional technical English pack, language alternation is checked by publication day rather than by every article on the same day
+
 Important note:
 - the generated archive runs from 2026-01-01 to 2026-03-31
 - 2026-04-01 to 2026-04-08 remains reserved for the manually curated articles already in the project

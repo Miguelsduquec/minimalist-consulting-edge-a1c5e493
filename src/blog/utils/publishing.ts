@@ -99,9 +99,19 @@ export const validatePublishingCadence = (
   }
 
   if (options.alternateLanguages) {
-    for (let index = 1; index < upcomingArticles.length; index += 1) {
-      const previous = upcomingArticles[index - 1];
-      const current = upcomingArticles[index];
+    const firstArticleByDate = upcomingArticles.reduce<BlogArticle[]>((accumulator, article) => {
+      const date = getArticleVisibilityDate(article);
+
+      if (!accumulator.some((entry) => getArticleVisibilityDate(entry) === date)) {
+        accumulator.push(article);
+      }
+
+      return accumulator;
+    }, []);
+
+    for (let index = 1; index < firstArticleByDate.length; index += 1) {
+      const previous = firstArticleByDate[index - 1];
+      const current = firstArticleByDate[index];
 
       if (previous.language === current.language) {
         errors.push(
