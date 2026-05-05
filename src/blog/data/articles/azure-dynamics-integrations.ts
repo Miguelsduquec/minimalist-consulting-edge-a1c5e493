@@ -57,7 +57,7 @@ export const azureDynamicsIntegrationsArticle: BlogArticle = {
   featured: false,
   internalLinks: [
     { label: 'Explore integration services', href: '/services' },
-    { label: 'Book a discovery call', href: '/#calendly' },
+    { label: 'Contact Polped', href: '/#contact' },
   ],
   body: [
     {
@@ -109,8 +109,8 @@ export const azureDynamicsIntegrationsArticle: BlogArticle = {
       title: 'Need to validate the right integration architecture?',
       description:
         'Polped helps design Microsoft integration architectures with operational criteria, maintainability and real business impact.',
-      buttonLabel: 'Book a discovery call',
-      buttonHref: '/#calendly',
+      buttonLabel: 'Contact Polped',
+      buttonHref: '/#contact',
     },
     {
       type: 'conclusion',

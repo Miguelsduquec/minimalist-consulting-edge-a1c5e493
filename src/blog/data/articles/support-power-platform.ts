@@ -57,7 +57,7 @@ export const supportPowerPlatformArticle: BlogArticle = {
   featured: true,
   internalLinks: [
     { label: 'Explore Polped services', href: '/services' },
-    { label: 'Book a discovery call', href: '/#calendly' },
+    { label: 'Contact Polped', href: '/#contact' },
   ],
   body: [
     {
@@ -133,8 +133,8 @@ export const supportPowerPlatformArticle: BlogArticle = {
       title: 'Want to assess whether Power Platform fits your support model?',
       description:
         'Polped helps map the current process, identify the right pilot and design an implementation with real impact.',
-      buttonLabel: 'Book a discovery call',
-      buttonHref: '/#calendly',
+      buttonLabel: 'Contact Polped',
+      buttonHref: '/#contact',
     },
     {
       type: 'conclusion',

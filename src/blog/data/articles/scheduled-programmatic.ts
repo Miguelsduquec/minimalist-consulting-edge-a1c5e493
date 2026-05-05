@@ -734,7 +734,7 @@ const buildServiceLinks = (
 
   return [
     { label: serviceLabel, href: '/services' },
-    { label: 'Book a discovery call', href: '/#calendly' },
+    { label: 'Contact Polped', href: '/#contact' },
   ];
 };
 
@@ -1015,8 +1015,8 @@ const buildPortugueseArticle = (
         title: 'Want to map this use case with less risk?',
         description:
           'Polped helps B2B teams turn operational friction into a clear automation plan with the right scope, integrations and ownership.',
-        buttonLabel: 'Book a discovery call',
-        buttonHref: '/#calendly',
+        buttonLabel: 'Contact Polped',
+        buttonHref: '/#contact',
       },
       {
         type: 'conclusion',
@@ -1188,8 +1188,8 @@ const buildEnglishArticle = (
         title: 'Need an architecture plan that also works operationally?',
         description:
           'Polped helps B2B teams design Microsoft-based solutions that are practical to implement, govern and support after go-live.',
-        buttonLabel: 'Book a discovery call',
-        buttonHref: '/#calendly',
+        buttonLabel: 'Contact Polped',
+        buttonHref: '/#contact',
       },
       {
         type: 'conclusion',

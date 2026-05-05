@@ -4,6 +4,7 @@ import CTAInline from '@/blog/components/CTAInline';
 import type { BlogArticle, BlogContentBlock } from '@/blog/types';
 import { getBlogUiCopy } from '@/blog/utils/copy';
 import { Button } from '@/components/ui/button';
+import { isLegacyContactHref, normalizeContactHref } from '@/utils/contact';
 
 type ArticleContentRendererProps = {
   article: BlogArticle;
@@ -220,7 +221,11 @@ const ArticleContentRenderer = ({
               variant="outline"
               className="h-auto max-w-full justify-between whitespace-normal px-4 py-3 text-left leading-6"
             >
-              <Link to={link.href}>{link.label}</Link>
+              <Link to={normalizeContactHref(link.href)}>
+                {isLegacyContactHref(link.href) && /book|call|discovery/i.test(link.label)
+                  ? 'Contact Polped'
+                  : link.label}
+              </Link>
             </Button>
           ))}
         </div>

@@ -1,5 +1,6 @@
 import React from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { CONTACT_HASH } from '@/utils/contact';
 
 const Footer = () => {
   const navigate = useNavigate();
@@ -96,7 +97,7 @@ const Footer = () => {
               </li>
               <li>
                 <button 
-                  onClick={() => scrollToSection('#calendly')} 
+                  onClick={() => scrollToSection(CONTACT_HASH)}
                   className="text-left text-sm leading-6 text-muted-foreground transition-colors hover:text-foreground sm:text-base"
                 >
                   Contact

@@ -57,7 +57,7 @@ export const invoiceApprovalsArticle: BlogArticle = {
   featured: true,
   internalLinks: [
     { label: 'Explore automation services', href: '/services' },
-    { label: 'Book a discovery call', href: '/#calendly' },
+    { label: 'Contact Polped', href: '/#contact' },
   ],
   body: [
     {
@@ -149,8 +149,8 @@ export const invoiceApprovalsArticle: BlogArticle = {
       title: 'Want to streamline invoice approvals in your company?',
       description:
         'Polped helps finance teams design approval flows that are simpler, more controlled and ready to scale.',
-      buttonLabel: 'Book a discovery call',
-      buttonHref: '/#calendly',
+      buttonLabel: 'Contact Polped',
+      buttonHref: '/#contact',
     },
     {
       type: 'conclusion',

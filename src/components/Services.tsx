@@ -2,6 +2,7 @@ import React from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ArrowRight, Zap, Settings, Building2 } from "lucide-react";
+import { scrollToContactSection } from "@/utils/contact";
 
 type Service = {
   icon: React.ElementType;
@@ -14,11 +15,6 @@ type Service = {
 };
 
 const Services = () => {
-  const scrollToCalendly = () => {
-    const element = document.querySelector("#calendly");
-    if (element) element.scrollIntoView({ behavior: "smooth" });
-  };
-
   const services: Service[] = [
     {
       icon: Zap,
@@ -38,7 +34,7 @@ const Services = () => {
         "Power Automate Desktop (RPA where needed)",
         "Monitoring, error handling & governance",
       ],
-      cta: "Schedule a call",
+      cta: "Contact us",
     },
     {
       icon: Settings,
@@ -58,7 +54,7 @@ const Services = () => {
         "Custom connectors & workflows",
         "Copilot Studio (when it adds value)",
       ],
-      cta: "Schedule a call",
+      cta: "Contact us",
     },
     {
       icon: Building2,
@@ -78,7 +74,7 @@ const Services = () => {
         "Automation of key business workflows",
         "Governance & rollout strategy",
       ],
-      cta: "Schedule a call",
+      cta: "Contact us",
     },
   ];
 
@@ -177,7 +173,7 @@ const Services = () => {
                       <Button
                         variant="outline"
                         className="h-auto w-full justify-between border-border/80 bg-background/80 px-4 py-3 text-left text-xs leading-6 hover:bg-background sm:text-sm md:text-base"
-                        onClick={scrollToCalendly}
+                        onClick={() => scrollToContactSection()}
                       >
                         {service.cta}
                         <ArrowRight className="ml-2 h-4 w-4" />

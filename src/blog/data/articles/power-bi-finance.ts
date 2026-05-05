@@ -57,7 +57,7 @@ export const powerBiFinanceArticle: BlogArticle = {
   featured: false,
   internalLinks: [
     { label: 'Explore reporting and automation services', href: '/services' },
-    { label: 'Book a discovery call', href: '/#calendly' },
+    { label: 'Contact Polped', href: '/#contact' },
   ],
   body: [
     {
@@ -121,8 +121,8 @@ export const powerBiFinanceArticle: BlogArticle = {
       title: 'Want dashboards that actually support decisions?',
       description:
         'Polped helps design financial reporting around clarity, priorities and operational impact.',
-      buttonLabel: 'Book a discovery call',
-      buttonHref: '/#calendly',
+      buttonLabel: 'Contact Polped',
+      buttonHref: '/#contact',
     },
     {
       type: 'conclusion',

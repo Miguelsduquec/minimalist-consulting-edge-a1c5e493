@@ -30,6 +30,7 @@ import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
 import SEOHead from '@/components/SEOHead';
 import { Button } from '@/components/ui/button';
+import { CONTACT_ROUTE } from '@/utils/contact';
 import NotFound from '@/pages/NotFound';
 
 const findIntroParagraphs = (blocks: BlogContentBlock[]) =>
@@ -133,8 +134,8 @@ const BlogArticlePage = () => {
                       {article.audience}
                     </p>
                     <Button asChild className="mt-5 w-full justify-between">
-                      <Link to="/#calendly">
-                        Book a discovery call
+                      <Link to={CONTACT_ROUTE}>
+                        Contact Polped
                         <ArrowRight />
                       </Link>
                     </Button>
@@ -143,8 +144,8 @@ const BlogArticlePage = () => {
                   <CTAInline
                     title="Need help applying this in your operation?"
                     description="Polped turns these ideas into concrete initiatives with process design, implementation and integration."
-                    buttonLabel="Book a discovery call"
-                    buttonHref="/#calendly"
+                    buttonLabel="Contact Polped"
+                    buttonHref={CONTACT_ROUTE}
                     variant={article.ctaVariant}
                   />
                 </div>

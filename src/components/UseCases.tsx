@@ -2,15 +2,9 @@ import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Shield, Zap, Factory } from 'lucide-react';
+import { scrollToContactSection } from '@/utils/contact';
 
 const UseCases = () => {
-  const scrollToCalendly = () => {
-    const element = document.querySelector('#calendly');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   const caseStudies = [
     {
       icon: Shield,
@@ -37,7 +31,7 @@ const UseCases = () => {
         "Reduced time to resolve claims by 50%"
       ],
       impact: "Automation became a core operational capability, not just a cost-saving initiative.",
-      cta: "See how can we scale your operations"
+      cta: "Talk to Polped"
     },
     {
       icon: Zap,
@@ -63,7 +57,7 @@ const UseCases = () => {
         "Increased service quality and reliability"
       ],
       impact: "Field operations shifted from reactive to proactive, data-driven execution.",
-      cta: "Optimize your Dynamics 365 Field Service"
+      cta: "Discuss your field operation"
     },
     {
       icon: Factory,
@@ -89,7 +83,7 @@ const UseCases = () => {
         "Faster sales execution"
       ],
       impact: "Sales operations became measurable, predictable, and scalable.",
-      cta: "Build a Scalable Sales Engine"
+      cta: "Discuss your sales operation"
     }
   ];
 
@@ -176,7 +170,7 @@ const UseCases = () => {
                     </div>
                     <Button 
                       className="h-auto w-full shrink-0 bg-primary px-3 py-2 text-[11px] leading-tight text-primary-foreground hover:bg-primary/90 sm:w-auto sm:px-4 sm:py-2.5 sm:text-xs md:text-sm"
-                      onClick={scrollToCalendly}
+                      onClick={() => scrollToContactSection()}
                     >
                       <span className="whitespace-normal sm:whitespace-nowrap">{study.cta}</span>
                       <ArrowRight className="ml-2 h-3 w-3 sm:h-4 sm:w-4 flex-shrink-0" />

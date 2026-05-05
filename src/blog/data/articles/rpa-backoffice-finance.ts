@@ -57,7 +57,7 @@ export const rpaBackofficeFinanceArticle: BlogArticle = {
   featured: false,
   internalLinks: [
     { label: 'Explore automation services', href: '/services' },
-    { label: 'Book a discovery call', href: '/#calendly' },
+    { label: 'Contact Polped', href: '/#contact' },
   ],
   body: [
     {
@@ -109,8 +109,8 @@ export const rpaBackofficeFinanceArticle: BlogArticle = {
       title: 'Want to identify where RPA creates the highest return?',
       description:
         'Polped helps assess processes, choose viable use cases and avoid automations that create more maintenance than value.',
-      buttonLabel: 'Book a discovery call',
-      buttonHref: '/#calendly',
+      buttonLabel: 'Contact Polped',
+      buttonHref: '/#contact',
     },
     {
       type: 'conclusion',

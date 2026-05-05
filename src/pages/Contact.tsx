@@ -1,27 +1,13 @@
-
-import React, { useEffect } from 'react';
+import React from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Mail, Phone } from 'lucide-react';
 
 const Contact = () => {
-  useEffect(() => {
-    // Load Calendly script
-    const script = document.createElement('script');
-    script.src = 'https://assets.calendly.com/assets/external/widget.js';
-    script.async = true;
-    document.body.appendChild(script);
-
-    return () => {
-      // Cleanup script on component unmount
-      document.body.removeChild(script);
-    };
-  }, []);
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     console.log('Form submitted');
@@ -170,34 +156,27 @@ const Contact = () => {
 
               <Card className="shadow-lg border-0 bg-blue-600 text-white">
                 <CardContent className="p-6">
-                  <h3 className="text-xl font-bold mb-4">Schedule a Free Consultation</h3>
+                  <h3 className="text-xl font-bold mb-4">Contact Polped Directly</h3>
                   <p className="mb-6">
-                    Get expert advice tailored to your business needs. Book a 30-minute 
-                    consultation with our senior consultants.
+                    If you already know what you need, call or email us directly and we will come back to you quickly.
                   </p>
-                  <Button className="bg-white text-blue-600 hover:bg-gray-100 w-full">
-                    Book Consultation
-                  </Button>
+                  <div className="space-y-3">
+                    <Button asChild className="bg-white text-blue-600 hover:bg-gray-100 w-full">
+                      <a href="tel:+351914394752">
+                        <Phone className="mr-2 h-4 w-4" />
+                        Call Office Phone
+                      </a>
+                    </Button>
+                    <Button asChild variant="outline" className="w-full border-white/40 bg-transparent text-white hover:bg-white/10">
+                      <a href="mailto:info@polped.com">
+                        <Mail className="mr-2 h-4 w-4" />
+                        Send Email
+                      </a>
+                    </Button>
+                  </div>
                 </CardContent>
               </Card>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Calendly Section */}
-      <section className="py-12 px-4 sm:px-6 lg:px-8 bg-gray-50">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-8">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Schedule a Meeting</h2>
-            <p className="text-lg text-gray-600">Choose a convenient time to discuss your project</p>
-          </div>
-          <div className="bg-white rounded-lg shadow-lg p-4">
-            <div 
-              className="calendly-inline-widget" 
-              data-url="https://calendly.com/miguel-duquec/30min"
-              style={{ minWidth: '320px', height: '700px' }}
-            ></div>
           </div>
         </div>
       </section>

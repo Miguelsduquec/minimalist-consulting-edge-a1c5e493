@@ -183,8 +183,8 @@ const buildArticleBody = (seed: SeoPackSeed): BlogArticle['body'] => [
     type: 'ctaBlock',
     title: 'Need help with this?',
     description: seed.cta,
-    buttonLabel: 'Book a discovery call',
-    buttonHref: '/#calendly',
+    buttonLabel: 'Contact Polped',
+    buttonHref: '/#contact',
   },
   {
     type: 'conclusion',
@@ -1128,7 +1128,7 @@ const buildSeoPackArticle = (seed: SeoPackSeed, index: number): BlogArticle => {
     featured: false,
     internalLinks: [
       { label: 'Explore automation services', href: '/services' },
-      { label: 'Book a discovery call', href: '/#calendly' },
+      { label: 'Contact Polped', href: '/#contact' },
     ],
     body: buildArticleBody(seed),
   };

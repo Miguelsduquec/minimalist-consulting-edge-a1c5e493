@@ -57,7 +57,7 @@ export const fieldServiceMaintenanceArticle: BlogArticle = {
   featured: true,
   internalLinks: [
     { label: 'Explore Dynamics 365 services', href: '/services' },
-    { label: 'Book a discovery call', href: '/#calendly' },
+    { label: 'Contact Polped', href: '/#contact' },
   ],
   body: [
     {
@@ -140,8 +140,8 @@ export const fieldServiceMaintenanceArticle: BlogArticle = {
       title: 'Want to see whether Field Service fits your operation?',
       description:
         'Polped helps evaluate operational maturity, implementation priorities and process design before the platform is configured.',
-      buttonLabel: 'Book a discovery call',
-      buttonHref: '/#calendly',
+      buttonLabel: 'Contact Polped',
+      buttonHref: '/#contact',
     },
     {
       type: 'conclusion',

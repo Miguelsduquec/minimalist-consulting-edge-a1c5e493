@@ -1,13 +1,9 @@
 import React from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, MapPin, Globe, Award } from "lucide-react";
+import { scrollToContactSection } from "@/utils/contact";
 
 const About = () => {
-  const scrollToCalendly = () => {
-    const element = document.querySelector("#calendly");
-    if (element) element.scrollIntoView({ behavior: "smooth" });
-  };
-
   const certifications = [
     { code: "AZ-900", name: "Azure Fundamentals" },
     { code: "PL-900", name: "Power Platform Fundamentals" },
@@ -54,7 +50,7 @@ const About = () => {
 
             <Button
               className="h-auto w-full bg-primary px-4 py-3 text-sm leading-tight text-primary-foreground hover:bg-primary/90 sm:w-auto sm:px-6 sm:text-base"
-              onClick={scrollToCalendly}
+              onClick={() => scrollToContactSection()}
             >
               <span className="whitespace-normal sm:whitespace-nowrap">Work with Me</span>
               <ArrowRight className="ml-2 h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0" />
