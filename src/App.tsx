@@ -29,6 +29,7 @@ const App = () => (
             <Route path="/about" element={<About />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogArticle />} />
+            <Route path="/blog/:year/:month/:slug" element={<BlogArticle />} />
             <Route path="/blog/:category/:slug" element={<BlogArticle />} />
             <Route path="/editorial-calendar" element={<EditorialCalendar />} />
             <Route path="/services" element={<Services />} />

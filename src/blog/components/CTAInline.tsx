@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { trackEvent } from '@/utils/analytics';
 import { isLegacyContactHref, normalizeContactHref } from '@/utils/contact';
 
 type CTAInlineProps = {
@@ -10,8 +11,9 @@ type CTAInlineProps = {
   description: string;
   buttonLabel: string;
   buttonHref: string;
-  variant?: 'discovery-call' | 'services';
+  variant?: 'discovery-call' | 'services' | 'audit';
   className?: string;
+  analyticsContext?: string;
 };
 
 const CTAInline = ({
@@ -21,6 +23,7 @@ const CTAInline = ({
   buttonHref,
   variant = 'discovery-call',
   className,
+  analyticsContext = 'blog_cta',
 }: CTAInlineProps) => {
   const resolvedHref = normalizeContactHref(buttonHref);
   const resolvedLabel =
@@ -53,7 +56,17 @@ const CTAInline = ({
           asChild
           className="h-auto w-full justify-between whitespace-normal px-4 py-3 text-left leading-6 sm:w-auto"
         >
-          <Link to={resolvedHref}>
+          <Link
+            to={resolvedHref}
+            onClick={() =>
+              trackEvent('cta_click', {
+                context: analyticsContext,
+                label: resolvedLabel,
+                href: resolvedHref,
+                variant,
+              })
+            }
+          >
             {resolvedLabel}
             <ArrowRight />
           </Link>

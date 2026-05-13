@@ -10,10 +10,13 @@ export const computeRelatedArticles = (
     .map((candidate) => {
       const sharedTags = candidate.tags.filter((tag) => article.tags.includes(tag)).length;
       const sameCategory = candidate.categorySlug === article.categorySlug ? 2 : 0;
+      const sameTopicCluster = candidate.topicCluster === article.topicCluster ? 3 : 0;
+      const sameFunnel = candidate.funnel === article.funnel ? 1 : 0;
+      const sameVertical = candidate.vertical === article.vertical ? 1 : 0;
 
       return {
         article: candidate,
-        score: sharedTags + sameCategory,
+        score: sharedTags + sameCategory + sameTopicCluster + sameFunnel + sameVertical,
       };
     })
     .filter((entry) => entry.score > 0)

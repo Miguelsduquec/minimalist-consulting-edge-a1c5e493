@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react';
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
 
 import ArticleContentRenderer from '@/blog/components/ArticleContentRenderer';
 import ArticleHero from '@/blog/components/ArticleHero';
@@ -17,6 +18,7 @@ import { buildArticleJsonLd } from '@/blog/seo/articleJsonLd';
 import { buildBreadcrumbJsonLd } from '@/blog/seo/breadcrumbJsonLd';
 import { buildFaqJsonLd } from '@/blog/seo/faqJsonLd';
 import type { BlogContentBlock } from '@/blog/types';
+import { getArticleBodyBlocks, getArticlePublishDateTime } from '@/blog/utils/articleFields';
 import { getBlogUiCopy } from '@/blog/utils/copy';
 import { toIsoDateTime } from '@/blog/utils/dates';
 import { sanitizeMetadata } from '@/blog/utils/metadata';
@@ -30,6 +32,7 @@ import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
 import SEOHead from '@/components/SEOHead';
 import { Button } from '@/components/ui/button';
+import { trackEvent } from '@/utils/analytics';
 import { CONTACT_ROUTE } from '@/utils/contact';
 import NotFound from '@/pages/NotFound';
 
@@ -37,7 +40,8 @@ const findIntroParagraphs = (blocks: BlogContentBlock[]) =>
   blocks.find((block) => block.type === 'intro' && block.paragraphs.length > 0)?.paragraphs ?? [];
 
 const BlogArticlePage = () => {
-  const { slug, category } = useParams();
+  const location = useLocation();
+  const { slug, category, year, month } = useParams();
   const article = slug ? getBlogArticleBySlug(slug) : undefined;
 
   if (!article) {
@@ -46,16 +50,44 @@ const BlogArticlePage = () => {
 
   const canonicalPath = buildBlogArticlePath(article);
 
-  if (category !== article.categorySlug) {
+  if (location.pathname !== canonicalPath) {
     return <Navigate to={canonicalPath} replace />;
   }
 
-  const introParagraphs = findIntroParagraphs(article.body);
+  useEffect(() => {
+    const milestones = [25, 50, 75, 100];
+    const triggered = new Set<number>();
+
+    const handleScroll = () => {
+      const scrollTop = window.scrollY;
+      const viewportHeight = window.innerHeight;
+      const fullHeight = document.documentElement.scrollHeight;
+      const maxScrollable = Math.max(1, fullHeight - viewportHeight);
+      const progress = Math.min(100, Math.round((scrollTop / maxScrollable) * 100));
+
+      milestones.forEach((milestone) => {
+        if (progress >= milestone && !triggered.has(milestone)) {
+          triggered.add(milestone);
+          trackEvent('article_scroll_depth', {
+            article_slug: article.slug,
+            depth_percent: milestone,
+          });
+        }
+      });
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [article.slug]);
+
+  const introParagraphs = findIntroParagraphs(getArticleBodyBlocks(article));
   const heroIntroParagraph = introParagraphs[0];
   const readingTime = getArticleReadingTime(article);
   const relatedArticles = getRelatedArticles(article, 3);
   const tocItems = article.tableOfContentsEnabled ? extractTocItems(article) : [];
-  const pageTitle = `${article.title} | Polped`;
+  const pageTitle = article.seoTitle;
   const copy = getBlogUiCopy(article.language);
   const breadcrumbItems = [
     { label: 'Home', href: '/' },
@@ -77,8 +109,8 @@ const BlogArticlePage = () => {
         type="article"
         robots="index,follow"
         author={article.authorName}
-        publishedTime={toIsoDateTime(article.publishedAt)}
-        modifiedTime={toIsoDateTime(article.updatedAt ?? article.publishedAt)}
+        publishedTime={toIsoDateTime(getArticlePublishDateTime(article))}
+        modifiedTime={toIsoDateTime(article.updatedAt ?? getArticlePublishDateTime(article))}
         section={article.category}
         tags={article.tags}
         language={article.language}
@@ -134,7 +166,15 @@ const BlogArticlePage = () => {
                       {article.audience}
                     </p>
                     <Button asChild className="mt-5 w-full justify-between">
-                      <Link to={CONTACT_ROUTE}>
+                      <Link
+                        to={CONTACT_ROUTE}
+                        onClick={() =>
+                          trackEvent('contact_click', {
+                            article_slug: article.slug,
+                            context: 'article_sidebar_contact',
+                          })
+                        }
+                      >
                         Contact Polped
                         <ArrowRight />
                       </Link>

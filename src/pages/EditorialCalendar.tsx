@@ -9,7 +9,7 @@ import {
   scheduledBlogArticles,
 } from '@/blog/data';
 import { PROGRAMMATIC_SEO_RULES } from '@/content/programmaticSeoRules';
-import { formatDate } from '@/blog/utils/dates';
+import { formatDate, formatTime } from '@/blog/utils/dates';
 
 const EditorialCalendar = () => {
   const healthStatus =
@@ -51,7 +51,7 @@ const EditorialCalendar = () => {
                 <CardTitle className="text-lg">Publishing target</CardTitle>
               </CardHeader>
               <CardContent className="text-sm leading-7 text-muted-foreground">
-                {PROGRAMMATIC_SEO_RULES.targetPublicationsPerDay} article per day
+                {PROGRAMMATIC_SEO_RULES.targetPublicationsPerDay} articles per day
               </CardContent>
             </Card>
 
@@ -100,11 +100,14 @@ const EditorialCalendar = () => {
                         <p className="text-sm text-muted-foreground">
                           {item.category} · {item.language}
                           {item.isTechnical ? ' · technical' : ''}
+                          {item.funnel ? ` · ${item.funnel}` : ''}
+                          {item.persona ? ` · ${item.persona}` : ''}
+                          {item.vertical ? ` · ${item.vertical}` : ''}
                         </p>
                       </div>
 
                       <div className="text-sm font-medium text-primary">
-                        {formatDate(item.scheduledFor)}
+                        {formatDate(item.scheduledFor)}{item.publishTime ? ` · ${formatTime(`${item.scheduledFor}T${item.publishTime}:00`)}` : ''}
                       </div>
                     </div>
                   </div>

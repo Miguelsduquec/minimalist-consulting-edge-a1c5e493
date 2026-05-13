@@ -5,4 +5,9 @@ export { polpedSeoPackArticles } from '@/blog/data/articles/polped-seo-pack';
 export { powerBiFinanceArticle } from '@/blog/data/articles/power-bi-finance';
 export { rpaBackofficeFinanceArticle } from '@/blog/data/articles/rpa-backoffice-finance';
 export { scheduledProgrammaticArticles } from '@/blog/data/articles/scheduled-programmatic';
+export {
+  SEO_GEO_CALENDAR_END,
+  SEO_GEO_CALENDAR_START,
+  seoGeoCalendarArticles,
+} from '@/blog/data/articles/seo-geo-calendar';
 export { supportPowerPlatformArticle } from '@/blog/data/articles/support-power-platform';

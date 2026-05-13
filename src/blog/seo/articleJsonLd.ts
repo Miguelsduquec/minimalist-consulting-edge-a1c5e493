@@ -1,4 +1,5 @@
 import type { BlogArticle } from '@/blog/types';
+import { getArticleBodyBlocks, getArticlePublishDateTime } from '@/blog/utils/articleFields';
 import { toIsoDateTime } from '@/blog/utils/dates';
 import { countWords } from '@/blog/utils/readingTime';
 
@@ -7,15 +8,22 @@ const buildArticleText = (article: BlogArticle) =>
     article.title,
     article.excerpt,
     article.metaDescription,
-    article.body
+    getArticleBodyBlocks(article)
       .map((block) => {
         if ('paragraphs' in block) return block.paragraphs.join(' ');
         if ('items' in block) return block.items.join(' ');
         if (block.type === 'callout') return `${block.title} ${block.content}`;
+        if (block.type === 'directAnswer') return `${block.heading} ${block.content}`;
+        if (block.type === 'sourceList') {
+          return `${block.title} ${block.links.map((link) => `${link.label} ${link.href}`).join(' ')}`;
+        }
         if (block.type === 'comparisonTable') {
           return `${block.title} ${block.table.columns.join(' ')} ${block.table.rows.flat().join(' ')}`;
         }
         if (block.type === 'ctaBlock') return `${block.title} ${block.description}`;
+        if (block.type === 'leadMagnet') {
+          return `${block.title} ${block.description} ${block.assetName} ${block.submitLabel}`;
+        }
         return '';
       })
       .join(' '),
@@ -24,7 +32,7 @@ const buildArticleText = (article: BlogArticle) =>
 
 export const buildArticleJsonLd = (article: BlogArticle) => ({
   '@context': 'https://schema.org',
-  '@type': 'BlogPosting',
+  '@type': 'Article',
   headline: article.title,
   alternativeHeadline: article.seoTitle,
   description: article.metaDescription,
@@ -58,17 +66,18 @@ export const buildArticleJsonLd = (article: BlogArticle) => ({
   publisher: {
     '@type': 'Organization',
     name: 'Polped',
-      logo: {
-        '@type': 'ImageObject',
-        url: 'https://www.polped.com/logo-polped.png',
-      },
+    logo: {
+      '@type': 'ImageObject',
+      url: 'https://www.polped.com/logo-polped.png',
     },
-  datePublished: toIsoDateTime(article.publishedAt),
-  dateModified: toIsoDateTime(article.updatedAt ?? article.publishedAt),
+  },
+  datePublished: toIsoDateTime(getArticlePublishDateTime(article)),
+  dateModified: toIsoDateTime(article.updatedAt ?? getArticlePublishDateTime(article)),
   mainEntityOfPage: {
     '@type': 'WebPage',
     '@id': article.canonicalUrl,
   },
   url: article.canonicalUrl,
   wordCount: countWords(buildArticleText(article)),
+  citation: article.sourceUrls,
 });

@@ -1,6 +1,8 @@
 import { PROGRAMMATIC_SEO_RULES } from '@/content/programmaticSeoRules';
 import { blogCategories } from '@/blog/data/categories';
 import {
+  SEO_GEO_CALENDAR_END,
+  SEO_GEO_CALENDAR_START,
   azureDynamicsIntegrationsArticle,
   fieldServiceMaintenanceArticle,
   invoiceApprovalsArticle,
@@ -8,9 +10,11 @@ import {
   powerBiFinanceArticle,
   rpaBackofficeFinanceArticle,
   scheduledProgrammaticArticles,
+  seoGeoCalendarArticles,
   supportPowerPlatformArticle,
 } from '@/blog/data/articles';
 import type { BlogArticle, EditorialCalendarItem } from '@/blog/types';
+import { extractDatePart, getArticleBodyBlocks, getArticleVisibilityDateTime } from '@/blog/utils/articleFields';
 import { computeRelatedArticles } from '@/blog/utils/related';
 import {
   getArticleStatus,
@@ -23,6 +27,12 @@ import {
 import { estimateReadingTime } from '@/blog/utils/readingTime';
 import { normalizeSearchText } from '@/blog/utils/slug';
 import { validateArticleCollection } from '@/blog/utils/validation';
+import { buildBlogArticlePath } from '@/blog/utils/paths';
+
+const isWithinSeoGeoWindow = (article: BlogArticle) => {
+  const publishDate = extractDatePart(article.publishDateTime ?? article.scheduledFor ?? article.publishedAt);
+  return publishDate >= SEO_GEO_CALENDAR_START && publishDate <= SEO_GEO_CALENDAR_END;
+};
 
 const blogArticles: BlogArticle[] = [
   invoiceApprovalsArticle,
@@ -31,8 +41,9 @@ const blogArticles: BlogArticle[] = [
   rpaBackofficeFinanceArticle,
   azureDynamicsIntegrationsArticle,
   powerBiFinanceArticle,
-  ...scheduledProgrammaticArticles,
+  ...scheduledProgrammaticArticles.filter((article) => !isWithinSeoGeoWindow(article)),
   ...polpedSeoPackArticles,
+  ...seoGeoCalendarArticles,
 ];
 
 export const sourceBlogArticles = sortArticlesByVisibilityDateDesc(blogArticles);
@@ -41,8 +52,8 @@ export const scheduledBlogArticles = [...sourceBlogArticles]
   .filter((article) => getArticleStatus(article) === 'scheduled' && !isArticleLive(article))
   .sort(
     (left, right) =>
-      new Date(getArticleVisibilityDate(left)).getTime() -
-      new Date(getArticleVisibilityDate(right)).getTime(),
+      new Date(getArticleVisibilityDateTime(left)).getTime() -
+      new Date(getArticleVisibilityDateTime(right)).getTime(),
   );
 
 export const featuredBlogArticles = allBlogArticles
@@ -63,6 +74,10 @@ export const blogSearchIndex = allBlogArticles.map((article) => ({
       article.secondaryKeywords.join(' '),
       article.tags.join(' '),
       article.category,
+      article.persona,
+      article.vertical,
+      article.topicCluster,
+      article.funnel,
     ].join(' '),
   ),
 }));
@@ -82,6 +97,7 @@ export const getArticlesByCategory = (categorySlug: string) =>
   allBlogArticles.filter((article) => article.categorySlug === categorySlug);
 
 export const editorialCalendar: EditorialCalendarItem[] = scheduledBlogArticles.map((article) => ({
+  id: article.id,
   slug: article.slug,
   title: article.title,
   language: article.language,
@@ -90,6 +106,10 @@ export const editorialCalendar: EditorialCalendarItem[] = scheduledBlogArticles.
   category: article.category,
   categorySlug: article.categorySlug,
   scheduledFor: getArticleVisibilityDate(article),
+  publishTime: article.publishTime,
+  funnel: article.funnel,
+  persona: article.persona,
+  vertical: article.vertical,
 }));
 
 export const getRelatedArticles = (article: BlogArticle, limit = 3) => {
@@ -117,13 +137,20 @@ export const getArticleReadingTime = (article: BlogArticle) =>
   estimateReadingTime(
     [
       article.excerpt,
-      article.body
+      getArticleBodyBlocks(article)
         .map((block) => {
           if ('paragraphs' in block) return block.paragraphs.join(' ');
           if ('items' in block) return block.items.join(' ');
           if (block.type === 'callout') return `${block.title} ${block.content}`;
+          if (block.type === 'directAnswer') return `${block.heading} ${block.content}`;
+          if (block.type === 'sourceList') {
+            return `${block.title} ${block.links.map((link) => `${link.label} ${link.href}`).join(' ')}`;
+          }
           if (block.type === 'comparisonTable') return block.table.rows.flat().join(' ');
           if (block.type === 'ctaBlock') return `${block.title} ${block.description}`;
+          if (block.type === 'leadMagnet') {
+            return `${block.title} ${block.description} ${block.assetName} ${block.submitLabel}`;
+          }
           return '';
         })
         .join(' '),

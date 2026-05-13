@@ -11,6 +11,41 @@ export type BlogLink = {
   href: string;
 };
 
+export type BlogLeadMagnetFormData = {
+  name: string;
+  email: string;
+  company?: string;
+};
+
+export type SeoGeoCalendarEntry = {
+  id: string;
+  slug: string;
+  title: string;
+  seoTitle: string;
+  metaDescription: string;
+  primaryKeyword: string;
+  secondaryKeywords: string[];
+  publishDate: string;
+  publishTime: string;
+  funnel: string;
+  persona: string;
+  vertical: string;
+  topicCluster: string;
+  searchIntent: string;
+  geoAnswerTarget: string;
+  problemAngle: string;
+  cta: string;
+  leadMagnet: string;
+  offerFit: string;
+  internalLink: string;
+  schemaType: string[];
+  faqQuestions: string[];
+  contentBrief: string;
+  sourceUrls: string[];
+  status: string;
+  priority: string;
+};
+
 export type BlogComparisonTable = {
   columns: string[];
   rows: string[][];
@@ -20,6 +55,11 @@ export type BlogContentBlock =
   | {
       type: 'intro';
       paragraphs: string[];
+    }
+  | {
+      type: 'directAnswer';
+      heading: string;
+      content: string;
     }
   | {
       type: 'section';
@@ -50,6 +90,11 @@ export type BlogContentBlock =
       content: string;
     }
   | {
+      type: 'sourceList';
+      title: string;
+      links: BlogLink[];
+    }
+  | {
       type: 'comparisonTable';
       title: string;
       table: BlogComparisonTable;
@@ -66,9 +111,17 @@ export type BlogContentBlock =
       description: string;
       buttonLabel: string;
       buttonHref: string;
+    }
+  | {
+      type: 'leadMagnet';
+      title: string;
+      description: string;
+      assetName: string;
+      submitLabel: string;
     };
 
 export type BlogArticle = {
+  id?: string;
   slug: string;
   title: string;
   seoTitle: string;
@@ -79,11 +132,14 @@ export type BlogArticle = {
   tags: string[];
   primaryKeyword: string;
   secondaryKeywords: string[];
-  searchIntent: 'informational' | 'commercial';
+  searchIntent: string;
   audience: string;
   language: 'pt-PT' | 'en';
   isTechnical?: boolean;
   status?: BlogArticleStatus;
+  publishDate?: string;
+  publishTime?: string;
+  publishDateTime?: string;
   publishedAt: string;
   scheduledFor?: string;
   updatedAt?: string;
@@ -95,14 +151,27 @@ export type BlogArticle = {
   canonicalUrl: string;
   faq: BlogFaqItem[];
   relatedSlugs: string[];
-  ctaVariant: 'discovery-call' | 'services';
+  ctaVariant: 'discovery-call' | 'services' | 'audit';
   tableOfContentsEnabled: boolean;
   featured: boolean;
   internalLinks: BlogLink[];
-  body: BlogContentBlock[];
+  body?: BlogContentBlock[];
+  bodyBlocks?: BlogContentBlock[];
+  funnel?: string;
+  persona?: string;
+  vertical?: string;
+  topicCluster?: string;
+  geoAnswerTarget?: string;
+  leadMagnet?: string;
+  cta?: string;
+  offerFit?: string;
+  sourceUrls?: string[];
+  schemaType?: string[];
+  problemAngle?: string;
 };
 
 export type EditorialCalendarItem = {
+  id?: string;
   slug: string;
   title: string;
   language: BlogArticle['language'];
@@ -111,6 +180,10 @@ export type EditorialCalendarItem = {
   category: string;
   categorySlug: string;
   scheduledFor: string;
+  publishTime?: string;
+  funnel?: string;
+  persona?: string;
+  vertical?: string;
 };
 
 export type PublishingCadenceReport = {

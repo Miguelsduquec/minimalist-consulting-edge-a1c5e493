@@ -1,4 +1,5 @@
 import type { BlogArticle, PublishingCadenceReport } from '@/blog/types';
+import { extractDatePart, getArticleVisibilityDateTime } from '@/blog/utils/articleFields';
 
 const toIsoDate = (value: Date) => {
   const year = value.getFullYear();
@@ -11,25 +12,25 @@ const toIsoDate = (value: Date) => {
 export const getTodayIsoDate = () => toIsoDate(new Date());
 
 export const getArticleVisibilityDate = (article: BlogArticle) =>
-  article.scheduledFor ?? article.publishedAt;
+  extractDatePart(getArticleVisibilityDateTime(article));
 
 export const getArticleStatus = (article: BlogArticle) => article.status ?? 'published';
 
-export const isArticleLive = (article: BlogArticle, referenceDate = getTodayIsoDate()) => {
+export const isArticleLive = (article: BlogArticle, referenceDateTime = new Date().toISOString()) => {
   const status = getArticleStatus(article);
 
   if (status === 'draft') {
     return false;
   }
 
-  return getArticleVisibilityDate(article) <= referenceDate;
+  return new Date(getArticleVisibilityDateTime(article)).getTime() <= new Date(referenceDateTime).getTime();
 };
 
 export const sortArticlesByVisibilityDateDesc = (articles: BlogArticle[]) =>
   [...articles].sort(
     (left, right) =>
-      new Date(getArticleVisibilityDate(right)).getTime() -
-      new Date(getArticleVisibilityDate(left)).getTime(),
+      new Date(getArticleVisibilityDateTime(right)).getTime() -
+      new Date(getArticleVisibilityDateTime(left)).getTime(),
   );
 
 export const validatePublishingCadence = (
@@ -62,8 +63,8 @@ export const validatePublishingCadence = (
     .filter((article) => getArticleVisibilityDate(article) > options.today)
     .sort(
       (left, right) =>
-        new Date(getArticleVisibilityDate(left)).getTime() -
-        new Date(getArticleVisibilityDate(right)).getTime(),
+        new Date(getArticleVisibilityDateTime(left)).getTime() -
+        new Date(getArticleVisibilityDateTime(right)).getTime(),
     );
 
   const upcomingDates = upcomingArticles.map((article) => getArticleVisibilityDate(article));

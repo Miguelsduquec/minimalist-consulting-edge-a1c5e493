@@ -1,9 +1,12 @@
 import { Link } from 'react-router-dom';
 
 import CTAInline from '@/blog/components/CTAInline';
+import LeadMagnetForm from '@/blog/components/LeadMagnetForm';
 import type { BlogArticle, BlogContentBlock } from '@/blog/types';
+import { getArticleBodyBlocks } from '@/blog/utils/articleFields';
 import { getBlogUiCopy } from '@/blog/utils/copy';
 import { Button } from '@/components/ui/button';
+import { trackEvent } from '@/utils/analytics';
 import { isLegacyContactHref, normalizeContactHref } from '@/utils/contact';
 
 type ArticleContentRendererProps = {
@@ -13,6 +16,22 @@ type ArticleContentRendererProps = {
 
 const renderBlock = (block: BlogContentBlock, index: number, article: BlogArticle) => {
   switch (block.type) {
+    case 'directAnswer':
+      return (
+        <section
+          key={`direct-answer-${index}`}
+          className="rounded-[1.75rem] border border-primary/20 bg-primary/5 px-4 py-5 sm:px-6 sm:py-6"
+        >
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">
+            Direct answer
+          </p>
+          <h2 className="mt-3 break-words text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+            {block.heading}
+          </h2>
+          <p className="mt-4 text-base leading-8 text-muted-foreground">{block.content}</p>
+        </section>
+      );
+
     case 'section':
       return (
         <section
@@ -106,6 +125,35 @@ const renderBlock = (block: BlogContentBlock, index: number, article: BlogArticl
         </section>
       );
 
+    case 'sourceList':
+      return (
+        <section key={`sources-${index}`} className="space-y-3 sm:space-y-4">
+          <h2 className="break-words text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+            {block.title}
+          </h2>
+          <div className="flex flex-col gap-3">
+            {block.links.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noreferrer"
+                className="break-all rounded-[1rem] border border-border/80 bg-background/80 px-4 py-3 text-sm leading-6 text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+                onClick={() =>
+                  trackEvent('article_source_click', {
+                    article_slug: article.slug,
+                    href: link.href,
+                    label: link.label,
+                  })
+                }
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </section>
+      );
+
     case 'comparisonTable':
       return (
         <section key={`table-${index}`} className="space-y-3 sm:space-y-4">
@@ -152,6 +200,19 @@ const renderBlock = (block: BlogContentBlock, index: number, article: BlogArticl
           buttonLabel={block.buttonLabel}
           buttonHref={block.buttonHref}
           variant={article.ctaVariant}
+          analyticsContext={`article_cta_${article.slug}`}
+        />
+      );
+
+    case 'leadMagnet':
+      return (
+        <LeadMagnetForm
+          key={`lead-magnet-${index}`}
+          article={article}
+          title={block.title}
+          description={block.description}
+          assetName={block.assetName}
+          submitLabel={block.submitLabel}
         />
       );
 
@@ -196,7 +257,7 @@ const ArticleContentRenderer = ({
   let skippedIntro = false;
   const copy = getBlogUiCopy(article.language);
 
-  const visibleBlocks = article.body.filter((block) => {
+  const visibleBlocks = getArticleBodyBlocks(article).filter((block) => {
     if (!skipFirstIntro || block.type !== 'intro' || skippedIntro) {
       return true;
     }
@@ -221,7 +282,19 @@ const ArticleContentRenderer = ({
               variant="outline"
               className="h-auto max-w-full justify-between whitespace-normal px-4 py-3 text-left leading-6"
             >
-              <Link to={normalizeContactHref(link.href)}>
+              <Link
+                to={normalizeContactHref(link.href)}
+                onClick={() =>
+                  trackEvent('article_internal_link_click', {
+                    article_slug: article.slug,
+                    href: normalizeContactHref(link.href),
+                    label:
+                      isLegacyContactHref(link.href) && /book|call|discovery/i.test(link.label)
+                        ? 'Contact Polped'
+                        : link.label,
+                  })
+                }
+              >
                 {isLegacyContactHref(link.href) && /book|call|discovery/i.test(link.label)
                   ? 'Contact Polped'
                   : link.label}
