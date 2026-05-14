@@ -19,6 +19,7 @@ import {
 } from '@/blog/data/articles';
 import type { BlogArticle, EditorialCalendarItem } from '@/blog/types';
 import { extractDatePart, getArticleBodyBlocks, getArticleVisibilityDateTime } from '@/blog/utils/articleFields';
+import { applyRemoteArticleCoverImage } from '@/blog/utils/coverImages';
 import { computeRelatedArticles } from '@/blog/utils/related';
 import {
   getArticleStatus,
@@ -47,13 +48,14 @@ const blogArticles: BlogArticle[] = [
   ...scheduledProgrammaticArticles.filter((article) => !isOverriddenBySeoGeoCalendar(article)),
   ...polpedSeoPackArticles,
   ...seoGeoCalendarArticles,
-];
+].map(applyRemoteArticleCoverImage);
 
 export const sourceBlogArticles = sortArticlesByVisibilityDateDesc(blogArticles);
 export const allBlogArticles = sortArticlesByVisibilityDateDesc(
   sourceBlogArticles
     .filter((article) => isArticleLive(article))
-    .map((article) => hydrateSeoGeoCalendarArticle(article)),
+    .map((article) => hydrateSeoGeoCalendarArticle(article))
+    .map(applyRemoteArticleCoverImage),
 );
 export const scheduledBlogArticles = [...sourceBlogArticles]
   .filter((article) => getArticleStatus(article) === 'scheduled' && !isArticleLive(article))

@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import CategoryPill from '@/blog/components/CategoryPill';
 import ReadingTime from '@/blog/components/ReadingTime';
 import type { BlogArticle } from '@/blog/types';
+import { buildResponsiveCoverImageSet } from '@/blog/utils/coverImages';
 import { getLanguageLocale } from '@/blog/utils/copy';
 import { buildBlogArticlePath, buildBlogCategoryPath } from '@/blog/utils/paths';
 import { formatDate } from '@/blog/utils/dates';
@@ -22,6 +23,10 @@ const BlogCard = ({ article, className }: BlogCardProps) => {
   const articlePath = buildBlogArticlePath(article);
   const readingTime = getArticleReadingTime(article);
   const locale = getLanguageLocale(article.language);
+  const coverImage = buildResponsiveCoverImageSet(article.coverImage, {
+    aspectRatio: 0.625,
+    widths: [480, 720, 1080],
+  });
   const normalizedCategory = normalizeSearchText(article.category);
   const visibleTags = article.tags
     .filter((tag, index, tags) => {
@@ -49,11 +54,14 @@ const BlogCard = ({ article, className }: BlogCardProps) => {
       <div className="flex h-full flex-col">
         <Link to={articlePath} className="block overflow-hidden bg-gradient-subtle">
           <img
-            src={article.coverImage}
+            src={coverImage.src}
+            srcSet={coverImage.srcSet}
+            sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw"
             alt={article.coverImageAlt}
             width={1200}
             height={675}
             loading="lazy"
+            decoding="async"
             className="aspect-[16/10] h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
           />
         </Link>
