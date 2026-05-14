@@ -35,33 +35,50 @@ const coverLibrary: Record<
 > = {
   automation: {
     path: '/blog-covers/editorial-automation-light.svg',
-    altTopic: 'business process automation and operational workflows',
+    altTopic: 'business process automation and workflow orchestration',
   },
   dynamics: {
     path: '/blog-covers/editorial-dynamics-light.svg',
-    altTopic: 'Dynamics 365 process orchestration and operations',
+    altTopic: 'Dynamics 365 operations and service workflows',
   },
   integration: {
     path: '/blog-covers/editorial-integration-light.svg',
-    altTopic: 'Azure and Microsoft business system integrations',
+    altTopic: 'Azure integrations and connected business systems',
   },
   platform: {
     path: '/blog-covers/editorial-platform-light.svg',
-    altTopic: 'Power Platform apps, data and low-code delivery',
+    altTopic: 'Power Platform apps, copilots and business data',
   },
   rpa: {
     path: '/blog-covers/editorial-rpa-light.svg',
-    altTopic: 'RPA, desktop automation and process mining',
+    altTopic: 'RPA, desktop automation and process migration',
   },
   analytics: {
     path: '/blog-covers/editorial-analytics-light.svg',
-    altTopic: 'operational analytics, dashboards and reporting',
+    altTopic: 'reporting, operational visibility and automation ROI',
   },
+};
+
+const clusterSourceMap: Record<string, string[]> = {
+  'Automation ROI': ['https://learn.microsoft.com/en-us/power-platform/guidance/adoption/strategy-realize-value'],
+  'Azure Integrations': ['https://learn.microsoft.com/en-us/azure/architecture/'],
+  'Copilot Studio': ['https://learn.microsoft.com/en-us/microsoft-copilot-studio/'],
+  Dataverse: ['https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-intro'],
+  'Dynamics 365 Field Service': ['https://learn.microsoft.com/en-us/dynamics365/field-service/'],
+  'Dynamics 365 Sales': ['https://learn.microsoft.com/en-us/dynamics365/sales/'],
+  'ERP CRM Integration': ['https://learn.microsoft.com/en-us/power-platform/', 'https://learn.microsoft.com/en-us/dynamics365/'],
+  'Field Operations': ['https://learn.microsoft.com/en-us/dynamics365/field-service/overview'],
+  'Power Automate': ['https://learn.microsoft.com/en-us/power-automate/'],
+  'Power Automate Desktop': ['https://learn.microsoft.com/en-us/power-automate/desktop-flows/overview'],
+  'Power Platform Governance': ['https://learn.microsoft.com/en-us/power-platform/admin/governance-considerations'],
+  'Process Mining': ['https://learn.microsoft.com/en-us/power-automate/process-mining-overview'],
+  'Reporting & BI': ['https://learn.microsoft.com/en-us/power-bi/'],
+  'UiPath Migration': ['https://learn.microsoft.com/en-us/power-automate/desktop-flows/overview'],
+  'Workflow Automation': ['https://learn.microsoft.com/en-us/power-automate/'],
 };
 
 const technicalClusters = new Set([
   'Azure Integrations',
-  'Business Central Integration',
   'Copilot Studio',
   'Dataverse',
   'ERP CRM Integration',
@@ -71,27 +88,13 @@ const technicalClusters = new Set([
   'UiPath Migration',
 ]);
 
-const parseSourceLabel = (value: string, index: number) => {
-  try {
-    const url = new URL(value);
-    const host = url.hostname.replace(/^www\./, '');
-    const path = url.pathname === '/' ? '' : url.pathname;
-    return `Source ${index + 1}: ${host}${path}`;
-  } catch {
-    return `Source ${index + 1}`;
-  }
-};
-
-const normalizeInternalHref = (value: string) =>
-  value
-    .replace(/^https?:\/\/(www\.)?polped\.com/i, '')
-    .replace(/^$/, '/');
-
-const dedupeLinks = (links: BlogLink[]) =>
-  links.filter((link, index) => links.findIndex((candidate) => candidate.href === link.href) === index);
+const seoGeoEntryBySlug = new Map(seoGeoCalendarEntries.map((entry) => [entry.slug, entry]));
 
 const dedupeTags = (tags: string[]) =>
   tags.filter((tag, index) => tags.findIndex((candidate) => candidate.toLowerCase() === tag.toLowerCase()) === index);
+
+const dedupeLinks = (links: BlogLink[]) =>
+  links.filter((link, index) => links.findIndex((candidate) => candidate.href === link.href) === index);
 
 const inferTaxonomy = (entry: SeoGeoCalendarEntry): ArticleTaxonomy => {
   const cluster = entry.topicCluster;
@@ -112,18 +115,16 @@ const inferTaxonomy = (entry: SeoGeoCalendarEntry): ArticleTaxonomy => {
       category: 'Dynamics 365',
       categorySlug: 'dynamics-365',
       coverPreset: 'integration',
-      solutionName: 'Azure integrations and Microsoft business systems',
+      solutionName: 'Azure integrations and connected Microsoft business systems',
       tags: [cluster, 'Azure integrations', entry.vertical],
       isTechnical: true,
     };
   }
 
   if (
-    cluster.includes('Power Automate') ||
-    cluster === 'Approval Workflows' ||
-    cluster === 'Document Automation' ||
-    cluster === 'Microsoft 365 Automation' ||
-    cluster === 'Teams Automation'
+    cluster === 'Power Automate' ||
+    cluster === 'Workflow Automation' ||
+    cluster === 'Power Automate Desktop'
   ) {
     return {
       category: 'Power Automate',
@@ -138,13 +139,7 @@ const inferTaxonomy = (entry: SeoGeoCalendarEntry): ArticleTaxonomy => {
     };
   }
 
-  if (
-    cluster === 'Power Apps' ||
-    cluster === 'Dataverse' ||
-    cluster === 'Copilot Studio' ||
-    cluster === 'Low-Code Strategy' ||
-    cluster === 'Power Platform Governance'
-  ) {
+  if (cluster === 'Copilot Studio' || cluster === 'Dataverse' || cluster === 'Power Platform Governance') {
     return {
       category: 'Power Platform',
       categorySlug: 'power-platform',
@@ -155,18 +150,18 @@ const inferTaxonomy = (entry: SeoGeoCalendarEntry): ArticleTaxonomy => {
     };
   }
 
-  if (cluster === 'UiPath Migration' || cluster === 'Process Mining' || cluster === 'Power Automate Desktop') {
+  if (cluster === 'UiPath Migration' || cluster === 'Process Mining') {
     return {
       category: 'RPA',
       categorySlug: 'rpa',
       coverPreset: 'rpa',
-      solutionName: cluster === 'UiPath Migration' ? 'RPA migration to Microsoft automation' : 'RPA and process mining',
+      solutionName: cluster === 'UiPath Migration' ? 'RPA migration into Microsoft automation' : 'RPA and process mining',
       tags: [cluster, 'RPA', entry.vertical],
       isTechnical: true,
     };
   }
 
-  if (cluster === 'Reporting & BI') {
+  if (cluster === 'Reporting & BI' || cluster === 'Automation ROI') {
     return {
       category: 'Automação',
       categorySlug: 'automacao',
@@ -180,44 +175,117 @@ const inferTaxonomy = (entry: SeoGeoCalendarEntry): ArticleTaxonomy => {
   return {
     category: 'Automação',
     categorySlug: 'automacao',
-    coverPreset: 'automation',
+    coverPreset: cluster === 'Field Operations' ? 'dynamics' : 'automation',
     solutionName: 'the Microsoft automation stack',
     tags: [cluster, 'Business process automation', entry.vertical],
     isTechnical: technicalClusters.has(cluster),
   };
 };
 
+const parseSourceLabel = (value: string, index: number) => {
+  try {
+    const url = new URL(value);
+    const host = url.hostname.replace(/^www\./, '');
+    const path = url.pathname === '/' ? '' : url.pathname;
+    return `Source ${index + 1}: ${host}${path}`;
+  } catch {
+    return `Source ${index + 1}`;
+  }
+};
+
+const buildSecondaryKeywords = (entry: SeoGeoCalendarEntry) =>
+  dedupeTags([
+    `${entry.topicCluster} for ${entry.vertical}`,
+    `Microsoft automation for ${entry.vertical}`,
+    `${entry.topicCluster} implementation`,
+    `${entry.persona} workflow transformation`,
+  ]);
+
+const buildSeoTitle = (entry: SeoGeoCalendarEntry) =>
+  sanitizeMetadata(`${entry.title} | ${entry.id.slice(-4)} | Polped`, 60);
+
+const buildMetaDescription = (entry: SeoGeoCalendarEntry) =>
+  sanitizeMetadata(
+    `See how ${entry.vertical} teams can use ${entry.topicCluster} to reduce manual work, improve visibility and build a practical Microsoft automation roadmap.`,
+    155,
+  );
+
+const buildLeadMagnet = (entry: SeoGeoCalendarEntry) => {
+  if (/download audit checklist/i.test(entry.cta)) {
+    return 'Automation Audit Checklist';
+  }
+
+  if (/quick win assessment/i.test(entry.cta)) {
+    return 'Quick Win Assessment Worksheet';
+  }
+
+  if (/book automation audit/i.test(entry.cta)) {
+    return 'Automation Audit Preparation Guide';
+  }
+
+  return `${entry.offerFit} planning guide`;
+};
+
+const buildInternalHref = (entry: SeoGeoCalendarEntry) => {
+  if (entry.funnel === 'BOFU') return '/#contact';
+  if (entry.funnel === 'MOFU') return '/services';
+  return '/#use-cases';
+};
+
+const buildSourceUrls = (entry: SeoGeoCalendarEntry) =>
+  clusterSourceMap[entry.topicCluster] ?? ['https://learn.microsoft.com/en-us/power-platform/'];
+
+const buildProblemAngle = (entry: SeoGeoCalendarEntry) =>
+  `${entry.vertical} teams still rely on Excel, email and manual handoffs when they try to improve ${entry.title.toLowerCase()}.`;
+
+const buildGeoAnswerTarget = (entry: SeoGeoCalendarEntry) =>
+  `Answer decision-makers researching ${entry.primaryKeyword}. Focus on the operational problem, the Microsoft approach, the trade-offs, the likely ROI signals and when to book an automation audit.`;
+
+const buildFaqQuestions = (entry: SeoGeoCalendarEntry) => [
+  `What is the best Microsoft tool for ${entry.title.toLowerCase()}?`,
+  'How much can this process be automated?',
+  'When should we book an automation audit?',
+];
+
+const buildSchemaType = () => ['Article', 'FAQ', 'Breadcrumb'];
+
+const buildPriority = (entry: SeoGeoCalendarEntry) => {
+  if (entry.funnel === 'BOFU') return 'High';
+  if (entry.funnel === 'MOFU') return 'Medium';
+  return 'Low';
+};
+
 const buildSummaryItems = (entry: SeoGeoCalendarEntry, solutionName: string) => [
-  `What usually slows ${entry.title.toLowerCase()} down in ${entry.vertical} environments and why manual work keeps compounding.`,
+  `Why ${entry.vertical} teams struggle with ${entry.title.toLowerCase()} once the process is spread across email, spreadsheets and disconnected systems.`,
   `How ${solutionName} can support ${entry.primaryKeyword} without overengineering the first release.`,
-  `Which governance, data and change-management checks matter before you scale this use case.`,
-  `What a realistic next step looks like if you want Polped to scope the opportunity.`,
+  `Which data, governance and change-management checks matter before you scale this use case.`,
+  `What a practical next step looks like if you want Polped to scope the opportunity.`,
 ];
 
 const buildImplementationRows = (entry: SeoGeoCalendarEntry, solutionName: string) => [
   [
-    '1. Clarify the current workflow',
-    `Map who owns ${entry.title.toLowerCase()}, where requests start and where visibility is currently lost.`,
-    'The project starts from an operational baseline instead of assumptions.',
+    '1. Audit the current workflow',
+    `Map who owns ${entry.title.toLowerCase()}, where the requests start and where the current handoffs create delay or rework.`,
+    'The project starts from a real operational baseline instead of assumptions.',
   ],
   [
-    '2. Standardise the data layer',
-    `Use Microsoft forms, Dataverse, ERP or CRM fields to remove duplicate entries and manual rekeying.`,
-    'Teams work from one version of the process and one version of the data.',
+    '2. Standardise the process inputs',
+    `Use Microsoft forms, Dataverse, ERP fields or CRM records so ${solutionName} works from one version of the data.`,
+    'Teams stop rekeying information and start working from a shared structure.',
   ],
   [
-    '3. Orchestrate the approvals or routing',
-    `Configure ${solutionName} so the right people, rules and escalations trigger automatically.`,
-    'Cycle time drops and exceptions become visible earlier.',
+    '3. Automate routing and exceptions',
+    `Apply the business rules, approvals, escalations and notifications that make this process predictable at scale.`,
+    'Cycle time improves while exceptions remain visible to the right people.',
   ],
   [
-    '4. Add reporting and controls',
-    `Track workload, SLA slippage, exceptions, bottlenecks and adoption through operational reporting.`,
-    'Decision-makers can see whether the new flow is actually improving throughput.',
+    '4. Add visibility for leadership',
+    `Track workload, SLA slippage, bottlenecks and throughput so leadership can see if the change is working.`,
+    'The process becomes measurable instead of anecdotal.',
   ],
   [
-    '5. Expand only after evidence',
-    `Scale the design to adjacent processes once the first use case proves ROI, governance and usability.`,
+    '5. Expand only after proof',
+    `Use the first win to validate governance, ROI and adoption before extending the pattern into adjacent workflows.`,
     'Automation grows in a controlled way rather than becoming another fragile layer.',
   ],
 ];
@@ -245,10 +313,16 @@ const buildFaqAnswer = (
   return `This question matters because ${entry.title.toLowerCase()} usually affects both execution and visibility. The best answer is to review the process in context, check where the data lives today and decide how ${solutionName} should support the workflow without creating unnecessary complexity.`;
 };
 
-const buildFaq = (entry: SeoGeoCalendarEntry, solutionName: string): BlogFaqItem[] =>
-  entry.faqQuestions.map((question) => ({
+const buildFaq = (entry: SeoGeoCalendarEntry, solutionName: string, secondaryKeywords: string[]): BlogFaqItem[] =>
+  buildFaqQuestions(entry).map((question) => ({
     question,
-    answer: buildFaqAnswer(question, entry, solutionName, entry.secondaryKeywords),
+    answer: buildFaqAnswer(question, entry, solutionName, secondaryKeywords),
+  }));
+
+const buildSourceLinks = (entry: SeoGeoCalendarEntry): BlogLink[] =>
+  buildSourceUrls(entry).map((url, index) => ({
+    label: parseSourceLabel(url, index),
+    href: url,
   }));
 
 const buildInternalLinks = (entry: SeoGeoCalendarEntry, categorySlug: string) =>
@@ -258,17 +332,8 @@ const buildInternalLinks = (entry: SeoGeoCalendarEntry, categorySlug: string) =>
       href: buildBlogCategoryPath(categorySlug),
     },
     {
-      label:
-        entry.internalLink.includes('use-cases') || entry.internalLink.includes('#use-cases')
-          ? 'See Polped use cases'
-          : entry.internalLink.includes('services')
-            ? 'Explore Polped services'
-            : 'Visit Polped',
-      href: normalizeInternalHref(entry.internalLink),
-    },
-    {
-      label: 'Explore Polped services',
-      href: '/services',
+      label: entry.funnel === 'TOFU' ? 'See Polped use cases' : 'Explore Polped services',
+      href: buildInternalHref(entry),
     },
     {
       label: 'Book an Automation Audit',
@@ -282,12 +347,14 @@ const buildBodyBlocks = (
   ctaLabel: string,
   offerFit: string,
   sourceLinks: BlogLink[],
+  problemAngle: string,
+  secondaryKeywords: string[],
 ) => [
   {
     type: 'intro' as const,
     paragraphs: [
-      `${entry.primaryKeyword} is relevant because ${entry.persona}s in ${entry.vertical} teams are usually not dealing with a tooling problem first. They are dealing with handoffs, missing context and slow decisions that make the process harder to scale as volume increases.`,
-      `${entry.problemAngle} The practical question is how to use ${solutionName} to create a cleaner operating model, better visibility and a rollout that decision-makers can defend commercially.`,
+      `${entry.primaryKeyword} matters because ${entry.persona}s in ${entry.vertical} organisations are usually not dealing with a tooling problem first. They are dealing with fragmented handoffs, weak visibility and slow decisions that make the process harder to scale as volume increases.`,
+      `${problemAngle} The practical question is how to use ${solutionName} to create a cleaner operating model, stronger reporting and a rollout that decision-makers can defend commercially.`,
     ],
   },
   {
@@ -318,16 +385,16 @@ const buildBodyBlocks = (
     heading: `Where ${entry.title.toLowerCase()} usually breaks down`,
     paragraphs: [
       `In most ${entry.vertical} organisations, this process evolves across email, spreadsheets, ERP notes, CRM records and informal team messages. Each handoff makes the work slower to follow and harder to measure. For ${entry.persona}s, the result is rarely one dramatic failure. It is a steady loss of time, confidence and operational consistency.`,
-      `That is why ${entry.searchIntent.toLowerCase()} searches around ${entry.primaryKeyword} have high commercial value. The teams searching for this are usually trying to reduce friction in a process that already has visible cost: delayed responses, weak auditability, inconsistent service delivery or a backlog that never feels fully under control.`,
+      `That is why ${entry.searchIntent.toLowerCase()} searches around ${entry.primaryKeyword} carry commercial intent. The teams searching for this are usually trying to reduce friction in a workflow that already creates visible cost: delayed responses, poor auditability, inconsistent service delivery or a backlog that never feels fully under control.`,
     ],
   },
   {
     type: 'section' as const,
     anchor: 'microsoft-approach',
-    heading: `What the Microsoft approach looks like in practice`,
+    heading: 'What the Microsoft approach looks like in practice',
     paragraphs: [
-      `A sensible design uses ${solutionName} to standardise the intake, enforce the routing rules and expose the workflow status in real time. That could mean Power Platform on top of an existing ERP, Dynamics 365 coordinating the commercial or service context, or Azure integrations connecting systems that currently behave like separate islands.`,
-      `The important point is not the product label. It is the operating model behind it. A good implementation makes the process easier for the frontline teams and more legible for leadership. It supports ${entry.secondaryKeywords.slice(0, 3).join(', ')} without forcing the organisation into a large transformation before the first use case has proved itself.`,
+      `A sensible design uses ${solutionName} to standardise the intake, enforce the routing rules and expose workflow status in real time. That could mean Power Platform on top of an existing ERP, Dynamics 365 coordinating the commercial or service context, or Azure integrations connecting systems that currently behave like separate islands.`,
+      `The important point is not the product label. It is the operating model behind it. A good implementation makes the process easier for frontline teams and more legible for leadership. It supports ${secondaryKeywords.slice(0, 3).join(', ')} without forcing the organisation into a large transformation before the first use case has proved itself.`,
     ],
   },
   {
@@ -364,9 +431,9 @@ const buildBodyBlocks = (
   },
   {
     type: 'leadMagnet' as const,
-    title: `Get the ${entry.leadMagnet}`,
+    title: `Get the ${buildLeadMagnet(entry)}`,
     description: `Use this asset to structure the conversation internally before you commit budget or implementation time.`,
-    assetName: entry.leadMagnet,
+    assetName: buildLeadMagnet(entry),
     submitLabel: 'Request the asset',
   },
   {
@@ -379,7 +446,7 @@ const buildBodyBlocks = (
     anchor: 'conclusion',
     heading: 'Conclusion',
     paragraphs: [
-      `${entry.primaryKeyword} becomes valuable when it is treated as an operational design problem, not just as a tooling request. The right Microsoft setup should make the process clearer, easier to govern and easier to improve over time.`,
+      `${entry.primaryKeyword} becomes valuable when it is treated as an operating model problem, not just as a tooling request. The right Microsoft setup should make the process clearer, easier to govern and easier to improve over time.`,
       `If you want to see what this would look like in your environment, the next step is simple: scope the current process, identify the best first win and decide whether ${offerFit} is the right engagement model.`,
     ],
   },
@@ -392,24 +459,23 @@ const buildBodyBlocks = (
   },
 ];
 
-const createSeoGeoArticle = (entry: SeoGeoCalendarEntry): BlogArticle => {
+const buildArticleShell = (entry: SeoGeoCalendarEntry): BlogArticle => {
   const taxonomy = inferTaxonomy(entry);
   const cover = coverLibrary[taxonomy.coverPreset];
-  const publishDateTime = buildIsoDateTimeFromParts(entry.publishDate, entry.publishTime);
-  const ctaLabel = entry.cta || 'Book an Automation Audit';
-  const sourceLinks = entry.sourceUrls.map((url, index) => ({
-    label: parseSourceLabel(url, index),
-    href: url,
-  }));
-
+  const publishDateTime = buildIsoDateTimeFromParts(entry.publishDate, entry.publishTime || '08:00');
+  const secondaryKeywords = buildSecondaryKeywords(entry);
+  const seoTitle = buildSeoTitle(entry);
+  const metaDescription = buildMetaDescription(entry);
+  const problemAngle = buildProblemAngle(entry);
+  const sourceUrls = buildSourceUrls(entry);
   const article: BlogArticle = {
     id: entry.id,
     slug: entry.slug,
     title: entry.title,
-    seoTitle: sanitizeMetadata(entry.seoTitle, 60),
-    metaDescription: sanitizeMetadata(entry.metaDescription, 155),
+    seoTitle,
+    metaDescription,
     excerpt: sanitizeMetadata(
-      `${entry.vertical} teams can use ${taxonomy.solutionName} to improve ${entry.title.toLowerCase()}, reduce manual handoffs and create clearer operational visibility.`,
+      `${entry.vertical} teams can use ${taxonomy.solutionName} to reduce manual work, improve visibility and make ${entry.title.toLowerCase()} easier to scale.`,
       180,
     ),
     category: taxonomy.category,
@@ -419,17 +485,18 @@ const createSeoGeoArticle = (entry: SeoGeoCalendarEntry): BlogArticle => {
       entry.topicCluster,
       entry.persona,
       entry.funnel,
-      ...entry.secondaryKeywords.slice(0, 2),
+      ...secondaryKeywords.slice(0, 2),
     ]),
     primaryKeyword: entry.primaryKeyword,
-    secondaryKeywords: entry.secondaryKeywords,
+    secondaryKeywords,
     searchIntent: entry.searchIntent,
     audience: `${entry.persona}s, operations leaders and IT stakeholders in ${entry.vertical} organisations.`,
     language: 'en',
     isTechnical: taxonomy.isTechnical,
     status: 'scheduled',
+    publishSequence: entry.sequence,
     publishDate: entry.publishDate,
-    publishTime: entry.publishTime,
+    publishTime: entry.publishTime || '08:00',
     publishDateTime,
     publishedAt: entry.publishDate,
     scheduledFor: publishDateTime,
@@ -439,28 +506,60 @@ const createSeoGeoArticle = (entry: SeoGeoCalendarEntry): BlogArticle => {
     coverImageAlt: `Light editorial illustration about ${cover.altTopic} for ${entry.primaryKeyword}.`,
     ogImage: `${SITE_URL}${cover.path}`,
     canonicalUrl: '',
-    faq: buildFaq(entry, taxonomy.solutionName),
+    faq: [],
     relatedSlugs: [],
     ctaVariant: 'audit',
     tableOfContentsEnabled: true,
     featured: false,
     internalLinks: buildInternalLinks(entry, taxonomy.categorySlug),
-    bodyBlocks: buildBodyBlocks(entry, taxonomy.solutionName, ctaLabel, entry.offerFit, sourceLinks),
     funnel: entry.funnel,
     persona: entry.persona,
     vertical: entry.vertical,
     topicCluster: entry.topicCluster,
-    geoAnswerTarget: entry.geoAnswerTarget,
-    leadMagnet: entry.leadMagnet,
-    cta: ctaLabel,
+    geoAnswerTarget: buildGeoAnswerTarget(entry),
+    leadMagnet: buildLeadMagnet(entry),
+    cta: entry.cta,
     offerFit: entry.offerFit,
-    sourceUrls: entry.sourceUrls,
-    schemaType: entry.schemaType,
-    problemAngle: entry.problemAngle,
+    sourceUrls,
+    schemaType: buildSchemaType(),
+    problemAngle,
   };
 
   article.canonicalUrl = `${SITE_URL}${buildBlogArticlePath(article)}`;
   return article;
 };
 
-export const seoGeoCalendarArticles = seoGeoCalendarEntries.map(createSeoGeoArticle);
+const buildFullArticle = (entry: SeoGeoCalendarEntry): BlogArticle => {
+  const shell = buildArticleShell(entry);
+  const taxonomy = inferTaxonomy(entry);
+  const sourceLinks = buildSourceLinks(entry);
+
+  return {
+    ...shell,
+    faq: buildFaq(entry, taxonomy.solutionName, shell.secondaryKeywords),
+    bodyBlocks: buildBodyBlocks(
+      entry,
+      taxonomy.solutionName,
+      entry.cta,
+      entry.offerFit,
+      sourceLinks,
+      shell.problemAngle ?? buildProblemAngle(entry),
+      shell.secondaryKeywords,
+    ),
+  };
+};
+
+export const seoGeoCalendarArticles = seoGeoCalendarEntries.map(buildArticleShell);
+
+export const hydrateSeoGeoCalendarArticle = (article: BlogArticle) => {
+  if (article.bodyBlocks && article.faq.length > 0) {
+    return article;
+  }
+
+  const entry = seoGeoEntryBySlug.get(article.slug);
+  if (!entry) {
+    return article;
+  }
+
+  return buildFullArticle(entry);
+};

@@ -4,7 +4,7 @@ import { useSearchParams } from 'react-router-dom';
 
 import BlogCard from '@/blog/components/BlogCard';
 import CategoryPill from '@/blog/components/CategoryPill';
-import { blogCategories, blogSearchIndex, featuredBlogArticles, latestBlogArticles } from '@/blog/data';
+import { blogCategories, blogSearchIndex, latestBlogArticles } from '@/blog/data';
 import { normalizeSearchText } from '@/blog/utils/slug';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -72,15 +72,6 @@ const BlogIndexPage = () => {
     setPage(1);
   }, [activeCategory, deferredQuery]);
 
-  const filteredFeaturedArticles = featuredBlogArticles.filter((article) => {
-    const matchesCategory = activeCategory === 'all' || article.categorySlug === activeCategory;
-    const searchEntry = blogSearchIndex.find((entry) => entry.slug === article.slug);
-    const matchesQuery =
-      deferredQuery.length === 0 || searchEntry?.haystack.includes(deferredQuery) === true;
-
-    return matchesCategory && matchesQuery;
-  });
-
   const filteredLatestArticles = latestBlogArticles.filter((article) => {
     const matchesCategory = activeCategory === 'all' || article.categorySlug === activeCategory;
     const searchEntry = blogSearchIndex.find((entry) => entry.slug === article.slug);
@@ -90,7 +81,7 @@ const BlogIndexPage = () => {
     return matchesCategory && matchesQuery;
   });
 
-  const totalResults = filteredFeaturedArticles.length + filteredLatestArticles.length;
+  const totalResults = filteredLatestArticles.length;
   const totalPages = Math.max(1, Math.ceil(filteredLatestArticles.length / ARTICLES_PER_PAGE));
   const visiblePagination = buildVisiblePagination(page, totalPages);
 
@@ -195,36 +186,10 @@ const BlogIndexPage = () => {
             </p>
           </section>
 
-          {filteredFeaturedArticles.length > 0 && (
-            <section className="space-y-6">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-                <div className="space-y-3">
-                  <p className="text-xs font-semibold uppercase tracking-[0.24em] text-primary">
-                    Em destaque
-                  </p>
-                  <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-                    Artigos em destaque
-                  </h2>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
-                {filteredFeaturedArticles.map((article) => (
-                  <BlogCard key={article.slug} article={article} />
-                ))}
-              </div>
-            </section>
-          )}
-
           <section id="blog-archive" className="space-y-6">
-            <div className="space-y-3">
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-primary">
-                Arquivo editorial
-              </p>
-              <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-                Artigos mais recentes
-              </h2>
-            </div>
+            <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+              Latest articles
+            </h2>
 
             {paginatedLatestArticles.length > 0 ? (
               <>

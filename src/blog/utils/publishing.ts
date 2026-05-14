@@ -16,6 +16,21 @@ export const getArticleVisibilityDate = (article: BlogArticle) =>
 
 export const getArticleStatus = (article: BlogArticle) => article.status ?? 'published';
 
+const compareArticleTiebreaker = (left: BlogArticle, right: BlogArticle) => {
+  const leftSequence = left.publishSequence ?? Number.POSITIVE_INFINITY;
+  const rightSequence = right.publishSequence ?? Number.POSITIVE_INFINITY;
+
+  if (leftSequence !== rightSequence) {
+    return leftSequence - rightSequence;
+  }
+
+  if (left.id && right.id && left.id !== right.id) {
+    return left.id.localeCompare(right.id);
+  }
+
+  return left.slug.localeCompare(right.slug);
+};
+
 export const isArticleLive = (article: BlogArticle, referenceDateTime = new Date().toISOString()) => {
   const status = getArticleStatus(article);
 
@@ -27,11 +42,17 @@ export const isArticleLive = (article: BlogArticle, referenceDateTime = new Date
 };
 
 export const sortArticlesByVisibilityDateDesc = (articles: BlogArticle[]) =>
-  [...articles].sort(
-    (left, right) =>
+  [...articles].sort((left, right) => {
+    const timeDiff =
       new Date(getArticleVisibilityDateTime(right)).getTime() -
-      new Date(getArticleVisibilityDateTime(left)).getTime(),
-  );
+      new Date(getArticleVisibilityDateTime(left)).getTime();
+
+    if (timeDiff !== 0) {
+      return timeDiff;
+    }
+
+    return compareArticleTiebreaker(left, right);
+  });
 
 export const validatePublishingCadence = (
   articles: BlogArticle[],
@@ -40,6 +61,7 @@ export const validatePublishingCadence = (
     scheduledCoverageDays: number;
     targetPublicationsPerDay: number;
     minimumPublicationGapDays: number;
+    getTargetPublicationsForDate?: (isoDate: string) => number;
     alternateLanguages?: boolean;
     technicalLanguage?: BlogArticle['language'];
   },
@@ -61,11 +83,17 @@ export const validatePublishingCadence = (
   const upcomingArticles = articles
     .filter((article) => getArticleStatus(article) === 'scheduled')
     .filter((article) => getArticleVisibilityDate(article) > options.today)
-    .sort(
-      (left, right) =>
+    .sort((left, right) => {
+      const timeDiff =
         new Date(getArticleVisibilityDateTime(left)).getTime() -
-        new Date(getArticleVisibilityDateTime(right)).getTime(),
-    );
+        new Date(getArticleVisibilityDateTime(right)).getTime();
+
+      if (timeDiff !== 0) {
+        return timeDiff;
+      }
+
+      return compareArticleTiebreaker(left, right);
+    });
 
   const upcomingDates = upcomingArticles.map((article) => getArticleVisibilityDate(article));
   const countsByDate = upcomingDates.reduce<Record<string, number>>((accumulator, value) => {
@@ -78,10 +106,11 @@ export const validatePublishingCadence = (
     cursor.setDate(cursor.getDate() + 1);
     const isoDate = toIsoDate(cursor);
     const publications = countsByDate[isoDate] ?? 0;
+    const target = options.getTargetPublicationsForDate?.(isoDate) ?? options.targetPublicationsPerDay;
 
-    if (publications < options.targetPublicationsPerDay) {
+    if (target > 0 && publications < target) {
       warnings.push(
-        `No scheduled article for ${isoDate}. Target is ${options.targetPublicationsPerDay} article per day.`,
+        `Scheduled count for ${isoDate} is ${publications}, but target is ${target} articles.`,
       );
     }
   }

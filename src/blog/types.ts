@@ -18,32 +18,24 @@ export type BlogLeadMagnetFormData = {
 };
 
 export type SeoGeoCalendarEntry = {
+  sequence: number;
   id: string;
   slug: string;
   title: string;
-  seoTitle: string;
-  metaDescription: string;
-  primaryKeyword: string;
-  secondaryKeywords: string[];
   publishDate: string;
   publishTime: string;
+  month: string;
+  quarter: string;
   funnel: string;
   persona: string;
   vertical: string;
   topicCluster: string;
+  titleLength: number;
+  primaryKeyword: string;
   searchIntent: string;
-  geoAnswerTarget: string;
-  problemAngle: string;
   cta: string;
-  leadMagnet: string;
   offerFit: string;
-  internalLink: string;
-  schemaType: string[];
-  faqQuestions: string[];
   contentBrief: string;
-  sourceUrls: string[];
-  status: string;
-  priority: string;
 };
 
 export type BlogComparisonTable = {
@@ -137,6 +129,7 @@ export type BlogArticle = {
   language: 'pt-PT' | 'en';
   isTechnical?: boolean;
   status?: BlogArticleStatus;
+  publishSequence?: number;
   publishDate?: string;
   publishTime?: string;
   publishDateTime?: string;
@@ -172,6 +165,7 @@ export type BlogArticle = {
 
 export type EditorialCalendarItem = {
   id?: string;
+  publishSequence?: number;
   slug: string;
   title: string;
   language: BlogArticle['language'];
@@ -190,6 +184,12 @@ export type PublishingCadenceReport = {
   errors: string[];
   warnings: string[];
   upcomingDates: string[];
+};
+
+export type ProgrammaticSeoPublicationBand = {
+  start: string;
+  end: string;
+  postsPerDay: number;
 };
 
 export type BlogCategory = {

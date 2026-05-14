@@ -6,39 +6,69 @@
 >
   <url>
     <loc>https://www.polped.com/</loc>
-    <lastmod>2026-05-13</lastmod>
+    <lastmod>2026-05-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.polped.com/about</loc>
-    <lastmod>2026-05-13</lastmod>
+    <lastmod>2026-05-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.polped.com/services</loc>
-    <lastmod>2026-05-13</lastmod>
+    <lastmod>2026-05-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.polped.com/blog</loc>
-    <lastmod>2026-05-13</lastmod>
+    <lastmod>2026-05-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.polped.com/privacy</loc>
-    <lastmod>2026-05-13</lastmod>
+    <lastmod>2026-05-14</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://www.polped.com/terms</loc>
-    <lastmod>2026-05-13</lastmod>
+    <lastmod>2026-05-14</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.polped.com/blog/2026/05/when-erp-is-not-enough</loc>
+    <lastmod>2026-05-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.polped.com/blog/2026/05/the-90-day-automation-plan</loc>
+    <lastmod>2026-05-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.polped.com/blog/2026/05/less-excel-more-control</loc>
+    <lastmod>2026-05-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.polped.com/blog/2026/05/field-service-without-excel</loc>
+    <lastmod>2026-05-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.polped.com/blog/2026/05/from-audit-to-quick-wins</loc>
+    <lastmod>2026-05-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.polped.com/blog/automacao/how-to-design-power-bi-semantic-modelling-for-finance-operations-in-maintenance-service-teams-maintenance-services</loc>
@@ -107,25 +137,25 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.polped.com/blog/power-platform/como-automatizar-onboarding-de-fornecedores-com-power-platform-em-servicos-de-manutencao-maintenance-services</loc>
-    <lastmod>2026-05-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.polped.com/blog/automacao/automation-crm-erp-digital-architecture</loc>
     <lastmod>2026-05-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.polped.com/blog/power-platform/how-to-design-power-platform-governance-across-business-units-in-maintenance-service-teams-maintenance-services</loc>
-    <lastmod>2026-05-01</lastmod>
+    <loc>https://www.polped.com/blog/power-platform/como-automatizar-onboarding-de-fornecedores-com-power-platform-em-servicos-de-manutencao-maintenance-services</loc>
+    <lastmod>2026-05-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.polped.com/blog/automacao/90-day-automation-roadmap-for-smbs</loc>
+    <lastmod>2026-05-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.polped.com/blog/power-platform/how-to-design-power-platform-governance-across-business-units-in-maintenance-service-teams-maintenance-services</loc>
     <lastmod>2026-05-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -143,13 +173,13 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.polped.com/blog/automacao/how-to-design-azure-integrations-between-dynamics-365-and-erp-in-maintenance-service-teams-maintenance-services</loc>
+    <loc>https://www.polped.com/blog/power-platform/ai-agents-in-power-platform-what-makes-sense</loc>
     <lastmod>2026-04-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.polped.com/blog/power-platform/ai-agents-in-power-platform-what-makes-sense</loc>
+    <loc>https://www.polped.com/blog/automacao/how-to-design-azure-integrations-between-dynamics-365-and-erp-in-maintenance-service-teams-maintenance-services</loc>
     <lastmod>2026-04-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -179,25 +209,25 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.polped.com/blog/power-automate/como-automatizar-alertas-de-reposicao-de-stock-critico-com-power-automate-em-operacoes-industriais-industrial-operations</loc>
-    <lastmod>2026-04-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.polped.com/blog/power-automate/automating-internal-approvals-high-value-use-case</loc>
     <lastmod>2026-04-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.polped.com/blog/power-platform/how-to-design-document-processing-architecture-with-ai-builder-and-power-automate-in-industrial-operations-industrial-operations</loc>
-    <lastmod>2026-04-25</lastmod>
+    <loc>https://www.polped.com/blog/power-automate/como-automatizar-alertas-de-reposicao-de-stock-critico-com-power-automate-em-operacoes-industriais-industrial-operations</loc>
+    <lastmod>2026-04-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.polped.com/blog/dynamics-365/dynamics-365-integrations-expensive-mistakes</loc>
+    <lastmod>2026-04-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.polped.com/blog/power-platform/how-to-design-document-processing-architecture-with-ai-builder-and-power-automate-in-industrial-operations-industrial-operations</loc>
     <lastmod>2026-04-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -239,13 +269,13 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.polped.com/blog/dynamics-365/how-to-design-field-service-mobile-offline-design-in-industrial-operations-industrial-operations</loc>
+    <loc>https://www.polped.com/blog/power-platform/business-central-plus-power-platform-underused</loc>
     <lastmod>2026-04-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.polped.com/blog/power-platform/business-central-plus-power-platform-underused</loc>
+    <loc>https://www.polped.com/blog/dynamics-365/how-to-design-field-service-mobile-offline-design-in-industrial-operations-industrial-operations</loc>
     <lastmod>2026-04-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -263,13 +293,13 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.polped.com/blog/dynamics-365/how-to-design-dynamics-365-sales-and-erp-order-synchronisation-in-industrial-operations-industrial-operations</loc>
+    <loc>https://www.polped.com/blog/dynamics-365/dynamics-365-field-service-reduce-downtime</loc>
     <lastmod>2026-04-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.polped.com/blog/dynamics-365/dynamics-365-field-service-reduce-downtime</loc>
+    <loc>https://www.polped.com/blog/dynamics-365/how-to-design-dynamics-365-sales-and-erp-order-synchronisation-in-industrial-operations-industrial-operations</loc>
     <lastmod>2026-04-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -335,13 +365,13 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.polped.com/blog/power-platform/how-to-design-dataverse-design-for-field-service-operations-in-industrial-operations-industrial-operations</loc>
+    <loc>https://www.polped.com/blog/power-automate/automate-business-processes-power-automate</loc>
     <lastmod>2026-04-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.polped.com/blog/power-automate/automate-business-processes-power-automate</loc>
+    <loc>https://www.polped.com/blog/power-platform/how-to-design-dataverse-design-for-field-service-operations-in-industrial-operations-industrial-operations</loc>
     <lastmod>2026-04-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

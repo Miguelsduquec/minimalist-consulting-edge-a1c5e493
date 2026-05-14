@@ -12,11 +12,13 @@ from pathlib import Path
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_WORKBOOK = Path("/Users/miguel/Downloads/Polped_SEO_GEO_Blog_Calendar_to_2027.xlsx")
+DEFAULT_WORKBOOK_CANDIDATES = [
+    Path("/Users/miguel/Downloads/Polped_SEO_GEO_Blog_Calendar_UPDATED_to_2027.xlsx"),
+    Path("/Users/miguel/Downloads/Polped_SEO_GEO_Blog_Calendar_to_2027.xlsx"),
+]
 OUTPUT_FILE = PROJECT_ROOT / "src/blog/data/generated/polped-seo-geo-calendar.ts"
 SHEET_NAME = "Blog Calendar"
 XML_NS = {"a": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
-REL_NS = {"r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships"}
 
 
 @dataclass
@@ -37,18 +39,23 @@ def excel_serial_to_date(serial: str) -> str:
     return resolved.strftime("%Y-%m-%d")
 
 
+def default_workbook_path() -> Path:
+    for candidate in DEFAULT_WORKBOOK_CANDIDATES:
+        if candidate.exists():
+            return candidate
+
+    return DEFAULT_WORKBOOK_CANDIDATES[0]
+
+
 def read_shared_strings(archive: zipfile.ZipFile) -> list[str]:
     if "xl/sharedStrings.xml" not in archive.namelist():
         return []
 
     root = ET.fromstring(archive.read("xl/sharedStrings.xml"))
-    shared_strings: list[str] = []
-
-    for item in root.findall("a:si", XML_NS):
-        value = "".join((node.text or "") for node in item.findall(".//a:t", XML_NS))
-        shared_strings.append(value)
-
-    return shared_strings
+    return [
+        "".join((node.text or "") for node in item.findall(".//a:t", XML_NS))
+        for item in root.findall("a:si", XML_NS)
+    ]
 
 
 def read_sheet_refs(archive: zipfile.ZipFile) -> dict[str, WorkbookSheetRef]:
@@ -62,21 +69,14 @@ def read_sheet_refs(archive: zipfile.ZipFile) -> dict[str, WorkbookSheetRef]:
     refs: dict[str, WorkbookSheetRef] = {}
 
     for sheet in workbook.findall("a:sheets/a:sheet", XML_NS):
-        relationship_id = sheet.attrib.get("{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id")
-        target = relationships[relationship_id]
-        normalized_target = target.lstrip("/")
-        if normalized_target.startswith("xl/"):
-            normalized_target = normalized_target
-        else:
-            normalized_target = f"xl/{normalized_target}"
+        relationship_id = sheet.attrib["{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"]
+        target = relationships[relationship_id].lstrip("/")
+        normalized_target = target if target.startswith("xl/") else f"xl/{target}"
 
         if not normalized_target.startswith("xl/worksheets/"):
             continue
 
-        refs[sheet.attrib["name"]] = WorkbookSheetRef(
-            name=sheet.attrib["name"],
-            target=normalized_target,
-        )
+        refs[sheet.attrib["name"]] = WorkbookSheetRef(name=sheet.attrib["name"], target=normalized_target)
 
     return refs
 
@@ -91,9 +91,7 @@ def read_sheet_rows(workbook_path: Path, sheet_name: str) -> list[list[str]]:
 
         for row in sheet_root.findall("a:sheetData/a:row", XML_NS):
             row_values: list[str] = []
-            cells = row.findall("a:c", XML_NS)
-
-            for cell in cells:
+            for cell in row.findall("a:c", XML_NS):
                 value_node = cell.find("a:v", XML_NS)
                 if value_node is None:
                     row_values.append("")
@@ -109,51 +107,71 @@ def read_sheet_rows(workbook_path: Path, sheet_name: str) -> list[list[str]]:
         return rows
 
 
-def split_multi_value(value: str) -> list[str]:
-    return [item.strip() for item in value.split(";") if item.strip()]
-
-
 def map_row(headers: list[str], row: list[str]) -> dict[str, str]:
     return {header: row[index] if index < len(row) else "" for index, header in enumerate(headers)}
+
+
+def unique_slug(title: str, source: dict[str, str], used: set[str], publish_date: str) -> str:
+    candidates = [
+        slugify(title),
+        slugify(f"{title} {source.get('Customer Vertical', '')}"),
+        slugify(f"{title} {source.get('Topic Cluster', '')}"),
+        slugify(f"{title} {source.get('Customer Vertical', '')} {source.get('Topic Cluster', '')}"),
+        slugify(f"{title} {publish_date}"),
+        slugify(f"{title} {source.get('ID', '')}"),
+    ]
+
+    for candidate in candidates:
+        if candidate and candidate not in used:
+            used.add(candidate)
+            return candidate
+
+    suffix = 2
+    base = slugify(title) or slugify(source.get("ID", "")) or "polped-article"
+    while f"{base}-{suffix}" in used:
+        suffix += 1
+
+    resolved = f"{base}-{suffix}"
+    used.add(resolved)
+    return resolved
+
+
+def validate_title_length(title: str, article_id: str) -> None:
+    if len(title) > 40:
+        raise ValueError(f'{article_id} has a title longer than 40 characters: "{title}"')
 
 
 def convert_rows(rows: list[list[str]]) -> list[dict[str, object]]:
     headers = rows[0]
     entries: list[dict[str, object]] = []
+    used_slugs: set[str] = set()
 
-    for row in rows[1:]:
+    for sequence, row in enumerate(rows[1:], start=1):
         source = map_row(headers, row)
         title = source["Blog Title (<40)"].strip()
         publish_date = excel_serial_to_date(source["Publish Date"])
-        publish_time = source["Time"].strip() or "09:00"
+        publish_time = "08:00"
+        validate_title_length(title, source["ID"].strip())
 
         entry = {
+            "sequence": sequence,
             "id": source["ID"].strip(),
-            "slug": slugify(title),
+            "slug": unique_slug(title, source, used_slugs, publish_date),
             "title": title,
-            "seoTitle": source["Meta Title"].strip(),
-            "metaDescription": source["Meta Description"].strip(),
-            "primaryKeyword": source["Primary Keyword"].strip(),
-            "secondaryKeywords": split_multi_value(source["Secondary Keywords"]),
             "publishDate": publish_date,
             "publishTime": publish_time,
+            "month": source.get("Month", "").strip(),
+            "quarter": source.get("Quarter", "").strip(),
             "funnel": source["Funnel"].strip(),
             "persona": source["ICP / Persona"].strip(),
             "vertical": source["Customer Vertical"].strip(),
             "topicCluster": source["Topic Cluster"].strip(),
+            "titleLength": len(title),
+            "primaryKeyword": source["Primary Keyword"].strip(),
             "searchIntent": source["Search Intent"].strip(),
-            "geoAnswerTarget": source["GEO / AI Answer Target"].strip(),
-            "problemAngle": source["Problem Angle"].strip(),
             "cta": source["CTA"].strip(),
-            "leadMagnet": source["Lead Magnet"].strip(),
             "offerFit": source["Offer Fit"].strip(),
-            "internalLink": source["Internal Link"].strip(),
-            "schemaType": [item.strip() for item in source["Suggested Schema"].split("+") if item.strip()],
-            "faqQuestions": split_multi_value(source["FAQ Questions"]),
             "contentBrief": source["Content Brief"].strip(),
-            "sourceUrls": split_multi_value(source["Source URLs"]),
-            "status": source["Status"].strip(),
-            "priority": source["Priority"].strip(),
         }
         entries.append(entry)
 
@@ -176,7 +194,7 @@ def write_typescript(entries: list[dict[str, object]]) -> None:
 
 
 def main() -> int:
-    workbook_path = Path(sys.argv[1]).expanduser() if len(sys.argv) > 1 else DEFAULT_WORKBOOK
+    workbook_path = Path(sys.argv[1]).expanduser() if len(sys.argv) > 1 else default_workbook_path()
 
     if not workbook_path.exists():
         print(f"Workbook not found: {workbook_path}", file=sys.stderr)

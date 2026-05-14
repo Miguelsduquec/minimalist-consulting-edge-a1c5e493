@@ -8,7 +8,10 @@ import {
   publishingCadenceReport,
   scheduledBlogArticles,
 } from '@/blog/data';
-import { PROGRAMMATIC_SEO_RULES } from '@/content/programmaticSeoRules';
+import {
+  PROGRAMMATIC_SEO_PUBLICATION_BANDS,
+  PROGRAMMATIC_SEO_RULES,
+} from '@/content/programmaticSeoRules';
 import { formatDate, formatTime } from '@/blog/utils/dates';
 
 const EditorialCalendar = () => {
@@ -51,7 +54,7 @@ const EditorialCalendar = () => {
                 <CardTitle className="text-lg">Publishing target</CardTitle>
               </CardHeader>
               <CardContent className="text-sm leading-7 text-muted-foreground">
-                {PROGRAMMATIC_SEO_RULES.targetPublicationsPerDay} articles per day
+                5 to 30 articles per day depending on the active quarterly band
               </CardContent>
             </Card>
 
@@ -140,6 +143,13 @@ const EditorialCalendar = () => {
                   <p>Scheduled coverage: {PROGRAMMATIC_SEO_RULES.scheduledCoverageDays} days</p>
                   <p>Queue currently planned until: {PROGRAMMATIC_SEO_RULES.scheduledEndDate}</p>
                   <p>Featured articles on homepage: {PROGRAMMATIC_SEO_RULES.featuredArticlesOnHomepage}</p>
+                  <div className="pt-2">
+                    {PROGRAMMATIC_SEO_PUBLICATION_BANDS.map((band) => (
+                      <p key={`${band.start}-${band.end}`}>
+                        {band.start} to {band.end}: {band.postsPerDay} posts/day
+                      </p>
+                    ))}
+                  </div>
                 </CardContent>
               </Card>
 

@@ -1,6 +1,10 @@
-import { PROGRAMMATIC_SEO_RULES } from '@/content/programmaticSeoRules';
+import {
+  PROGRAMMATIC_SEO_RULES,
+  getTargetPublicationsPerDayForDate,
+} from '@/content/programmaticSeoRules';
 import { blogCategories } from '@/blog/data/categories';
 import {
+  hydrateSeoGeoCalendarArticle,
   SEO_GEO_CALENDAR_END,
   SEO_GEO_CALENDAR_START,
   azureDynamicsIntegrationsArticle,
@@ -27,11 +31,10 @@ import {
 import { estimateReadingTime } from '@/blog/utils/readingTime';
 import { normalizeSearchText } from '@/blog/utils/slug';
 import { validateArticleCollection } from '@/blog/utils/validation';
-import { buildBlogArticlePath } from '@/blog/utils/paths';
 
-const isWithinSeoGeoWindow = (article: BlogArticle) => {
+const isOverriddenBySeoGeoCalendar = (article: BlogArticle) => {
   const publishDate = extractDatePart(article.publishDateTime ?? article.scheduledFor ?? article.publishedAt);
-  return publishDate >= SEO_GEO_CALENDAR_START && publishDate <= SEO_GEO_CALENDAR_END;
+  return publishDate >= SEO_GEO_CALENDAR_START;
 };
 
 const blogArticles: BlogArticle[] = [
@@ -41,20 +44,30 @@ const blogArticles: BlogArticle[] = [
   rpaBackofficeFinanceArticle,
   azureDynamicsIntegrationsArticle,
   powerBiFinanceArticle,
-  ...scheduledProgrammaticArticles.filter((article) => !isWithinSeoGeoWindow(article)),
+  ...scheduledProgrammaticArticles.filter((article) => !isOverriddenBySeoGeoCalendar(article)),
   ...polpedSeoPackArticles,
   ...seoGeoCalendarArticles,
 ];
 
 export const sourceBlogArticles = sortArticlesByVisibilityDateDesc(blogArticles);
-export const allBlogArticles = sourceBlogArticles.filter((article) => isArticleLive(article));
+export const allBlogArticles = sortArticlesByVisibilityDateDesc(
+  sourceBlogArticles
+    .filter((article) => isArticleLive(article))
+    .map((article) => hydrateSeoGeoCalendarArticle(article)),
+);
 export const scheduledBlogArticles = [...sourceBlogArticles]
   .filter((article) => getArticleStatus(article) === 'scheduled' && !isArticleLive(article))
-  .sort(
-    (left, right) =>
+  .sort((left, right) => {
+    const timeDiff =
       new Date(getArticleVisibilityDateTime(left)).getTime() -
-      new Date(getArticleVisibilityDateTime(right)).getTime(),
-  );
+      new Date(getArticleVisibilityDateTime(right)).getTime();
+
+    if (timeDiff !== 0) {
+      return timeDiff;
+    }
+
+    return (left.publishSequence ?? Number.MAX_SAFE_INTEGER) - (right.publishSequence ?? Number.MAX_SAFE_INTEGER);
+  });
 
 export const featuredBlogArticles = allBlogArticles
   .filter((article) => article.featured)
@@ -98,6 +111,7 @@ export const getArticlesByCategory = (categorySlug: string) =>
 
 export const editorialCalendar: EditorialCalendarItem[] = scheduledBlogArticles.map((article) => ({
   id: article.id,
+  publishSequence: article.publishSequence,
   slug: article.slug,
   title: article.title,
   language: article.language,
@@ -158,12 +172,13 @@ export const getArticleReadingTime = (article: BlogArticle) =>
     ].join(' '),
   );
 
-export const blogValidationReport = validateArticleCollection(sourceBlogArticles);
+export const blogValidationReport = validateArticleCollection(allBlogArticles);
 export const publishingCadenceReport = validatePublishingCadence(sourceBlogArticles, {
   today: getTodayIsoDate(),
   scheduledCoverageDays: PROGRAMMATIC_SEO_RULES.scheduledCoverageDays,
   targetPublicationsPerDay: PROGRAMMATIC_SEO_RULES.targetPublicationsPerDay,
   minimumPublicationGapDays: PROGRAMMATIC_SEO_RULES.minimumPublicationGapDays,
+  getTargetPublicationsForDate: getTargetPublicationsPerDayForDate,
   alternateLanguages: PROGRAMMATIC_SEO_RULES.alternateLanguages,
   technicalLanguage: PROGRAMMATIC_SEO_RULES.technicalArticlesLanguage,
 });

@@ -6,6 +6,7 @@ export { powerBiFinanceArticle } from '@/blog/data/articles/power-bi-finance';
 export { rpaBackofficeFinanceArticle } from '@/blog/data/articles/rpa-backoffice-finance';
 export { scheduledProgrammaticArticles } from '@/blog/data/articles/scheduled-programmatic';
 export {
+  hydrateSeoGeoCalendarArticle,
   SEO_GEO_CALENDAR_END,
   SEO_GEO_CALENDAR_START,
   seoGeoCalendarArticles,
