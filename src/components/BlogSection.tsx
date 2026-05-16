@@ -3,8 +3,10 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 
 import BlogCard from '@/blog/components/BlogCard';
-import { featuredBlogArticles } from '@/blog/data';
+import { latestBlogArticles } from '@/blog/data';
 import { Button } from '@/components/ui/button';
+
+const homepageRecentArticles = latestBlogArticles.slice(0, 3);
 
 const BlogSection = () => {
   return (
@@ -16,11 +18,11 @@ const BlogSection = () => {
               From the Blog
             </p>
             <h2 className="text-2xl font-bold text-foreground sm:text-4xl md:text-5xl">
-              Three recent articles from the journal
+              Three latest articles from the blog
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-              A homepage keeps a tighter editorial selection. The full article archive, search,
-              filters and topic hubs live on the dedicated blog page.
+              The homepage mirrors the latest public posts. The full archive, search, filters and
+              topic hubs live on the dedicated blog page.
             </p>
           </div>
 
@@ -37,7 +39,7 @@ const BlogSection = () => {
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {featuredBlogArticles.map((article, index) => (
+          {homepageRecentArticles.map((article, index) => (
             <BlogCard
               key={article.slug}
               article={article}

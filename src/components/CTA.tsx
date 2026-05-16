@@ -49,25 +49,6 @@ const INITIAL_FORM_DATA: ContactFormData = {
   message: '',
 };
 
-const buildMailtoHref = (formData: ContactFormData) => {
-  const subject = encodeURIComponent(`New website enquiry: ${formData.solution || 'General enquiry'}`);
-  const body = encodeURIComponent(
-    [
-      'New contact form submission from polped.com',
-      '',
-      `Name: ${formData.name}`,
-      `Email: ${formData.email}`,
-      `Phone: ${formData.phone || 'Not provided'}`,
-      `Solution: ${formData.solution || 'Not selected'}`,
-      '',
-      'Message:',
-      formData.message,
-    ].join('\n'),
-  );
-
-  return `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-};
-
 const CTA = () => {
   const [formData, setFormData] = useState<ContactFormData>(INITIAL_FORM_DATA);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -77,16 +58,6 @@ const CTA = () => {
     (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
       setFormData((current) => ({ ...current, [field]: event.target.value }));
     };
-
-  const handleFallback = () => {
-    toast({
-      title: 'Email app opened',
-      description:
-        'Automatic delivery is not available right now, so your email app will open with the message prefilled.',
-    });
-
-    window.location.href = buildMailtoHref(formData);
-  };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -111,7 +82,15 @@ const CTA = () => {
       });
 
       if (!response.ok) {
-        handleFallback();
+        const payload = (await response.json().catch(() => null)) as { message?: string } | null;
+
+        toast({
+          title: 'Message not sent',
+          description:
+            payload?.message ??
+            'We could not send your enquiry right now. Please try again in a moment or contact Polped directly by phone or email.',
+          variant: 'destructive',
+        });
         return;
       }
 
@@ -121,7 +100,12 @@ const CTA = () => {
       });
       setFormData(INITIAL_FORM_DATA);
     } catch {
-      handleFallback();
+      toast({
+        title: 'Connection error',
+        description:
+          'We could not reach the contact service right now. Please try again in a moment.',
+        variant: 'destructive',
+      });
     } finally {
       setIsSubmitting(false);
     }
@@ -252,8 +236,8 @@ const CTA = () => {
                 Tell us what you need
               </h3>
               <p className="max-w-2xl text-base leading-8 text-muted-foreground">
-                Share a few details below. If the automatic form delivery is unavailable, we will
-                open your email app with everything prefilled so you never lose the message.
+                Share a few details below and the Polped team will receive your enquiry directly by
+                email.
               </p>
             </div>
 

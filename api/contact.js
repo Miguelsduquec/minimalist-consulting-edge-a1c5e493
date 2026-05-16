@@ -105,7 +105,7 @@ export default async function handler(request, response) {
     if (!resendResponse.ok) {
       const errorText = await resendResponse.text();
       return json(response, 502, {
-        message: 'Email delivery failed.',
+        message: 'Email delivery failed. Please confirm that CONTACT_FROM_EMAIL belongs to the verified Resend domain and try again.',
         details: errorText,
       });
     }

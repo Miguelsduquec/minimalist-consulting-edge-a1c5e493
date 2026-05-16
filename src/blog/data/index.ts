@@ -75,9 +75,7 @@ export const featuredBlogArticles = allBlogArticles
   .filter((article) => article.featured)
   .slice(0, PROGRAMMATIC_SEO_RULES.featuredArticlesOnHomepage);
 
-export const latestBlogArticles = allBlogArticles.filter(
-  (article) => !featuredBlogArticles.some((featured) => featured.slug === article.slug),
-);
+export const latestBlogArticles = allBlogArticles;
 
 export const blogSearchIndex = allBlogArticles.map((article) => ({
   slug: article.slug,
