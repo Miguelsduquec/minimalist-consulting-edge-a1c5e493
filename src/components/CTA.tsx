@@ -1,58 +1,356 @@
-import React from 'react';
-import { ArrowRight } from 'lucide-react';
+import { useState, type ChangeEvent, type FormEvent } from 'react';
+import { Linkedin, Mail, MapPin, Phone, SendHorizonal, ShieldCheck } from 'lucide-react';
+
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { Textarea } from '@/components/ui/textarea';
+import { toast } from '@/hooks/use-toast';
+import { CONTACT_HASH } from '@/utils/contact';
+
+const CONTACT_EMAIL = 'info@polped.com';
+const CONTACT_PHONE = '+351 914 394 752';
+const CONTACT_PHONE_HREF = 'tel:+351914394752';
+const CONTACT_LINKEDIN = 'https://www.linkedin.com/company/polped';
+const OFFICE_ADDRESS_LINES = ['R. Dom Pedro V 70', '1250-096 Lisbon, Portugal'];
+const MAPS_URL =
+  'https://www.google.com/maps/search/?api=1&query=R.+Dom+Pedro+V+70,+1250-096+Lisbon,+Portugal';
+
+const SOLUTIONS = [
+  'Microsoft Dynamics 365',
+  'Power Platform',
+  'Power Automate',
+  'Azure Integrations',
+  'Intelligent Automation',
+  'Business Process Optimisation',
+  'Other',
+] as const;
+
+type ContactFormData = {
+  name: string;
+  email: string;
+  phone: string;
+  solution: string;
+  message: string;
+};
+
+const INITIAL_FORM_DATA: ContactFormData = {
+  name: '',
+  email: '',
+  phone: '',
+  solution: '',
+  message: '',
+};
+
+const buildMailtoHref = (formData: ContactFormData) => {
+  const subject = encodeURIComponent(`New website enquiry: ${formData.solution || 'General enquiry'}`);
+  const body = encodeURIComponent(
+    [
+      'New contact form submission from polped.com',
+      '',
+      `Name: ${formData.name}`,
+      `Email: ${formData.email}`,
+      `Phone: ${formData.phone || 'Not provided'}`,
+      `Solution: ${formData.solution || 'Not selected'}`,
+      '',
+      'Message:',
+      formData.message,
+    ].join('\n'),
+  );
+
+  return `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+};
 
 const CTA = () => {
-  const handlePhoneClick = () => {
-    window.location.href = 'tel:+351914394752';
+  const [formData, setFormData] = useState<ContactFormData>(INITIAL_FORM_DATA);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleFieldChange =
+    (field: keyof ContactFormData) =>
+    (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      setFormData((current) => ({ ...current, [field]: event.target.value }));
+    };
+
+  const handleFallback = () => {
+    toast({
+      title: 'Email app opened',
+      description:
+        'Automatic delivery is not available right now, so your email app will open with the message prefilled.',
+    });
+
+    window.location.href = buildMailtoHref(formData);
   };
 
-  const handleEmailClick = () => {
-    window.location.href = 'mailto:info@polped.com';
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    if (!formData.solution) {
+      toast({
+        title: 'Select a solution',
+        description: 'Please choose the solution area that best matches your enquiry.',
+      });
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (!response.ok) {
+        handleFallback();
+        return;
+      }
+
+      toast({
+        title: 'Message sent',
+        description: 'Your enquiry has been sent to the Polped team. We will get back to you shortly.',
+      });
+      setFormData(INITIAL_FORM_DATA);
+    } catch {
+      handleFallback();
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
-    <section id="contact" className="bg-gradient-subtle px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
-      <div className="max-w-4xl mx-auto">
-        <div className="surface-panel-strong rounded-2xl p-6 text-center sm:p-8 lg:p-12">
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-primary">
-            Contact
-          </p>
-          <h2 className="mt-3 text-2xl font-bold text-foreground sm:text-3xl lg:text-4xl">
-            Talk to Polped
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-sm text-muted-foreground sm:text-base lg:text-lg">
-            If you want to discuss Microsoft Dynamics 365, Power Platform, automation or integrations, use the office contact details below and we will get back to you directly.
-          </p>
+    <section
+      id={CONTACT_HASH.slice(1)}
+      className="relative overflow-hidden border-y border-border/70 px-4 py-14 sm:px-6 sm:py-16 lg:px-8"
+    >
+      <div className="absolute inset-0 bg-gradient-subtle opacity-70" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,hsl(var(--primary)/0.1),transparent_28%),radial-gradient(circle_at_bottom_right,hsl(var(--accent)/0.08),transparent_24%)]" />
 
-          <div className="mt-8 border-t border-border pt-6 sm:mt-10 sm:pt-8">
-            <h3 className="text-sm sm:text-base lg:text-lg text-muted-foreground mb-3 sm:mb-4">Office</h3>
-          </div>
-          <div className="mb-6 sm:mb-8">
-            <div className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-light text-foreground px-2">
-              R. Dom Pedro V 70<br />Lisbon, Portugal
+      <div className="relative mx-auto max-w-7xl">
+        <div className="grid gap-6 lg:grid-cols-[0.92fr_1.08fr] xl:gap-8">
+          <div className="surface-panel relative overflow-hidden rounded-[2rem] px-6 py-8 sm:px-8 sm:py-10 lg:min-h-[42rem]">
+            <div className="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-primary/10 to-transparent" />
+            <div className="absolute -left-16 top-8 h-40 w-40 rounded-full bg-primary/12 blur-3xl" />
+            <div className="absolute bottom-0 left-1/3 h-44 w-44 rounded-full bg-accent/12 blur-3xl" />
+            <div className="absolute inset-x-0 bottom-0 h-64 bg-[radial-gradient(circle,hsl(var(--primary)/0.08)_1px,transparent_1px)] [background-size:18px_18px] opacity-45" />
+
+            <div className="relative flex h-full flex-col">
+              <div className="space-y-5">
+                <p className="text-sm font-semibold uppercase tracking-[0.28em] text-primary">
+                  Contact
+                </p>
+                <div className="space-y-4">
+                  <h2 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+                    Let&apos;s talk
+                  </h2>
+                  <p className="max-w-xl text-base leading-8 text-muted-foreground sm:text-lg">
+                    Tell us what you want to improve and we will point you to the right
+                    Dynamics 365, Power Platform or automation path for your operation.
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-8 space-y-4 sm:mt-10">
+                <a
+                  href={MAPS_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex items-start gap-4 rounded-[1.5rem] border border-border/75 bg-background/85 px-4 py-4 transition-colors hover:border-primary/30 hover:bg-background"
+                >
+                  <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                    <MapPin className="h-5 w-5" />
+                  </span>
+                  <span className="min-w-0 space-y-1">
+                    <span className="block text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                      Office
+                    </span>
+                    <span className="block text-base font-medium text-foreground">
+                      {OFFICE_ADDRESS_LINES[0]}
+                    </span>
+                    <span className="block text-sm text-muted-foreground">
+                      {OFFICE_ADDRESS_LINES[1]}
+                    </span>
+                  </span>
+                </a>
+
+                <a
+                  href={CONTACT_PHONE_HREF}
+                  className="group flex items-start gap-4 rounded-[1.5rem] border border-border/75 bg-background/85 px-4 py-4 transition-colors hover:border-primary/30 hover:bg-background"
+                >
+                  <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                    <Phone className="h-5 w-5" />
+                  </span>
+                  <span className="min-w-0 space-y-1">
+                    <span className="block text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                      Phone
+                    </span>
+                    <span className="block text-base font-medium text-foreground">{CONTACT_PHONE}</span>
+                  </span>
+                </a>
+
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="group flex items-start gap-4 rounded-[1.5rem] border border-border/75 bg-background/85 px-4 py-4 transition-colors hover:border-primary/30 hover:bg-background"
+                >
+                  <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                    <Mail className="h-5 w-5" />
+                  </span>
+                  <span className="min-w-0 space-y-1">
+                    <span className="block text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                      Email
+                    </span>
+                    <span className="block break-all text-base font-medium text-foreground">
+                      {CONTACT_EMAIL}
+                    </span>
+                  </span>
+                </a>
+              </div>
+
+              <div className="mt-8 flex flex-wrap items-center gap-3 sm:mt-10">
+                <Button asChild variant="outline" className="h-12 rounded-full px-5">
+                  <a href={CONTACT_LINKEDIN} target="_blank" rel="noreferrer">
+                    <Linkedin className="h-4 w-4" />
+                    Follow Polped on LinkedIn
+                  </a>
+                </Button>
+              </div>
+
+              <div className="mt-auto pt-8 sm:pt-10">
+                <div className="rounded-[1.5rem] border border-primary/12 bg-background/72 px-4 py-4">
+                  <div className="flex items-start gap-3">
+                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent">
+                      <ShieldCheck className="h-4 w-4" />
+                    </span>
+                    <div className="space-y-1.5">
+                      <p className="text-sm font-semibold text-foreground">Handled confidentially</p>
+                      <p className="text-sm leading-6 text-muted-foreground">
+                        Your message is sent directly to the Polped team and handled with care. We
+                        only use these details to reply to your enquiry.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-          
-          <div className="border-t border-border pt-6 sm:pt-8 mb-6 sm:mb-8">
-            <h5 className="text-sm sm:text-base lg:text-lg text-muted-foreground mb-3 sm:mb-4">Phone</h5>
-            <button
-              onClick={handlePhoneClick}
-              className="group mx-auto flex flex-wrap items-center justify-center gap-2 px-2 text-center text-lg font-light text-foreground transition-colors hover:text-primary sm:flex-nowrap sm:gap-3 sm:text-xl md:text-2xl lg:text-3xl"
-            >
-              <span className="break-all">(+351) 914 394 752</span>
-              <ArrowRight className="h-4 w-4 flex-shrink-0 transition-transform group-hover:translate-x-1 sm:h-5 sm:w-5 lg:h-6 lg:w-6" />
-            </button>
-          </div>
-          
-          <div className="border-t border-border pt-6 sm:pt-8">
-            <h5 className="text-sm sm:text-base lg:text-lg text-muted-foreground mb-3 sm:mb-4">Email</h5>
-            <button
-              onClick={handleEmailClick}
-              className="group mx-auto flex flex-wrap items-center justify-center gap-2 break-all px-2 text-center text-base font-light text-foreground transition-colors hover:text-primary sm:flex-nowrap sm:gap-3 sm:text-lg md:text-xl lg:text-2xl xl:text-3xl"
-            >
-              <span>info@polped.com</span>
-              <ArrowRight className="h-4 w-4 flex-shrink-0 transition-transform group-hover:translate-x-1 sm:h-5 sm:w-5 lg:h-6 lg:w-6" />
-            </button>
+
+          <div className="surface-panel-strong rounded-[2rem] px-6 py-8 sm:px-8 sm:py-10">
+            <div className="mb-8 space-y-3">
+              <p className="text-sm font-semibold uppercase tracking-[0.24em] text-primary">
+                Start a conversation
+              </p>
+              <h3 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+                Tell us what you need
+              </h3>
+              <p className="max-w-2xl text-base leading-8 text-muted-foreground">
+                Share a few details below. If the automatic form delivery is unavailable, we will
+                open your email app with everything prefilled so you never lose the message.
+              </p>
+            </div>
+
+            <form className="space-y-6" onSubmit={handleSubmit}>
+              <div className="grid gap-5 md:grid-cols-2">
+                <div className="space-y-2.5">
+                  <Label htmlFor="contact-name">Name *</Label>
+                  <Input
+                    id="contact-name"
+                    autoComplete="name"
+                    value={formData.name}
+                    onChange={handleFieldChange('name')}
+                    placeholder="Your name"
+                    required
+                    className="h-12 rounded-2xl border-border/85 bg-background/85"
+                  />
+                </div>
+
+                <div className="space-y-2.5">
+                  <Label htmlFor="contact-email">Email *</Label>
+                  <Input
+                    id="contact-email"
+                    type="email"
+                    autoComplete="email"
+                    value={formData.email}
+                    onChange={handleFieldChange('email')}
+                    placeholder="you@company.com"
+                    required
+                    className="h-12 rounded-2xl border-border/85 bg-background/85"
+                  />
+                </div>
+
+                <div className="space-y-2.5">
+                  <Label htmlFor="contact-phone">Phone</Label>
+                  <Input
+                    id="contact-phone"
+                    type="tel"
+                    autoComplete="tel"
+                    value={formData.phone}
+                    onChange={handleFieldChange('phone')}
+                    placeholder="+351 ..."
+                    className="h-12 rounded-2xl border-border/85 bg-background/85"
+                  />
+                </div>
+
+                <div className="space-y-2.5">
+                  <Label htmlFor="contact-solution">Solution *</Label>
+                  <Select
+                    value={formData.solution}
+                    onValueChange={(value) =>
+                      setFormData((current) => ({ ...current, solution: value }))
+                    }
+                  >
+                    <SelectTrigger
+                      id="contact-solution"
+                      className="h-12 rounded-2xl border-border/85 bg-background/85 text-left"
+                    >
+                      <SelectValue placeholder="Select a solution" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {SOLUTIONS.map((solution) => (
+                        <SelectItem key={solution} value={solution}>
+                          {solution}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
+              <div className="space-y-2.5">
+                <Label htmlFor="contact-message">Message *</Label>
+                <Textarea
+                  id="contact-message"
+                  value={formData.message}
+                  onChange={handleFieldChange('message')}
+                  placeholder="Briefly describe your challenge, project or automation goal."
+                  required
+                  className="min-h-[14rem] rounded-[1.5rem] border-border/85 bg-background/85 px-4 py-3 text-base"
+                />
+              </div>
+
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <p className="max-w-xl text-sm leading-6 text-muted-foreground">
+                  Messages are sent to <span className="font-medium text-foreground">{CONTACT_EMAIL}</span>.
+                </p>
+                <Button
+                  type="submit"
+                  size="lg"
+                  disabled={isSubmitting}
+                  className="h-14 min-w-[14rem] rounded-full px-7 text-base"
+                >
+                  {isSubmitting ? 'Sending...' : 'Send message'}
+                  <SendHorizonal className="h-4 w-4" />
+                </Button>
+              </div>
+            </form>
           </div>
         </div>
       </div>

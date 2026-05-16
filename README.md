@@ -39,3 +39,13 @@ npm run build
 ## Deployment
 
 The source of truth is this GitHub repository. Production hosting is handled outside the repo workflow, with the built site deployed on Vercel.
+
+## Contact form delivery
+
+The homepage contact form posts to `/api/contact`, intended for Vercel Functions in production.
+
+- `RESEND_API_KEY`: required to send emails automatically
+- `CONTACT_TO_EMAIL`: optional override for the destination inbox
+- `CONTACT_FROM_EMAIL`: optional branded sender, for example `Polped Website <hello@polped.com>`
+
+If the email delivery service is not configured, the form falls back to opening the visitor's email app with the message prefilled.
