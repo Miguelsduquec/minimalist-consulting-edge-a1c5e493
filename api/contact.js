@@ -1,6 +1,20 @@
 const CONTACT_DESTINATION = 'info@polped.com';
 const DEFAULT_FROM = 'Polped Website <onboarding@resend.dev>';
 const RESEND_ENDPOINT = 'https://api.resend.com/emails';
+const MAX_SUBMISSIONS_PER_WINDOW = 5;
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const ALLOWED_ORIGINS = new Set([
+  'https://www.polped.com',
+  'https://polped.com',
+  'http://localhost:8080',
+  'http://127.0.0.1:8080',
+]);
+const submissionStore = globalThis.__polpedContactSubmissionStore ?? new Map();
+
+if (!globalThis.__polpedContactSubmissionStore) {
+  globalThis.__polpedContactSubmissionStore = submissionStore;
+}
 
 const escapeHtml = (value) =>
   value
@@ -14,6 +28,52 @@ const json = (response, statusCode, body) => {
   response.status(statusCode).setHeader('Content-Type', 'application/json');
   response.setHeader('Cache-Control', 'no-store');
   response.send(JSON.stringify(body));
+};
+
+const getHeader = (request, headerName) => {
+  const header = request.headers?.[headerName];
+  return Array.isArray(header) ? header[0] : header;
+};
+
+const normalizeTextField = (value, maxLength) => {
+  if (typeof value !== 'string') {
+    return '';
+  }
+
+  return value.trim().slice(0, maxLength);
+};
+
+const normalizeMessage = (value) => {
+  if (typeof value !== 'string') {
+    return '';
+  }
+
+  return value.trim().slice(0, 3000);
+};
+
+const getClientFingerprint = (request) => {
+  const forwardedFor = getHeader(request, 'x-forwarded-for') || 'unknown-ip';
+  const userAgent = getHeader(request, 'user-agent') || 'unknown-agent';
+  const ip = forwardedFor.split(',')[0].trim();
+
+  return `${ip}:${userAgent}`;
+};
+
+const isRateLimited = (request) => {
+  const fingerprint = getClientFingerprint(request);
+  const now = Date.now();
+  const recentAttempts =
+    submissionStore.get(fingerprint)?.filter((timestamp) => now - timestamp < RATE_LIMIT_WINDOW_MS) ?? [];
+
+  submissionStore.set(fingerprint, recentAttempts);
+
+  if (recentAttempts.length >= MAX_SUBMISSIONS_PER_WINDOW) {
+    return true;
+  }
+
+  recentAttempts.push(now);
+  submissionStore.set(fingerprint, recentAttempts);
+  return false;
 };
 
 const buildHtml = ({ name, email, phone, solution, message }) => `
@@ -66,6 +126,11 @@ export default async function handler(request, response) {
     return json(response, 405, { message: 'Method not allowed' });
   }
 
+  const origin = getHeader(request, 'origin');
+  if (origin && !ALLOWED_ORIGINS.has(origin)) {
+    return json(response, 403, { message: 'Origin not allowed.' });
+  }
+
   const resendApiKey = process.env.RESEND_API_KEY;
 
   if (!resendApiKey) {
@@ -75,11 +140,46 @@ export default async function handler(request, response) {
     });
   }
 
-  const { name, email, phone = '', solution, message } = request.body || {};
+  const {
+    name: rawName,
+    email: rawEmail,
+    phone: rawPhone = '',
+    solution: rawSolution,
+    message: rawMessage,
+    companyWebsite: rawCompanyWebsite = '',
+  } = request.body || {};
+
+  if (normalizeTextField(rawCompanyWebsite, 200)) {
+    return json(response, 200, { ok: true });
+  }
+
+  const name = normalizeTextField(rawName, 120);
+  const email = normalizeTextField(rawEmail, 160).toLowerCase();
+  const phone = normalizeTextField(rawPhone, 40);
+  const solution = normalizeTextField(rawSolution, 120);
+  const message = normalizeMessage(rawMessage);
 
   if (!name || !email || !solution || !message) {
     return json(response, 400, {
       message: 'Missing required fields.',
+    });
+  }
+
+  if (name.length < 2) {
+    return json(response, 400, { message: 'Name is too short.' });
+  }
+
+  if (!EMAIL_PATTERN.test(email)) {
+    return json(response, 400, { message: 'Please enter a valid email address.' });
+  }
+
+  if (message.length < 10) {
+    return json(response, 400, { message: 'Please provide a more detailed message.' });
+  }
+
+  if (isRateLimited(request)) {
+    return json(response, 429, {
+      message: 'Too many contact submissions in a short period. Please try again in a few minutes.',
     });
   }
 

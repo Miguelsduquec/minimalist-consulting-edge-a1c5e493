@@ -157,14 +157,14 @@ const BlogIndexPage = () => {
                 <Input
                   value={query}
                   onChange={(event) => handleQueryChange(event.target.value)}
-                  placeholder="Pesquisar por tema, tecnologia ou problema operacional"
+                  placeholder="Search by topic, technology or operational problem"
                   className="h-12 rounded-full border-border/80 bg-background/80 pl-11"
                 />
               </label>
 
               <div className="flex flex-wrap items-stretch gap-2 sm:items-center">
                 <CategoryPill
-                  label="Todos"
+                  label="All"
                   active={activeCategory === 'all'}
                   onClick={() => handleCategoryChange('all')}
                 />
@@ -180,9 +180,9 @@ const BlogIndexPage = () => {
             </div>
 
             <p className="mt-4 text-sm leading-6 text-muted-foreground">
-              {totalResults} artigo{totalResults === 1 ? '' : 's'} encontrado
-              {activeCategory !== 'all' ? `s em ${blogCategories.find((item) => item.slug === activeCategory)?.name}` : ''}
-              {deferredQuery ? ` para "${query.trim()}"` : ''}.
+              {totalResults} article{totalResults === 1 ? '' : 's'} found
+              {activeCategory !== 'all' ? ` in ${blogCategories.find((item) => item.slug === activeCategory)?.name}` : ''}
+              {deferredQuery ? ` for "${query.trim()}"` : ''}.
             </p>
           </section>
 

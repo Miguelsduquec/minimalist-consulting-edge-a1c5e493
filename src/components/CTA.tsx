@@ -39,6 +39,7 @@ type ContactFormData = {
   phone: string;
   solution: string;
   message: string;
+  companyWebsite: string;
 };
 
 const INITIAL_FORM_DATA: ContactFormData = {
@@ -47,7 +48,17 @@ const INITIAL_FORM_DATA: ContactFormData = {
   phone: '',
   solution: '',
   message: '',
+  companyWebsite: '',
 };
+
+const normalizeFormData = (formData: ContactFormData): ContactFormData => ({
+  name: formData.name.trim(),
+  email: formData.email.trim(),
+  phone: formData.phone.trim(),
+  solution: formData.solution.trim(),
+  message: formData.message.trim(),
+  companyWebsite: formData.companyWebsite.trim(),
+});
 
 const CTA = () => {
   const [formData, setFormData] = useState<ContactFormData>(INITIAL_FORM_DATA);
@@ -61,8 +72,30 @@ const CTA = () => {
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const normalizedFormData = normalizeFormData(formData);
 
-    if (!formData.solution) {
+    if (normalizedFormData.companyWebsite) {
+      setFormData(INITIAL_FORM_DATA);
+      return;
+    }
+
+    if (normalizedFormData.name.length < 2) {
+      toast({
+        title: 'Add your name',
+        description: 'Please enter the name of the person we should reply to.',
+      });
+      return;
+    }
+
+    if (normalizedFormData.message.length < 10) {
+      toast({
+        title: 'Add a bit more context',
+        description: 'Please share a little more detail so the Polped team can help properly.',
+      });
+      return;
+    }
+
+    if (!normalizedFormData.solution) {
       toast({
         title: 'Select a solution',
         description: 'Please choose the solution area that best matches your enquiry.',
@@ -78,7 +111,7 @@ const CTA = () => {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(normalizedFormData),
       });
 
       if (!response.ok) {
@@ -242,6 +275,20 @@ const CTA = () => {
             </div>
 
             <form className="space-y-6" onSubmit={handleSubmit}>
+              <div
+                aria-hidden="true"
+                className="absolute left-[-9999px] top-auto h-px w-px overflow-hidden"
+              >
+                <Label htmlFor="contact-company-website">Company website</Label>
+                <Input
+                  id="contact-company-website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={formData.companyWebsite}
+                  onChange={handleFieldChange('companyWebsite')}
+                />
+              </div>
+
               <div className="grid gap-5 md:grid-cols-2">
                 <div className="space-y-2.5">
                   <Label htmlFor="contact-name">Name *</Label>
@@ -266,6 +313,7 @@ const CTA = () => {
                     onChange={handleFieldChange('email')}
                     placeholder="you@company.com"
                     required
+                    maxLength={160}
                     className="h-12 rounded-2xl border-border/85 bg-background/85"
                   />
                 </div>
@@ -279,6 +327,7 @@ const CTA = () => {
                     value={formData.phone}
                     onChange={handleFieldChange('phone')}
                     placeholder="+351 ..."
+                    maxLength={40}
                     className="h-12 rounded-2xl border-border/85 bg-background/85"
                   />
                 </div>
@@ -316,6 +365,7 @@ const CTA = () => {
                   onChange={handleFieldChange('message')}
                   placeholder="Briefly describe your challenge, project or automation goal."
                   required
+                  maxLength={3000}
                   className="min-h-[14rem] rounded-[1.5rem] border-border/85 bg-background/85 px-4 py-3 text-base"
                 />
               </div>
