@@ -190,6 +190,10 @@ export default async function handler(request, response) {
     subject: `New website enquiry: ${solution}`,
     html: buildHtml({ name, email, phone, solution, message }),
     text: buildText({ name, email, phone, solution, message }),
+    tags: [
+      { name: 'source', value: 'contact_form' },
+      { name: 'site', value: 'polped' },
+    ],
   };
 
   try {
@@ -202,16 +206,58 @@ export default async function handler(request, response) {
       body: JSON.stringify(payload),
     });
 
+    const resendBody = await resendResponse.text();
+
     if (!resendResponse.ok) {
-      const errorText = await resendResponse.text();
+      console.error(
+        JSON.stringify({
+          scope: 'contact_form_delivery',
+          status: 'resend_rejected',
+          resendStatus: resendResponse.status,
+          responseBody: resendBody,
+          to: payload.to,
+          from: payload.from,
+          subject: payload.subject,
+        }),
+      );
+
       return json(response, 502, {
         message: 'Email delivery failed. Please confirm that CONTACT_FROM_EMAIL belongs to the verified Resend domain and try again.',
-        details: errorText,
+        details: resendBody,
       });
     }
 
+    let resendResult = null;
+
+    try {
+      resendResult = resendBody ? JSON.parse(resendBody) : null;
+    } catch {
+      resendResult = null;
+    }
+
+    console.log(
+      JSON.stringify({
+        scope: 'contact_form_delivery',
+        status: 'accepted',
+        resendEmailId: resendResult?.id ?? null,
+        to: payload.to,
+        from: payload.from,
+        subject: payload.subject,
+      }),
+    );
+
     return json(response, 200, { ok: true });
   } catch {
+    console.error(
+      JSON.stringify({
+        scope: 'contact_form_delivery',
+        status: 'unexpected_error',
+        to: payload.to,
+        from: payload.from,
+        subject: payload.subject,
+      }),
+    );
+
     return json(response, 500, {
       message: 'Unexpected error while sending the email.',
     });
