@@ -1,9 +1,11 @@
 export const CONTACT_HASH = '#contact';
-export const CONTACT_ROUTE = '/contact';
+export const CONTACT_ROUTE = '/#contact';
+const CONTACT_SCROLL_OFFSET = 156;
 const LEGACY_CALENDLY_HASH = '#calendly';
 const LEGACY_CALENDLY_ROUTE = '/#calendly';
 
 export const normalizeContactHref = (href: string) => {
+  if (href === '/contact') return CONTACT_ROUTE;
   if (href === '/#contact') return CONTACT_ROUTE;
   if (href === LEGACY_CALENDLY_HASH) return CONTACT_HASH;
   if (href === LEGACY_CALENDLY_ROUTE) return CONTACT_ROUTE;
@@ -16,7 +18,12 @@ export const scrollToContactSection = (behavior: ScrollBehavior = 'smooth') => {
 
   if (!element) return false;
 
-  element.scrollIntoView({ behavior, block: 'start' });
+  const top = Math.max(
+    0,
+    element.getBoundingClientRect().top + window.scrollY - CONTACT_SCROLL_OFFSET,
+  );
+
+  window.scrollTo({ top, behavior });
   return true;
 };
 

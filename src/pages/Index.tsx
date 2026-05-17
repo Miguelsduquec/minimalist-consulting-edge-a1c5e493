@@ -1,4 +1,5 @@
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import SEOHead from '@/components/SEOHead';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
@@ -7,12 +8,20 @@ import UseCases from '@/components/UseCases';
 import About from '@/components/About';
 import CTA from '@/components/CTA';
 import Footer from '@/components/Footer';
+import { CONTACT_HASH, scrollToContactSection } from '@/utils/contact';
 
 const BlogSection = lazy(() => import('@/components/BlogSection'));
 
 const Index = () => {
+  const location = useLocation();
   const [shouldLoadBlogSection, setShouldLoadBlogSection] = useState(false);
   const blogSectionRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (location.hash === CONTACT_HASH) {
+      setShouldLoadBlogSection(true);
+    }
+  }, [location.hash]);
 
   useEffect(() => {
     const target = blogSectionRef.current;
@@ -37,6 +46,18 @@ const Index = () => {
 
     return () => observer.disconnect();
   }, [shouldLoadBlogSection]);
+
+  useEffect(() => {
+    if (location.hash !== CONTACT_HASH || !shouldLoadBlogSection) {
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      scrollToContactSection('auto');
+    }, 120);
+
+    return () => window.clearTimeout(timer);
+  }, [location.hash, shouldLoadBlogSection]);
 
   return (
     <div className="min-h-screen bg-background">

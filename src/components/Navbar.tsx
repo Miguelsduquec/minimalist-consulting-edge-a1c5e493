@@ -1,13 +1,18 @@
 import React, { useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { CONTACT_ROUTE } from '@/utils/contact';
+import { CONTACT_HASH, CONTACT_ROUTE, scrollToContactSection } from '@/utils/contact';
 
 const Navbar = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
   const scrollToHash = (hash: string) => {
+    if (hash === CONTACT_HASH) {
+      scrollToContactSection();
+      return;
+    }
+
     const element = document.querySelector(hash);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -58,10 +63,10 @@ const Navbar = () => {
   };
 
   const scrollToContact = () => {
-    if (location.pathname !== CONTACT_ROUTE) {
-      window.location.assign(CONTACT_ROUTE);
+    if (location.pathname !== '/') {
+      navigate(CONTACT_ROUTE);
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      scrollToContactSection();
     }
   };
 
