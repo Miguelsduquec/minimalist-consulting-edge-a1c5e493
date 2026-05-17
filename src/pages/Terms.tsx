@@ -39,8 +39,8 @@ const Terms = () => {
             <section className="mb-8">
               <h2 className="text-2xl font-semibold text-foreground mb-4">Pricing and Payment</h2>
               <p className="text-muted-foreground mb-4">
-                Consulting rates start at €120+ per hour for Microsoft Power Platform services. 
-                Custom enterprise solutions are quoted based on project scope and complexity.
+                Each engagement is scoped independently according to the client context, delivery requirements, and project complexity.
+                Commercial terms, pricing structure, and payment milestones are defined case by case in the relevant proposal or statement of work.
               </p>
             </section>
 

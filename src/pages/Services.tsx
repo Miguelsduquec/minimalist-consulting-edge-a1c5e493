@@ -204,15 +204,17 @@ const Services = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12 max-w-4xl mx-auto">
             <Card className="bg-blue-50 border-blue-200">
               <CardHeader>
-                <CardTitle className="text-xl font-bold text-gray-900">Hourly Consulting</CardTitle>
+                <CardTitle className="text-xl font-bold text-gray-900">Project-Based Engagements</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-3xl font-bold text-blue-600 mb-4">€80 - €120</div>
-                <p className="text-gray-600 mb-4">Per hour, depending on service complexity</p>
+                <div className="text-3xl font-bold text-blue-600 mb-4">Custom scoped</div>
+                <p className="text-gray-600 mb-4">
+                  Each project is quoted independently according to scope, delivery requirements, and complexity
+                </p>
                 <ul className="text-sm text-gray-600 space-y-2">
-                  <li>• Flexible engagement model</li>
-                  <li>• Perfect for specific tasks</li>
-                  <li>• No long-term commitment</li>
+                  <li>• Flexible engagement structure</li>
+                  <li>• Ideal for targeted initiatives</li>
+                  <li>• Commercial terms defined case by case</li>
                 </ul>
               </CardContent>
             </Card>
@@ -227,7 +229,7 @@ const Services = () => {
                   Premium: €2,500/month
                 </div>
                 <ul className="text-sm text-gray-600 space-y-2">
-                  <li>• 10-30 hours included</li>
+                  <li>• Defined support capacity included</li>
                   <li>• Priority response time</li>
                   <li>• Dedicated resources</li>
                 </ul>
