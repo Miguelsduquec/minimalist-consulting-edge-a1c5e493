@@ -48,13 +48,14 @@ type ContactFormData = {
   phone: string;
   solution: string;
   message: string;
-  companyWebsite: string;
+  referralCode: string;
 };
 
 type SubmissionFeedback = {
   tone: 'success' | 'error';
   title: string;
   description: string;
+  reference?: string;
 } | null;
 
 const INITIAL_FORM_DATA: ContactFormData = {
@@ -63,7 +64,7 @@ const INITIAL_FORM_DATA: ContactFormData = {
   phone: '',
   solution: '',
   message: '',
-  companyWebsite: '',
+  referralCode: '',
 };
 
 const normalizeFormData = (formData: ContactFormData): ContactFormData => ({
@@ -72,7 +73,7 @@ const normalizeFormData = (formData: ContactFormData): ContactFormData => ({
   phone: formData.phone.trim(),
   solution: formData.solution.trim(),
   message: formData.message.trim(),
-  companyWebsite: formData.companyWebsite.trim(),
+  referralCode: formData.referralCode.trim(),
 });
 
 const CTA = () => {
@@ -149,15 +150,24 @@ const CTA = () => {
         return;
       }
 
+      const payload = (await response.json().catch(() => null)) as
+        | { submissionReference?: string }
+        | null;
+      const submissionReference = payload?.submissionReference;
+
       toast({
         title: 'Message sent',
-        description: 'Your enquiry has been sent to the Polped team. We will get back to you shortly.',
+        description: submissionReference
+          ? `Your enquiry has been sent to the Polped team. Reference: ${submissionReference}.`
+          : 'Your enquiry has been sent to the Polped team. We will get back to you shortly.',
       });
       setSubmissionFeedback({
         tone: 'success',
         title: 'Contact request sent',
-        description:
-          'Your enquiry has been sent successfully to the Polped team. We will get back to you shortly.',
+        description: submissionReference
+          ? `Your enquiry has been sent successfully to the Polped team. Reference: ${submissionReference}.`
+          : 'Your enquiry has been sent successfully to the Polped team. We will get back to you shortly.',
+        reference: submissionReference,
       });
       setFormData(INITIAL_FORM_DATA);
     } catch {
@@ -313,13 +323,16 @@ const CTA = () => {
                 aria-hidden="true"
                 className="absolute left-[-9999px] top-auto h-px w-px overflow-hidden"
               >
-                <Label htmlFor="contact-company-website">Company website</Label>
+                <Label htmlFor="contact-referral-code">Referral code</Label>
                 <Input
-                  id="contact-company-website"
+                  id="contact-referral-code"
+                  name="referral_code"
                   tabIndex={-1}
-                  autoComplete="off"
-                  value={formData.companyWebsite}
-                  onChange={handleFieldChange('companyWebsite')}
+                  autoComplete="new-password"
+                  data-1p-ignore="true"
+                  data-lpignore="true"
+                  value={formData.referralCode}
+                  onChange={handleFieldChange('referralCode')}
                 />
               </div>
 

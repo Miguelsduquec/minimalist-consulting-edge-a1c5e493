@@ -51,6 +51,9 @@ const normalizeMessage = (value) => {
   return value.trim().slice(0, 3000);
 };
 
+const generateSubmissionReference = () =>
+  `POL-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+
 const getClientFingerprint = (request) => {
   const forwardedFor = getHeader(request, 'x-forwarded-for') || 'unknown-ip';
   const userAgent = getHeader(request, 'user-agent') || 'unknown-agent';
@@ -76,9 +79,10 @@ const isRateLimited = (request) => {
   return false;
 };
 
-const buildHtml = ({ name, email, phone, solution, message }) => `
+const buildHtml = ({ submissionReference, name, email, phone, solution, message }) => `
   <div style="font-family:Arial,sans-serif;line-height:1.6;color:#0f172a">
     <h1 style="font-size:20px;margin:0 0 16px">New website enquiry</h1>
+    <p style="margin:0 0 8px"><strong>Reference:</strong> ${escapeHtml(submissionReference)}</p>
     <p style="margin:0 0 12px">A new contact form submission was received from polped.com.</p>
     <table style="border-collapse:collapse;width:100%;max-width:680px">
       <tbody>
@@ -107,10 +111,11 @@ const buildHtml = ({ name, email, phone, solution, message }) => `
   </div>
 `;
 
-const buildText = ({ name, email, phone, solution, message }) =>
+const buildText = ({ submissionReference, name, email, phone, solution, message }) =>
   [
     'New website enquiry from polped.com',
     '',
+    `Reference: ${submissionReference}`,
     `Name: ${name}`,
     `Email: ${email}`,
     `Phone: ${phone || 'Not provided'}`,
@@ -147,10 +152,24 @@ export default async function handler(request, response) {
     solution: rawSolution,
     message: rawMessage,
     companyWebsite: rawCompanyWebsite = '',
+    referralCode: rawReferralCode = '',
   } = request.body || {};
 
-  if (normalizeTextField(rawCompanyWebsite, 200)) {
-    return json(response, 200, { ok: true });
+  const antiSpamValue =
+    normalizeTextField(rawCompanyWebsite, 200) || normalizeTextField(rawReferralCode, 200);
+
+  if (antiSpamValue) {
+    console.warn(
+      JSON.stringify({
+        scope: 'contact_form_delivery',
+        status: 'honeypot_triggered',
+        origin: origin || null,
+      }),
+    );
+
+    return json(response, 400, {
+      message: 'We could not validate your request. Please refresh the page and try again.',
+    });
   }
 
   const name = normalizeTextField(rawName, 120);
@@ -178,18 +197,28 @@ export default async function handler(request, response) {
   }
 
   if (isRateLimited(request)) {
+    console.warn(
+      JSON.stringify({
+        scope: 'contact_form_delivery',
+        status: 'rate_limited',
+        origin: origin || null,
+      }),
+    );
+
     return json(response, 429, {
       message: 'Too many contact submissions in a short period. Please try again in a few minutes.',
     });
   }
 
+  const submissionReference = generateSubmissionReference();
+
   const payload = {
     from: process.env.CONTACT_FROM_EMAIL || DEFAULT_FROM,
     to: [process.env.CONTACT_TO_EMAIL || CONTACT_DESTINATION],
     reply_to: email,
-    subject: `New website enquiry: ${solution}`,
-    html: buildHtml({ name, email, phone, solution, message }),
-    text: buildText({ name, email, phone, solution, message }),
+    subject: `New website enquiry [${submissionReference}]: ${solution}`,
+    html: buildHtml({ submissionReference, name, email, phone, solution, message }),
+    text: buildText({ submissionReference, name, email, phone, solution, message }),
     tags: [
       { name: 'source', value: 'contact_form' },
       { name: 'site', value: 'polped' },
@@ -218,6 +247,7 @@ export default async function handler(request, response) {
           to: payload.to,
           from: payload.from,
           subject: payload.subject,
+          submissionReference,
         }),
       );
 
@@ -243,10 +273,11 @@ export default async function handler(request, response) {
         to: payload.to,
         from: payload.from,
         subject: payload.subject,
+        submissionReference,
       }),
     );
 
-    return json(response, 200, { ok: true });
+    return json(response, 200, { ok: true, submissionReference });
   } catch {
     console.error(
       JSON.stringify({
@@ -255,6 +286,7 @@ export default async function handler(request, response) {
         to: payload.to,
         from: payload.from,
         subject: payload.subject,
+        submissionReference,
       }),
     );
 
