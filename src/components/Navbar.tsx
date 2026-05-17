@@ -59,7 +59,7 @@ const Navbar = () => {
 
   const scrollToContact = () => {
     if (location.pathname !== CONTACT_ROUTE) {
-      navigate(CONTACT_ROUTE);
+      window.location.assign(CONTACT_ROUTE);
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
