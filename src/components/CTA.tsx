@@ -1,5 +1,14 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react';
-import { Linkedin, Mail, MapPin, Phone, SendHorizonal, ShieldCheck } from 'lucide-react';
+import {
+  CheckCircle2,
+  AlertCircle,
+  Linkedin,
+  Mail,
+  MapPin,
+  Phone,
+  SendHorizonal,
+  ShieldCheck,
+} from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -42,6 +51,12 @@ type ContactFormData = {
   companyWebsite: string;
 };
 
+type SubmissionFeedback = {
+  tone: 'success' | 'error';
+  title: string;
+  description: string;
+} | null;
+
 const INITIAL_FORM_DATA: ContactFormData = {
   name: '',
   email: '',
@@ -63,21 +78,20 @@ const normalizeFormData = (formData: ContactFormData): ContactFormData => ({
 const CTA = () => {
   const [formData, setFormData] = useState<ContactFormData>(INITIAL_FORM_DATA);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submissionFeedback, setSubmissionFeedback] = useState<SubmissionFeedback>(null);
 
   const handleFieldChange =
     (field: keyof ContactFormData) =>
     (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      if (submissionFeedback) {
+        setSubmissionFeedback(null);
+      }
       setFormData((current) => ({ ...current, [field]: event.target.value }));
     };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const normalizedFormData = normalizeFormData(formData);
-
-    if (normalizedFormData.companyWebsite) {
-      setFormData(INITIAL_FORM_DATA);
-      return;
-    }
 
     if (normalizedFormData.name.length < 2) {
       toast({
@@ -104,6 +118,7 @@ const CTA = () => {
     }
 
     setIsSubmitting(true);
+    setSubmissionFeedback(null);
 
     try {
       const response = await fetch('/api/contact', {
@@ -124,12 +139,25 @@ const CTA = () => {
             'We could not send your enquiry right now. Please try again in a moment or contact Polped directly by phone or email.',
           variant: 'destructive',
         });
+        setSubmissionFeedback({
+          tone: 'error',
+          title: 'Message not sent',
+          description:
+            payload?.message ??
+            'We could not send your enquiry right now. Please try again in a moment or contact Polped directly by phone or email.',
+        });
         return;
       }
 
       toast({
         title: 'Message sent',
         description: 'Your enquiry has been sent to the Polped team. We will get back to you shortly.',
+      });
+      setSubmissionFeedback({
+        tone: 'success',
+        title: 'Contact request sent',
+        description:
+          'Your enquiry has been sent successfully to the Polped team. We will get back to you shortly.',
       });
       setFormData(INITIAL_FORM_DATA);
     } catch {
@@ -138,6 +166,12 @@ const CTA = () => {
         description:
           'We could not reach the contact service right now. Please try again in a moment.',
         variant: 'destructive',
+      });
+      setSubmissionFeedback({
+        tone: 'error',
+        title: 'Connection error',
+        description:
+          'We could not reach the contact service right now. Please try again in a moment.',
       });
     } finally {
       setIsSubmitting(false);
@@ -336,9 +370,13 @@ const CTA = () => {
                   <Label htmlFor="contact-solution">Solution *</Label>
                   <Select
                     value={formData.solution}
-                    onValueChange={(value) =>
-                      setFormData((current) => ({ ...current, solution: value }))
-                    }
+                    onValueChange={(value) => {
+                      if (submissionFeedback) {
+                        setSubmissionFeedback(null);
+                      }
+
+                      setFormData((current) => ({ ...current, solution: value }));
+                    }}
                   >
                     <SelectTrigger
                       id="contact-solution"
@@ -384,6 +422,35 @@ const CTA = () => {
                   <SendHorizonal className="h-4 w-4" />
                 </Button>
               </div>
+
+              {submissionFeedback ? (
+                <div
+                  aria-live="polite"
+                  className={`flex items-start gap-3 rounded-[1.25rem] border px-4 py-4 text-sm shadow-sm ${
+                    submissionFeedback.tone === 'success'
+                      ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
+                      : 'border-red-200 bg-red-50 text-red-900'
+                  }`}
+                >
+                  <span
+                    className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${
+                      submissionFeedback.tone === 'success'
+                        ? 'bg-emerald-100 text-emerald-700'
+                        : 'bg-red-100 text-red-700'
+                    }`}
+                  >
+                    {submissionFeedback.tone === 'success' ? (
+                      <CheckCircle2 className="h-4 w-4" />
+                    ) : (
+                      <AlertCircle className="h-4 w-4" />
+                    )}
+                  </span>
+                  <div className="space-y-1">
+                    <p className="font-semibold">{submissionFeedback.title}</p>
+                    <p className="leading-6 opacity-90">{submissionFeedback.description}</p>
+                  </div>
+                </div>
+              ) : null}
             </form>
           </div>
         </div>
