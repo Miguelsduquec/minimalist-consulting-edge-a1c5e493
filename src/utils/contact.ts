@@ -1,6 +1,6 @@
 export const CONTACT_HASH = '#contact';
 export const CONTACT_ROUTE = '/#contact';
-const CONTACT_SCROLL_OFFSET = 188;
+const CONTACT_SCROLL_OFFSET = 144;
 const LEGACY_CALENDLY_HASH = '#calendly';
 const LEGACY_CALENDLY_ROUTE = '/#calendly';
 
