@@ -191,7 +191,7 @@ const CTA = () => {
   return (
     <section
       id={CONTACT_HASH.slice(1)}
-      className="relative overflow-hidden border-y border-border/70 px-4 py-14 sm:px-6 sm:py-16 lg:px-8"
+      className="relative scroll-mt-32 overflow-hidden border-y border-border/70 px-4 py-14 sm:px-6 sm:py-16 lg:px-8"
     >
       <div className="absolute inset-0 bg-gradient-subtle opacity-70" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,hsl(var(--primary)/0.1),transparent_28%),radial-gradient(circle_at_bottom_right,hsl(var(--accent)/0.08),transparent_24%)]" />

@@ -1,9 +1,10 @@
 export const CONTACT_HASH = '#contact';
-export const CONTACT_ROUTE = '/#contact';
+export const CONTACT_ROUTE = '/contact';
 const LEGACY_CALENDLY_HASH = '#calendly';
 const LEGACY_CALENDLY_ROUTE = '/#calendly';
 
 export const normalizeContactHref = (href: string) => {
+  if (href === '/#contact') return CONTACT_ROUTE;
   if (href === LEGACY_CALENDLY_HASH) return CONTACT_HASH;
   if (href === LEGACY_CALENDLY_ROUTE) return CONTACT_ROUTE;
   return href;

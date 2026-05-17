@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { CONTACT_HASH, CONTACT_ROUTE, scrollToContactSection } from '@/utils/contact';
+import { CONTACT_ROUTE } from '@/utils/contact';
 
 const Navbar = () => {
   const navigate = useNavigate();
@@ -40,15 +40,6 @@ const Navbar = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const navItems = [
-    { name: 'Home', href: '#', action: scrollToHero },
-    { name: 'Services', href: '#services' },
-    { name: 'Case Studies', href: '#use-cases' },
-    { name: 'About', href: '#about' },
-    { name: 'Blog', href: '/blog', action: scrollToBlogTop },
-    { name: 'Contact', href: CONTACT_HASH },
-  ];
-
   const scrollToSection = (href: string, customAction?: () => void) => {
     if (customAction) {
       customAction();
@@ -67,12 +58,21 @@ const Navbar = () => {
   };
 
   const scrollToContact = () => {
-    if (location.pathname !== '/') {
+    if (location.pathname !== CONTACT_ROUTE) {
       navigate(CONTACT_ROUTE);
     } else {
-      scrollToContactSection();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
+
+  const navItems = [
+    { name: 'Home', href: '#', action: scrollToHero },
+    { name: 'Services', href: '#services' },
+    { name: 'Case Studies', href: '#use-cases' },
+    { name: 'About', href: '#about' },
+    { name: 'Blog', href: '/blog', action: scrollToBlogTop },
+    { name: 'Contact', href: CONTACT_ROUTE, action: scrollToContact },
+  ];
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border/80 bg-background/80 backdrop-blur-xl">
