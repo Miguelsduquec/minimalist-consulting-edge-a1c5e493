@@ -191,41 +191,41 @@ const CTA = () => {
   return (
     <section
       id={CONTACT_HASH.slice(1)}
-      className="relative scroll-mt-32 overflow-hidden border-y border-border/70 px-4 py-14 sm:px-6 sm:py-16 lg:px-8"
+      className="relative scroll-mt-32 overflow-hidden border-y border-border/70 px-4 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-8"
     >
       <div className="absolute inset-0 bg-gradient-subtle opacity-70" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,hsl(var(--primary)/0.1),transparent_28%),radial-gradient(circle_at_bottom_right,hsl(var(--accent)/0.08),transparent_24%)]" />
 
       <div className="relative mx-auto max-w-7xl">
-        <div className="grid gap-6 lg:grid-cols-[0.92fr_1.08fr] xl:gap-8">
-          <div className="surface-panel relative overflow-hidden rounded-[2rem] px-6 py-8 sm:px-8 sm:py-10 lg:min-h-[42rem]">
+        <div className="grid gap-5 lg:grid-cols-[0.92fr_1.08fr] xl:gap-6">
+          <div className="surface-panel relative overflow-hidden rounded-[2rem] px-6 py-7 sm:px-8 sm:py-9 lg:px-7 lg:py-6">
             <div className="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-primary/10 to-transparent" />
             <div className="absolute -left-16 top-8 h-40 w-40 rounded-full bg-primary/12 blur-3xl" />
             <div className="absolute bottom-0 left-1/3 h-44 w-44 rounded-full bg-accent/12 blur-3xl" />
             <div className="absolute inset-x-0 bottom-0 h-64 bg-[radial-gradient(circle,hsl(var(--primary)/0.08)_1px,transparent_1px)] [background-size:18px_18px] opacity-45" />
 
             <div className="relative flex h-full flex-col">
-              <div className="space-y-5">
+              <div className="space-y-4 lg:space-y-3">
                 <p className="text-sm font-semibold uppercase tracking-[0.28em] text-primary">
                   Contact
                 </p>
-                <div className="space-y-4">
-                  <h2 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+                <div className="space-y-3 lg:space-y-2.5">
+                  <h2 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-[3.1rem]">
                     Let&apos;s talk
                   </h2>
-                  <p className="max-w-xl text-base leading-8 text-muted-foreground sm:text-lg">
+                  <p className="max-w-xl text-base leading-7 text-muted-foreground sm:text-lg lg:text-[1.02rem]">
                     Tell us what you want to improve and we will point you to the right
                     Dynamics 365, Power Platform or automation path for your operation.
                   </p>
                 </div>
               </div>
 
-              <div className="mt-8 space-y-4 sm:mt-10">
+              <div className="mt-7 space-y-3 sm:mt-8 lg:mt-6">
                 <a
                   href={MAPS_URL}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex items-start gap-4 rounded-[1.5rem] border border-border/75 bg-background/85 px-4 py-4 transition-colors hover:border-primary/30 hover:bg-background"
+                  className="group flex items-start gap-4 rounded-[1.5rem] border border-border/75 bg-background/85 px-4 py-4 transition-colors hover:border-primary/30 hover:bg-background lg:gap-3 lg:px-3.5 lg:py-3.5"
                 >
                   <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                     <MapPin className="h-5 w-5" />
@@ -276,8 +276,8 @@ const CTA = () => {
                 </a>
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3 sm:mt-10">
-                <Button asChild variant="outline" className="h-12 rounded-full px-5">
+              <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8 lg:mt-6">
+                <Button asChild variant="outline" className="h-12 rounded-full px-5 lg:h-11">
                   <a href={CONTACT_LINKEDIN} target="_blank" rel="noreferrer">
                     <Linkedin className="h-4 w-4" />
                     Follow Polped on LinkedIn
@@ -285,8 +285,8 @@ const CTA = () => {
                 </Button>
               </div>
 
-              <div className="mt-auto pt-8 sm:pt-10">
-                <div className="rounded-[1.5rem] border border-primary/12 bg-background/72 px-4 py-4">
+              <div className="mt-auto pt-7 sm:pt-8 lg:pt-6">
+                <div className="rounded-[1.5rem] border border-primary/12 bg-background/72 px-4 py-4 lg:px-3.5 lg:py-3.5">
                   <div className="flex items-start gap-3">
                     <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent">
                       <ShieldCheck className="h-4 w-4" />
@@ -304,21 +304,21 @@ const CTA = () => {
             </div>
           </div>
 
-          <div className="surface-panel-strong rounded-[2rem] px-6 py-8 sm:px-8 sm:py-10">
-            <div className="mb-8 space-y-3">
+          <div className="surface-panel-strong rounded-[2rem] px-6 py-7 sm:px-8 sm:py-9 lg:px-7 lg:py-6">
+            <div className="mb-7 space-y-3 lg:mb-5 lg:space-y-2.5">
               <p className="text-sm font-semibold uppercase tracking-[0.24em] text-primary">
                 Start a conversation
               </p>
-              <h3 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+              <h3 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-[2.8rem]">
                 Tell us what you need
               </h3>
-              <p className="max-w-2xl text-base leading-8 text-muted-foreground">
+              <p className="max-w-2xl text-base leading-7 text-muted-foreground lg:text-[1.02rem]">
                 Share a few details below and the Polped team will receive your enquiry directly by
                 email.
               </p>
             </div>
 
-            <form className="space-y-6" onSubmit={handleSubmit}>
+            <form className="space-y-5 lg:space-y-4" onSubmit={handleSubmit}>
               <div
                 aria-hidden="true"
                 className="absolute left-[-9999px] top-auto h-px w-px overflow-hidden"
@@ -336,8 +336,8 @@ const CTA = () => {
                 />
               </div>
 
-              <div className="grid gap-5 md:grid-cols-2">
-                <div className="space-y-2.5">
+              <div className="grid gap-5 md:grid-cols-2 lg:gap-4">
+                <div className="space-y-2.5 lg:space-y-2">
                   <Label htmlFor="contact-name">Name *</Label>
                   <Input
                     id="contact-name"
@@ -346,11 +346,11 @@ const CTA = () => {
                     onChange={handleFieldChange('name')}
                     placeholder="Your name"
                     required
-                    className="h-12 rounded-2xl border-border/85 bg-background/85"
+                    className="h-12 rounded-2xl border-border/85 bg-background/85 lg:h-11"
                   />
                 </div>
 
-                <div className="space-y-2.5">
+                <div className="space-y-2.5 lg:space-y-2">
                   <Label htmlFor="contact-email">Email *</Label>
                   <Input
                     id="contact-email"
@@ -361,11 +361,11 @@ const CTA = () => {
                     placeholder="you@company.com"
                     required
                     maxLength={160}
-                    className="h-12 rounded-2xl border-border/85 bg-background/85"
+                    className="h-12 rounded-2xl border-border/85 bg-background/85 lg:h-11"
                   />
                 </div>
 
-                <div className="space-y-2.5">
+                <div className="space-y-2.5 lg:space-y-2">
                   <Label htmlFor="contact-phone">Phone</Label>
                   <Input
                     id="contact-phone"
@@ -375,11 +375,11 @@ const CTA = () => {
                     onChange={handleFieldChange('phone')}
                     placeholder="+351 ..."
                     maxLength={40}
-                    className="h-12 rounded-2xl border-border/85 bg-background/85"
+                    className="h-12 rounded-2xl border-border/85 bg-background/85 lg:h-11"
                   />
                 </div>
 
-                <div className="space-y-2.5">
+                <div className="space-y-2.5 lg:space-y-2">
                   <Label htmlFor="contact-solution">Solution *</Label>
                   <Select
                     value={formData.solution}
@@ -393,7 +393,7 @@ const CTA = () => {
                   >
                     <SelectTrigger
                       id="contact-solution"
-                      className="h-12 rounded-2xl border-border/85 bg-background/85 text-left"
+                      className="h-12 rounded-2xl border-border/85 bg-background/85 text-left lg:h-11"
                     >
                       <SelectValue placeholder="Select a solution" />
                     </SelectTrigger>
@@ -408,7 +408,7 @@ const CTA = () => {
                 </div>
               </div>
 
-              <div className="space-y-2.5">
+              <div className="space-y-2.5 lg:space-y-2">
                 <Label htmlFor="contact-message">Message *</Label>
                 <Textarea
                   id="contact-message"
@@ -417,11 +417,11 @@ const CTA = () => {
                   placeholder="Briefly describe your challenge, project or automation goal."
                   required
                   maxLength={3000}
-                  className="min-h-[14rem] rounded-[1.5rem] border-border/85 bg-background/85 px-4 py-3 text-base"
+                  className="min-h-[14rem] rounded-[1.5rem] border-border/85 bg-background/85 px-4 py-3 text-base lg:min-h-[9.5rem]"
                 />
               </div>
 
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between lg:gap-3">
                 <p className="max-w-xl text-sm leading-6 text-muted-foreground">
                   Messages are sent to <span className="font-medium text-foreground">{CONTACT_EMAIL}</span>.
                 </p>
@@ -429,7 +429,7 @@ const CTA = () => {
                   type="submit"
                   size="lg"
                   disabled={isSubmitting}
-                  className="h-14 min-w-[14rem] rounded-full px-7 text-base"
+                  className="h-14 min-w-[14rem] rounded-full px-7 text-base lg:h-12"
                 >
                   {isSubmitting ? 'Sending...' : 'Send message'}
                   <SendHorizonal className="h-4 w-4" />
