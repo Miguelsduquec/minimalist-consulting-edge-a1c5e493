@@ -1,10 +1,12 @@
 import React from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { useCookieConsent } from '@/components/CookieConsentProvider';
 import { CONTACT_HASH } from '@/utils/contact';
 
 const Footer = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const { openPreferences } = useCookieConsent();
 
   const scrollToSection = (href: string) => {
     if (!href.startsWith('#')) {
@@ -128,6 +130,13 @@ const Footer = () => {
             <div className="flex flex-wrap gap-x-4 gap-y-2 sm:gap-x-6">
               <a href="/privacy" className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm">Privacy Policy</a>
               <a href="/terms" className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm">Terms of Service</a>
+              <button
+                type="button"
+                onClick={openPreferences}
+                className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm"
+              >
+                Cookie Settings
+              </button>
             </div>
           </div>
         </div>

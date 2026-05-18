@@ -56,14 +56,76 @@
     <meta name="reply-to" content="info@polped.com" />
     <meta name="owner" content="POLPED" />
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FS8N0SXV3B"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+      window.gtag = gtag;
+      window.__polpedConsentStorageKey = 'polped_cookie_consent';
 
-      gtag('config', 'G-FS8N0SXV3B');
+      gtag('consent', 'default', {
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        ad_storage: 'denied',
+        analytics_storage: 'denied',
+        wait_for_update: 500
+      });
+    </script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FS8N0SXV3B"></script>
+
+    <script>
+      window.__polpedConsent = {
+        hasChoice: false,
+        source: 'default',
+        preferences: {
+          necessary: true,
+          analytics: false,
+          marketing: false
+        },
+        consentMode: {
+          analytics_storage: 'denied',
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied'
+        },
+        updatedAt: new Date().toISOString()
+      };
+
+      try {
+        const storedConsent = window.localStorage.getItem(window.__polpedConsentStorageKey);
+        if (storedConsent) {
+          const parsedConsent = JSON.parse(storedConsent);
+          const analyticsGranted = parsedConsent?.preferences?.analytics === true;
+          const marketingGranted = parsedConsent?.preferences?.marketing === true;
+          const restoredConsent = {
+            analytics_storage: analyticsGranted ? 'granted' : 'denied',
+            ad_storage: marketingGranted ? 'granted' : 'denied',
+            ad_user_data: marketingGranted ? 'granted' : 'denied',
+            ad_personalization: marketingGranted ? 'granted' : 'denied'
+          };
+
+          gtag('consent', 'update', restoredConsent);
+          window.__polpedConsent = {
+            hasChoice: true,
+            source: parsedConsent?.source || 'stored',
+            preferences: {
+              necessary: true,
+              analytics: analyticsGranted,
+              marketing: marketingGranted
+            },
+            consentMode: restoredConsent,
+            updatedAt: parsedConsent?.savedAt || new Date().toISOString()
+          };
+        }
+      } catch (error) {
+        console.warn('Polped cookie consent could not be restored.', error);
+      }
+
+      gtag('js', new Date());
+      gtag('config', 'G-FS8N0SXV3B', {
+        send_page_view: false
+      });
     </script>
     
     <!-- Organization Schema -->
