@@ -157,16 +157,12 @@ const CTA = () => {
 
       toast({
         title: 'Message sent',
-        description: submissionReference
-          ? `Your enquiry has been sent to the Polped team. Reference: ${submissionReference}.`
-          : 'Your enquiry has been sent to the Polped team. We will get back to you shortly.',
+        description: 'Your enquiry has been sent to Polped team. We will contact you shortly.',
       });
       setSubmissionFeedback({
         tone: 'success',
         title: 'Contact request sent',
-        description: submissionReference
-          ? `Your enquiry has been sent successfully to the Polped team. Reference: ${submissionReference}.`
-          : 'Your enquiry has been sent successfully to the Polped team. We will get back to you shortly.',
+        description: 'Your enquiry has been sent to Polped team. We will contact you shortly.',
         reference: submissionReference,
       });
       setFormData(INITIAL_FORM_DATA);
