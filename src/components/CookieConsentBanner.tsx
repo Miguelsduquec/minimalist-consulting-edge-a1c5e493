@@ -29,33 +29,46 @@ const CookieConsentBanner = () => {
   return (
     <>
       {!hasMadeChoice && (
-        <div className="fixed inset-x-0 bottom-0 z-50 px-4 pb-4 pt-2 sm:px-6 sm:pb-6 lg:px-8">
-          <div className="surface-panel-strong mx-auto max-w-6xl rounded-[1.75rem] border border-border/90 px-5 py-5 sm:px-6">
-            <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-              <div className="max-w-3xl space-y-3">
-                <div className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-background/80 px-3 py-1 text-xs font-semibold uppercase tracking-[0.24em] text-primary">
+        <div className="fixed inset-x-0 bottom-0 z-50 px-4 pb-4 pt-2 sm:px-6 sm:pb-5 lg:px-8">
+          <div className="surface-panel-strong mx-auto max-w-6xl rounded-[1.75rem] border border-border/90 px-4 py-4 sm:px-5 sm:py-4.5">
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+              <div className="max-w-3xl space-y-2">
+                <div className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-background/80 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-primary">
                   <ShieldCheck className="h-3.5 w-3.5" />
                   Cookie choices
                 </div>
-                <div className="space-y-2">
-                  <h2 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+                <div className="space-y-1.5">
+                  <h2 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
                     Privacy controls for analytics
                   </h2>
-                  <p className="text-sm leading-7 text-muted-foreground sm:text-base">
+                  <p className="text-sm leading-6 text-muted-foreground sm:text-[0.95rem]">
                     We use cookies to measure website traffic and improve your experience. You can
                     accept, reject, or manage your preferences.
                   </p>
                 </div>
               </div>
 
-              <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap lg:justify-end">
-                <Button variant="outline" onClick={rejectNonEssential}>
+              <div className="grid grid-cols-3 gap-2 lg:min-w-[26rem] lg:max-w-[28rem]">
+                <Button
+                  variant="outline"
+                  onClick={rejectNonEssential}
+                  className="h-auto min-h-[2.75rem] whitespace-normal px-2 py-2 text-center text-[11px] leading-tight sm:text-sm"
+                >
                   Reject non-essential
                 </Button>
-                <Button variant="secondary" onClick={openPreferences}>
+                <Button
+                  variant="secondary"
+                  onClick={openPreferences}
+                  className="h-auto min-h-[2.75rem] whitespace-normal px-2 py-2 text-center text-[11px] leading-tight sm:text-sm"
+                >
                   Manage preferences
                 </Button>
-                <Button onClick={acceptAll}>Accept all</Button>
+                <Button
+                  onClick={acceptAll}
+                  className="h-auto min-h-[2.75rem] whitespace-normal px-2 py-2 text-center text-[11px] leading-tight sm:text-sm"
+                >
+                  Accept all
+                </Button>
               </div>
             </div>
           </div>
