@@ -31,17 +31,14 @@ const CookieConsentBanner = () => {
     <>
       {!hasMadeChoice && (
         <div className="fixed inset-x-0 bottom-0 z-50 px-4 pb-4 pt-2 sm:px-6 sm:pb-5 lg:px-8">
-          <div className="mx-auto max-w-[120rem] rounded-[1.35rem] border border-[#a9c2ec] bg-[#cfe0fb] px-5 py-5 shadow-[0_-8px_30px_rgba(41,79,145,0.08)] backdrop-blur-md sm:px-8 sm:py-6">
-            <div className="max-w-[110rem] space-y-4">
-              <div className="space-y-2.5">
-                <div className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.2em] text-primary/80">
-                  <ShieldCheck className="h-4 w-4" />
-                  Cookie notice
-                </div>
-                <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-[2rem]">
+          <div className="mx-auto max-w-[120rem] rounded-[1.35rem] bg-[#cfe0fb] px-5 py-3 shadow-[0_-8px_24px_rgba(41,79,145,0.07)] backdrop-blur-md sm:px-8 sm:py-4">
+            <div className="max-w-[110rem] space-y-3">
+              <div className="space-y-1.5">
+                <h2 className="flex items-center gap-2 text-xl font-semibold tracking-tight text-foreground sm:text-[1.75rem]">
+                  <ShieldCheck className="h-4 w-4 text-primary/80" />
                   But first, cookies
                 </h2>
-                <p className="max-w-6xl text-base leading-8 text-slate-700 sm:text-[1.05rem]">
+                <p className="max-w-6xl text-sm leading-6 text-slate-700 sm:text-[0.98rem]">
                   We use essential cookies to keep Polped running. We&apos;d also like to use
                   optional cookies to measure website traffic and improve your experience, but only
                   if you accept. Learn more about your choices in our{' '}
@@ -52,24 +49,24 @@ const CookieConsentBanner = () => {
                 </p>
               </div>
 
-              <div className="grid grid-cols-3 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-4">
+              <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
                 <Button
                   onClick={acceptAll}
-                  className="h-auto min-h-[3.1rem] rounded-2xl border border-[#9eb7e2] bg-[#e8f0fd] px-4 py-3 text-center text-[11px] font-semibold text-foreground shadow-none hover:bg-[#dce9fd] sm:min-h-[3.35rem] sm:px-6 sm:text-sm"
+                  className="h-auto min-h-[2.65rem] rounded-2xl border border-black/10 bg-[#e8f0fd] px-3 py-2.5 text-center text-[11px] font-semibold text-foreground shadow-none hover:bg-[#dce9fd] sm:min-h-[2.85rem] sm:px-5 sm:text-sm"
                 >
                   Accept all
                 </Button>
                 <Button
                   variant="ghost"
                   onClick={rejectNonEssential}
-                  className="h-auto min-h-[3.1rem] rounded-2xl px-2 py-3 text-center text-[11px] font-semibold text-foreground hover:bg-[#dce9fd]/70 sm:min-h-[3.35rem] sm:px-4 sm:text-sm"
+                  className="h-auto min-h-[2.65rem] rounded-2xl px-2 py-2.5 text-center text-[11px] font-semibold text-foreground hover:bg-[#dce9fd]/70 sm:min-h-[2.85rem] sm:px-4 sm:text-sm"
                 >
                   Reject non-essential
                 </Button>
                 <Button
                   variant="ghost"
                   onClick={openPreferences}
-                  className="h-auto min-h-[3.1rem] rounded-2xl px-2 py-3 text-center text-[11px] font-semibold text-foreground hover:bg-[#dce9fd]/70 sm:min-h-[3.35rem] sm:px-4 sm:text-sm"
+                  className="h-auto min-h-[2.65rem] rounded-2xl px-2 py-2.5 text-center text-[11px] font-semibold text-foreground hover:bg-[#dce9fd]/70 sm:min-h-[2.85rem] sm:px-4 sm:text-sm"
                 >
                   Manage preferences
                 </Button>
