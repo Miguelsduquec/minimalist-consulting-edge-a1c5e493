@@ -7,6 +7,22 @@ import { hasAnalyticsConsent } from '@/utils/cookieConsent';
 const sanitizePayload = (payload: AnalyticsPayload) =>
   Object.fromEntries(Object.entries(payload).filter(([, value]) => value !== undefined));
 
+export const pushDataLayerEvent = (eventName: string, payload: AnalyticsPayload = {}) => {
+  if (typeof window === 'undefined') {
+    return;
+  }
+
+  const cleanPayload = sanitizePayload(payload);
+  const event = { event: eventName, ...cleanPayload };
+
+  window.dataLayer?.push(event);
+  window.dispatchEvent(new CustomEvent('polped:datalayer', { detail: event }));
+
+  if (import.meta.env.DEV) {
+    console.info('[dataLayer]', event);
+  }
+};
+
 export const trackEvent = (eventName: string, payload: AnalyticsPayload = {}) => {
   if (typeof window === 'undefined' || !hasAnalyticsConsent()) {
     return;

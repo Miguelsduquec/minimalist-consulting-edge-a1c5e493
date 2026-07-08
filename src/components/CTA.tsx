@@ -22,6 +22,7 @@ import {
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { toast } from '@/hooks/use-toast';
+import { pushDataLayerEvent } from '@/utils/analytics';
 import { CONTACT_HASH } from '@/utils/contact';
 
 const CONTACT_EMAIL = 'info@polped.com';
@@ -154,6 +155,14 @@ const CTA = () => {
         | { submissionReference?: string }
         | null;
       const submissionReference = payload?.submissionReference;
+
+      pushDataLayerEvent('lead_form_submitted', {
+        form_name: 'contact_form',
+        form_location: CONTACT_HASH.slice(1),
+        lead_type: 'contact_request',
+        solution: normalizedFormData.solution,
+        submission_reference: submissionReference,
+      });
 
       toast({
         title: 'Message sent',
