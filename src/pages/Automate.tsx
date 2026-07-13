@@ -9,6 +9,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { ArrowRight, CheckCircle2, GitBranch } from 'lucide-react';
 import { CONTACT_ROUTE } from '@/utils/contact';
 import PartnerAvailabilityBadge from '@/components/PartnerAvailabilityBadge';
+import GradientHeadline from '@/components/GradientHeadline';
 
 const Automate = () => {
   const pageUrl = 'https://www.polped.com/automate';
@@ -76,9 +77,7 @@ const Automate = () => {
           <div className="relative mx-auto max-w-6xl">
             <div className="mx-auto max-w-3xl text-center sm:mx-0 sm:text-left">
               <PartnerAvailabilityBadge />
-              <h1 className="mb-4 text-3xl font-bold tracking-tight text-foreground sm:mb-6 sm:text-5xl lg:text-6xl">
-                Streamline repetitive tasks.
-              </h1>
+              <GradientHeadline lead="Streamline repetitive" accent="tasks." />
               <p className="mb-3 text-base leading-relaxed text-muted-foreground sm:mb-4 sm:text-xl">
                 Connect your systems seamlessly.
               </p>
