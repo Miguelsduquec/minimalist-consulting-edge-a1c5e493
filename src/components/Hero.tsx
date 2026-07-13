@@ -3,13 +3,11 @@ import { Button } from '@/components/ui/button';
 import { ArrowRight, Calendar } from 'lucide-react';
 import { scrollToContactSection } from '@/utils/contact';
 import PartnerAvailabilityBadge from '@/components/PartnerAvailabilityBadge';
+import { scrollToSelectorWithOffset } from '@/utils/scroll';
 
 const Hero = () => {
   const scrollToServices = () => {
-    const element = document.querySelector('#services');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+    scrollToSelectorWithOffset('#services');
   };
 
   return (

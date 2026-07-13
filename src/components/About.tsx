@@ -13,7 +13,7 @@ const About = () => {
   return (
     <section
       id="about"
-      className="px-4 py-20 sm:px-6 sm:py-28 lg:px-8 bg-background"
+      className="scroll-mt-32 bg-background px-4 py-20 sm:px-6 sm:py-28 lg:px-8"
     >
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center mb-16">

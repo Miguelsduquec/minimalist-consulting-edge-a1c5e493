@@ -2,6 +2,7 @@ import React from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useCookieConsent } from '@/components/CookieConsentProvider';
 import { CONTACT_HASH } from '@/utils/contact';
+import { scrollToSelectorWithOffset } from '@/utils/scroll';
 
 const Footer = () => {
   const navigate = useNavigate();
@@ -19,10 +20,7 @@ const Footer = () => {
       return;
     }
 
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    scrollToSelectorWithOffset(href);
   };
 
   return (

@@ -107,7 +107,7 @@ const Services = () => {
   return (
     <section
       id="services"
-      className="bg-gradient-subtle px-4 py-20 sm:px-6 sm:py-28 lg:px-8"
+      className="scroll-mt-32 bg-gradient-subtle px-4 py-20 sm:px-6 sm:py-28 lg:px-8"
     >
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-14 sm:mb-16">

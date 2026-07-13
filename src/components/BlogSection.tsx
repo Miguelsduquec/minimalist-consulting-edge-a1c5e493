@@ -10,7 +10,7 @@ const homepageRecentArticles = latestBlogArticles.slice(0, 3);
 
 const BlogSection = () => {
   return (
-    <section id="blog" className="bg-secondary/30 px-4 py-16 sm:px-6 sm:py-28 lg:px-8">
+    <section id="blog" className="scroll-mt-32 bg-secondary/30 px-4 py-16 sm:px-6 sm:py-28 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 flex flex-col gap-5 md:mb-14 md:flex-row md:items-end md:justify-between">
           <div className="max-w-3xl">

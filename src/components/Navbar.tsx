@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { CONTACT_HASH, CONTACT_ROUTE, scrollToContactSection } from '@/utils/contact';
+import { scrollToSelectorWithOffset } from '@/utils/scroll';
 
 const Navbar = () => {
   const navigate = useNavigate();
@@ -15,7 +16,7 @@ const Navbar = () => {
 
     const element = document.querySelector(hash);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      scrollToSelectorWithOffset(hash);
     }
   };
 
