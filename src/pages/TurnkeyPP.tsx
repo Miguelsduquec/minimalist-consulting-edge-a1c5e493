@@ -54,11 +54,11 @@ const TurnkeyPP = () => {
       <Navbar />
 
       <main>
-        <section className="relative overflow-hidden bg-gradient-hero px-3 pb-12 pt-32 sm:px-6 sm:pb-24 sm:pt-40 lg:px-8 lg:pt-28">
+        <section className="relative overflow-hidden bg-gradient-hero px-3 pb-12 pt-[17.5rem] min-[390px]:pt-[18.5rem] min-[430px]:pt-[19rem] sm:px-6 sm:pb-24 sm:pt-[12.5rem] lg:px-8 lg:pt-28">
           <div className="absolute left-[-6rem] top-16 size-72 rounded-full bg-primary/12 blur-3xl" />
           <div className="absolute bottom-[-8rem] right-[-5rem] size-80 rounded-full bg-accent/10 blur-3xl" />
           <div className="relative mx-auto max-w-6xl">
-            <div className="max-w-3xl">
+            <div className="mx-auto max-w-3xl text-center sm:mx-0 sm:text-left">
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.24em] text-primary/80 sm:mb-4 sm:text-sm sm:tracking-[0.3em]">
                 Turnkey IT Projects
               </p>
