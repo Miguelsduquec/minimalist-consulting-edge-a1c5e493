@@ -61,33 +61,33 @@ const Automate = () => {
       <Navbar />
 
       <main>
-        <section className="relative overflow-hidden bg-gradient-hero px-4 pb-16 pt-36 sm:px-6 sm:pb-24 sm:pt-40 lg:px-8 lg:pt-28">
+        <section className="relative overflow-hidden bg-gradient-hero px-3 pb-12 pt-32 sm:px-6 sm:pb-24 sm:pt-40 lg:px-8 lg:pt-28">
           <div className="absolute left-[-6rem] top-20 size-72 rounded-full bg-primary/12 blur-3xl" />
           <div className="absolute bottom-[-8rem] right-[-5rem] size-80 rounded-full bg-accent/10 blur-3xl" />
           <div className="relative mx-auto max-w-6xl">
             <div className="max-w-3xl">
-              <p className="mb-4 text-sm font-semibold uppercase tracking-[0.3em] text-primary/80">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.24em] text-primary/80 sm:mb-4 sm:text-sm sm:tracking-[0.3em]">
                 Workflow Automation
               </p>
-              <h1 className="mb-6 text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+              <h1 className="mb-4 text-3xl font-bold tracking-tight text-foreground sm:mb-6 sm:text-5xl lg:text-6xl">
                 Streamline repetitive tasks.
               </h1>
-              <p className="mb-4 text-lg leading-relaxed text-muted-foreground sm:text-xl">
+              <p className="mb-3 text-base leading-relaxed text-muted-foreground sm:mb-4 sm:text-xl">
                 Connect your systems seamlessly.
               </p>
-              <p className="max-w-2xl text-base leading-relaxed text-muted-foreground/90 sm:text-lg">
+              <p className="max-w-2xl text-sm leading-6 text-muted-foreground/90 sm:text-lg sm:leading-relaxed">
                 POLPED implements automation flows that reduce handoffs, remove bottlenecks, and
                 keep business-critical data moving across Microsoft and third-party systems.
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Button asChild size="lg" className="shadow-lg">
+                <Button asChild size="lg" className="w-full shadow-lg sm:w-auto">
                   <Link to={CONTACT_ROUTE}>
                     Automate a process
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
                 </Button>
-                <Button asChild variant="outline" size="lg" className="bg-background/80">
+                <Button asChild variant="outline" size="lg" className="w-full bg-background/80 sm:w-auto">
                   <Link to="/powerapps">
                     Explore Power Apps
                     <Layers3 className="ml-2 h-4 w-4" />
@@ -98,7 +98,7 @@ const Automate = () => {
           </div>
         </section>
 
-        <section className="px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <section className="px-3 py-12 sm:px-6 sm:py-20 lg:px-8">
           <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-3">
             {[
               'Power Automate flows for approvals, notifications, routing, and exception handling',
@@ -115,10 +115,10 @@ const Automate = () => {
           </div>
         </section>
 
-        <section className="bg-secondary/35 px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <section className="bg-secondary/35 px-3 py-12 sm:px-6 sm:py-20 lg:px-8">
           <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
             <div>
-              <h2 className="mb-4 text-3xl font-bold text-foreground sm:text-4xl">
+              <h2 className="mb-4 text-2xl font-bold text-foreground sm:text-4xl">
                 Automation built for real operations
               </h2>
               <div className="space-y-4 text-muted-foreground">

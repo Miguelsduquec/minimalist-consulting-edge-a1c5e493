@@ -196,14 +196,14 @@ const CTA = () => {
   return (
     <section
       id={CONTACT_HASH.slice(1)}
-      className="relative scroll-mt-32 overflow-hidden border-y border-border/70 px-4 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-8"
+      className="relative scroll-mt-32 overflow-hidden border-y border-border/70 px-3 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-8"
     >
       <div className="absolute inset-0 bg-gradient-subtle opacity-70" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,hsl(var(--primary)/0.1),transparent_28%),radial-gradient(circle_at_bottom_right,hsl(var(--accent)/0.08),transparent_24%)]" />
 
       <div className="relative mx-auto max-w-7xl">
-        <div className="grid gap-5 lg:grid-cols-[0.92fr_1.08fr] xl:gap-6">
-          <div className="surface-panel relative overflow-hidden rounded-[2rem] px-6 py-7 sm:px-8 sm:py-9 lg:px-7 lg:py-6">
+        <div className="grid gap-4 lg:grid-cols-[0.92fr_1.08fr] xl:gap-6">
+          <div className="surface-panel relative overflow-hidden rounded-[1.65rem] px-5 py-6 sm:rounded-[2rem] sm:px-8 sm:py-9 lg:px-7 lg:py-6">
             <div className="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-primary/10 to-transparent" />
             <div className="absolute -left-16 top-8 h-40 w-40 rounded-full bg-primary/12 blur-3xl" />
             <div className="absolute bottom-0 left-1/3 h-44 w-44 rounded-full bg-accent/12 blur-3xl" />
@@ -211,14 +211,14 @@ const CTA = () => {
 
             <div className="relative flex h-full flex-col">
               <div className="space-y-4 lg:space-y-3">
-                <p className="text-sm font-semibold uppercase tracking-[0.28em] text-primary">
+                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-primary sm:text-sm sm:tracking-[0.28em]">
                   Contact
                 </p>
                 <div className="space-y-3 lg:space-y-2.5">
-                  <h2 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-[3.1rem]">
+                  <h2 className="text-3xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-[3.1rem]">
                     Let&apos;s talk
                   </h2>
-                  <p className="max-w-xl text-base leading-7 text-muted-foreground sm:text-lg lg:text-[1.02rem]">
+                  <p className="max-w-xl text-sm leading-6 text-muted-foreground sm:text-lg sm:leading-7 lg:text-[1.02rem]">
                     Tell us what you want to improve and we will point you to the right
                     Dynamics 365, Power Platform or automation path for your operation.
                   </p>
@@ -230,19 +230,19 @@ const CTA = () => {
                   href={MAPS_URL}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex items-start gap-4 rounded-[1.5rem] border border-border/75 bg-background/85 px-4 py-4 transition-colors hover:border-primary/30 hover:bg-background lg:gap-3 lg:px-3.5 lg:py-3.5"
+                  className="group flex items-start gap-3 rounded-[1.25rem] border border-border/75 bg-background/85 px-3.5 py-3.5 transition-colors hover:border-primary/30 hover:bg-background sm:gap-4 sm:rounded-[1.5rem] sm:px-4 sm:py-4 lg:gap-3 lg:px-3.5 lg:py-3.5"
                 >
-                  <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                    <MapPin className="h-5 w-5" />
+                  <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary sm:h-11 sm:w-11">
+                    <MapPin className="h-4 w-4 sm:h-5 sm:w-5" />
                   </span>
                   <span className="min-w-0 space-y-1">
-                    <span className="block text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                    <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground sm:text-sm sm:tracking-[0.18em]">
                       Office
                     </span>
-                    <span className="block text-base font-medium text-foreground">
+                    <span className="block text-sm font-medium text-foreground sm:text-base">
                       {OFFICE_ADDRESS_LINES[0]}
                     </span>
-                    <span className="block text-sm text-muted-foreground">
+                    <span className="block text-xs leading-5 text-muted-foreground sm:text-sm">
                       {OFFICE_ADDRESS_LINES[1]}
                     </span>
                   </span>
@@ -250,31 +250,31 @@ const CTA = () => {
 
                 <a
                   href={CONTACT_PHONE_HREF}
-                  className="group flex items-start gap-4 rounded-[1.5rem] border border-border/75 bg-background/85 px-4 py-4 transition-colors hover:border-primary/30 hover:bg-background"
+                  className="group flex items-start gap-3 rounded-[1.25rem] border border-border/75 bg-background/85 px-3.5 py-3.5 transition-colors hover:border-primary/30 hover:bg-background sm:gap-4 sm:rounded-[1.5rem] sm:px-4 sm:py-4"
                 >
-                  <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                    <Phone className="h-5 w-5" />
+                  <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary sm:h-11 sm:w-11">
+                    <Phone className="h-4 w-4 sm:h-5 sm:w-5" />
                   </span>
                   <span className="min-w-0 space-y-1">
-                    <span className="block text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                    <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground sm:text-sm sm:tracking-[0.18em]">
                       Phone
                     </span>
-                    <span className="block text-base font-medium text-foreground">{CONTACT_PHONE}</span>
+                    <span className="block text-sm font-medium text-foreground sm:text-base">{CONTACT_PHONE}</span>
                   </span>
                 </a>
 
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
-                  className="group flex items-start gap-4 rounded-[1.5rem] border border-border/75 bg-background/85 px-4 py-4 transition-colors hover:border-primary/30 hover:bg-background"
+                  className="group flex items-start gap-3 rounded-[1.25rem] border border-border/75 bg-background/85 px-3.5 py-3.5 transition-colors hover:border-primary/30 hover:bg-background sm:gap-4 sm:rounded-[1.5rem] sm:px-4 sm:py-4"
                 >
-                  <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                    <Mail className="h-5 w-5" />
+                  <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary sm:h-11 sm:w-11">
+                    <Mail className="h-4 w-4 sm:h-5 sm:w-5" />
                   </span>
                   <span className="min-w-0 space-y-1">
-                    <span className="block text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                    <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground sm:text-sm sm:tracking-[0.18em]">
                       Email
                     </span>
-                    <span className="block break-all text-base font-medium text-foreground">
+                    <span className="block break-all text-sm font-medium text-foreground sm:text-base">
                       {CONTACT_EMAIL}
                     </span>
                   </span>
@@ -282,7 +282,7 @@ const CTA = () => {
               </div>
 
               <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8 lg:mt-6">
-                <Button asChild variant="outline" className="h-12 rounded-full px-5 lg:h-11">
+                <Button asChild variant="outline" className="h-12 w-full rounded-full px-5 text-sm sm:w-auto lg:h-11">
                   <a href={CONTACT_LINKEDIN} target="_blank" rel="noreferrer">
                     <Linkedin className="h-4 w-4" />
                     Follow Polped on LinkedIn
@@ -291,7 +291,7 @@ const CTA = () => {
               </div>
 
               <div className="mt-auto pt-7 sm:pt-8 lg:pt-6">
-                <div className="rounded-[1.5rem] border border-primary/12 bg-background/72 px-4 py-4 lg:px-3.5 lg:py-3.5">
+                <div className="rounded-[1.25rem] border border-primary/12 bg-background/72 px-3.5 py-3.5 sm:rounded-[1.5rem] sm:px-4 sm:py-4 lg:px-3.5 lg:py-3.5">
                   <div className="flex items-start gap-3">
                     <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent">
                       <ShieldCheck className="h-4 w-4" />
@@ -309,15 +309,15 @@ const CTA = () => {
             </div>
           </div>
 
-          <div className="surface-panel-strong rounded-[2rem] px-6 py-7 sm:px-8 sm:py-9 lg:px-7 lg:py-6">
+          <div className="surface-panel-strong rounded-[1.65rem] px-5 py-6 sm:rounded-[2rem] sm:px-8 sm:py-9 lg:px-7 lg:py-6">
             <div className="mb-7 space-y-3 lg:mb-5 lg:space-y-2.5">
-              <p className="text-sm font-semibold uppercase tracking-[0.24em] text-primary">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary sm:text-sm sm:tracking-[0.24em]">
                 Start a conversation
               </p>
-              <h3 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-[2.8rem]">
+              <h3 className="text-2xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-[2.8rem]">
                 Tell us what you need
               </h3>
-              <p className="max-w-2xl text-base leading-7 text-muted-foreground lg:text-[1.02rem]">
+              <p className="max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7 lg:text-[1.02rem]">
                 Share a few details below and the Polped team will receive your enquiry directly by
                 email.
               </p>
@@ -341,7 +341,7 @@ const CTA = () => {
                 />
               </div>
 
-              <div className="grid gap-5 md:grid-cols-2 lg:gap-4">
+              <div className="grid gap-4 md:grid-cols-2 lg:gap-4">
                 <div className="space-y-2.5 lg:space-y-2">
                   <Label htmlFor="contact-name">Name *</Label>
                   <Input
@@ -422,7 +422,7 @@ const CTA = () => {
                   placeholder="Briefly describe your challenge, project or automation goal."
                   required
                   maxLength={3000}
-                  className="min-h-[14rem] rounded-[1.5rem] border-border/85 bg-background/85 px-4 py-3 text-base lg:min-h-[9.5rem]"
+                  className="min-h-[12rem] rounded-[1.25rem] border-border/85 bg-background/85 px-4 py-3 text-base sm:min-h-[14rem] sm:rounded-[1.5rem] lg:min-h-[9.5rem]"
                 />
               </div>
 
@@ -434,7 +434,7 @@ const CTA = () => {
                   type="submit"
                   size="lg"
                   disabled={isSubmitting}
-                  className="h-14 min-w-[14rem] rounded-full px-7 text-base lg:h-12"
+                  className="h-14 w-full rounded-full px-7 text-base sm:w-auto sm:min-w-[14rem] lg:h-12"
                 >
                   {isSubmitting ? 'Sending...' : 'Send message'}
                   <SendHorizonal className="h-4 w-4" />

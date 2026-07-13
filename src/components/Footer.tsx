@@ -26,7 +26,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="border-t border-border/80 bg-secondary/55 px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <footer className="border-t border-border/80 bg-secondary/55 px-4 py-10 sm:px-6 sm:py-16 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="mb-10 grid grid-cols-1 gap-6 sm:gap-8 md:mb-12 md:grid-cols-3">
           <div className="col-span-1 min-w-0">
@@ -62,13 +62,13 @@ const Footer = () => {
             </div>
           </div>
           
-          <div className="min-w-0">
-            <h4 className="text-base sm:text-lg font-semibold text-foreground mb-4">Navigation</h4>
-            <ul className="space-y-3">
+          <div className="min-w-0 rounded-[1.5rem] border border-border/70 bg-background/55 p-4 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0">
+            <h4 className="mb-4 text-base font-semibold text-foreground sm:text-lg">Navigation</h4>
+            <ul className="grid grid-cols-1 gap-x-4 gap-y-2 min-[480px]:grid-cols-2 md:block md:space-y-3">
               <li>
                 <button 
                   onClick={() => scrollToSection('#services')} 
-                  className="text-left text-sm leading-6 text-muted-foreground transition-colors hover:text-foreground sm:text-base"
+                  className="w-full text-left text-sm leading-5 text-muted-foreground transition-colors hover:text-foreground sm:text-base sm:leading-6"
                 >
                   Services
                 </button>
@@ -76,7 +76,7 @@ const Footer = () => {
               <li>
                 <button 
                   onClick={() => scrollToSection('#use-cases')} 
-                  className="text-left text-sm leading-6 text-muted-foreground transition-colors hover:text-foreground sm:text-base"
+                  className="w-full text-left text-sm leading-5 text-muted-foreground transition-colors hover:text-foreground sm:text-base sm:leading-6"
                 >
                   Case Studies
                 </button>
@@ -84,7 +84,7 @@ const Footer = () => {
               <li>
                 <button 
                   onClick={() => scrollToSection('#about')} 
-                  className="text-left text-sm leading-6 text-muted-foreground transition-colors hover:text-foreground sm:text-base"
+                  className="w-full text-left text-sm leading-5 text-muted-foreground transition-colors hover:text-foreground sm:text-base sm:leading-6"
                 >
                   About
                 </button>
@@ -92,7 +92,7 @@ const Footer = () => {
               <li>
                 <button 
                   onClick={() => scrollToSection('/blog')}
-                  className="text-left text-sm leading-6 text-muted-foreground transition-colors hover:text-foreground sm:text-base"
+                  className="w-full text-left text-sm leading-5 text-muted-foreground transition-colors hover:text-foreground sm:text-base sm:leading-6"
                 >
                   Blog
                 </button>
@@ -100,7 +100,7 @@ const Footer = () => {
               <li>
                 <button
                   onClick={() => scrollToSection('/crm')}
-                  className="text-left text-sm leading-6 text-muted-foreground transition-colors hover:text-foreground sm:text-base"
+                  className="w-full text-left text-sm leading-5 text-muted-foreground transition-colors hover:text-foreground sm:text-base sm:leading-6"
                 >
                   Dynamics CRM Solutions
                 </button>
@@ -108,7 +108,7 @@ const Footer = () => {
               <li>
                 <button
                   onClick={() => scrollToSection('/migration')}
-                  className="text-left text-sm leading-6 text-muted-foreground transition-colors hover:text-foreground sm:text-base"
+                  className="w-full text-left text-sm leading-5 text-muted-foreground transition-colors hover:text-foreground sm:text-base sm:leading-6"
                 >
                   System Migrations
                 </button>
@@ -116,7 +116,7 @@ const Footer = () => {
               <li>
                 <button
                   onClick={() => scrollToSection('/powerapps')}
-                  className="text-left text-sm leading-6 text-muted-foreground transition-colors hover:text-foreground sm:text-base"
+                  className="w-full text-left text-sm leading-5 text-muted-foreground transition-colors hover:text-foreground sm:text-base sm:leading-6"
                 >
                   Custom Power Apps
                 </button>
@@ -124,7 +124,7 @@ const Footer = () => {
               <li>
                 <button
                   onClick={() => scrollToSection('/support')}
-                  className="text-left text-sm leading-6 text-muted-foreground transition-colors hover:text-foreground sm:text-base"
+                  className="w-full text-left text-sm leading-5 text-muted-foreground transition-colors hover:text-foreground sm:text-base sm:leading-6"
                 >
                   Dynamics Support
                 </button>
@@ -132,7 +132,7 @@ const Footer = () => {
               <li>
                 <button
                   onClick={() => scrollToSection('/contact-d365')}
-                  className="text-left text-sm leading-6 text-muted-foreground transition-colors hover:text-foreground sm:text-base"
+                  className="w-full text-left text-sm leading-5 text-muted-foreground transition-colors hover:text-foreground sm:text-base sm:leading-6"
                 >
                   Get a Turnkey Quote
                 </button>
@@ -140,7 +140,7 @@ const Footer = () => {
               <li>
                 <button
                   onClick={() => scrollToSection('/about-d365')}
-                  className="text-left text-sm leading-6 text-muted-foreground transition-colors hover:text-foreground sm:text-base"
+                  className="w-full text-left text-sm leading-5 text-muted-foreground transition-colors hover:text-foreground sm:text-base sm:leading-6"
                 >
                   Dedicated Consultant
                 </button>
@@ -148,7 +148,7 @@ const Footer = () => {
               <li>
                 <button
                   onClick={() => scrollToSection('/integration-d365')}
-                  className="text-left text-sm leading-6 text-muted-foreground transition-colors hover:text-foreground sm:text-base"
+                  className="w-full text-left text-sm leading-5 text-muted-foreground transition-colors hover:text-foreground sm:text-base sm:leading-6"
                 >
                   D365 & Power Platform
                 </button>
@@ -156,7 +156,7 @@ const Footer = () => {
               <li>
                 <button
                   onClick={() => scrollToSection('/turnkey-pp')}
-                  className="text-left text-sm leading-6 text-muted-foreground transition-colors hover:text-foreground sm:text-base"
+                  className="w-full text-left text-sm leading-5 text-muted-foreground transition-colors hover:text-foreground sm:text-base sm:leading-6"
                 >
                   Turnkey IT Projects
                 </button>
@@ -164,7 +164,7 @@ const Footer = () => {
               <li>
                 <button
                   onClick={() => scrollToSection('/automate')}
-                  className="text-left text-sm leading-6 text-muted-foreground transition-colors hover:text-foreground sm:text-base"
+                  className="w-full text-left text-sm leading-5 text-muted-foreground transition-colors hover:text-foreground sm:text-base sm:leading-6"
                 >
                   Workflow Automation
                 </button>
@@ -172,7 +172,7 @@ const Footer = () => {
               <li>
                 <button
                   onClick={() => scrollToSection('/#powerautomatedesktop')}
-                  className="text-left text-sm leading-6 text-muted-foreground transition-colors hover:text-foreground sm:text-base"
+                  className="w-full text-left text-sm leading-5 text-muted-foreground transition-colors hover:text-foreground sm:text-base sm:leading-6"
                 >
                   Power Automate Desktop
                 </button>
@@ -180,7 +180,7 @@ const Footer = () => {
               <li>
                 <button 
                   onClick={() => scrollToSection(CONTACT_HASH)}
-                  className="text-left text-sm leading-6 text-muted-foreground transition-colors hover:text-foreground sm:text-base"
+                  className="w-full text-left text-sm leading-5 text-muted-foreground transition-colors hover:text-foreground sm:text-base sm:leading-6"
                 >
                   Contact
                 </button>
@@ -188,9 +188,9 @@ const Footer = () => {
             </ul>
           </div>
 
-          <div className="min-w-0">
-            <h4 className="text-base sm:text-lg font-semibold text-foreground mb-4">Services</h4>
-            <ul className="space-y-3 text-muted-foreground text-sm sm:text-base">
+          <div className="min-w-0 rounded-[1.5rem] border border-border/70 bg-background/55 p-4 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0">
+            <h4 className="mb-4 text-base font-semibold text-foreground sm:text-lg">Services</h4>
+            <ul className="grid grid-cols-1 gap-x-4 gap-y-2 text-sm text-muted-foreground min-[480px]:grid-cols-2 sm:text-base md:block md:space-y-3">
               <li>Intelligent Automation</li>
               <li>Dynamics CRM Solutions</li>
               <li>System Migrations</li>
@@ -209,7 +209,7 @@ const Footer = () => {
           </div>
         </div>
         
-        <div className="border-t border-border/80 pt-8">
+        <div className="border-t border-border/80 pt-6 sm:pt-8">
           <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs text-muted-foreground sm:text-sm">
               &copy; 2025 POLPED. All rights reserved.
