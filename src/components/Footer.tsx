@@ -98,6 +98,86 @@ const Footer = () => {
                 </button>
               </li>
               <li>
+                <button
+                  onClick={() => scrollToSection('/crm')}
+                  className="text-left text-sm leading-6 text-muted-foreground transition-colors hover:text-foreground sm:text-base"
+                >
+                  Dynamics CRM Solutions
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => scrollToSection('/migration')}
+                  className="text-left text-sm leading-6 text-muted-foreground transition-colors hover:text-foreground sm:text-base"
+                >
+                  System Migrations
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => scrollToSection('/powerapps')}
+                  className="text-left text-sm leading-6 text-muted-foreground transition-colors hover:text-foreground sm:text-base"
+                >
+                  Custom Power Apps
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => scrollToSection('/support')}
+                  className="text-left text-sm leading-6 text-muted-foreground transition-colors hover:text-foreground sm:text-base"
+                >
+                  Dynamics Support
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => scrollToSection('/contact-d365')}
+                  className="text-left text-sm leading-6 text-muted-foreground transition-colors hover:text-foreground sm:text-base"
+                >
+                  Get a Turnkey Quote
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => scrollToSection('/about-d365')}
+                  className="text-left text-sm leading-6 text-muted-foreground transition-colors hover:text-foreground sm:text-base"
+                >
+                  Dedicated Consultant
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => scrollToSection('/integration-d365')}
+                  className="text-left text-sm leading-6 text-muted-foreground transition-colors hover:text-foreground sm:text-base"
+                >
+                  D365 & Power Platform
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => scrollToSection('/turnkey-pp')}
+                  className="text-left text-sm leading-6 text-muted-foreground transition-colors hover:text-foreground sm:text-base"
+                >
+                  Turnkey IT Projects
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => scrollToSection('/automate')}
+                  className="text-left text-sm leading-6 text-muted-foreground transition-colors hover:text-foreground sm:text-base"
+                >
+                  Workflow Automation
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => scrollToSection('/#powerautomatedesktop')}
+                  className="text-left text-sm leading-6 text-muted-foreground transition-colors hover:text-foreground sm:text-base"
+                >
+                  Power Automate Desktop
+                </button>
+              </li>
+              <li>
                 <button 
                   onClick={() => scrollToSection(CONTACT_HASH)}
                   className="text-left text-sm leading-6 text-muted-foreground transition-colors hover:text-foreground sm:text-base"
@@ -112,12 +192,19 @@ const Footer = () => {
             <h4 className="text-base sm:text-lg font-semibold text-foreground mb-4">Services</h4>
             <ul className="space-y-3 text-muted-foreground text-sm sm:text-base">
               <li>Intelligent Automation</li>
+              <li>Dynamics CRM Solutions</li>
+              <li>System Migrations</li>
               <li>Power Platform Solutions</li>
+              <li>Custom Power Apps</li>
+              <li>Dynamics Support</li>
+              <li>D365 &amp; Power Platform</li>
+              <li>Turnkey IT Projects</li>
+              <li>Workflow Automation</li>
+              <li>Power Automate Desktop</li>
               <li>Dynamics 365 Field Service</li>
               <li>Dynamics 365 Sales</li>
               <li>Dynamics 365 Business Central</li>
               <li>Enterprise Integrations</li>
-
             </ul>
           </div>
         </div>

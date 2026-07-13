@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ArrowRight, Zap, Settings, Building2 } from "lucide-react";
@@ -12,6 +13,13 @@ type Service = {
   benefits: string[];
   deliverables: string[];
   cta: string;
+  href?: string;
+  linkLabel?: string;
+  anchorId?: string;
+  secondaryHref?: string;
+  secondaryLinkLabel?: string;
+  spotlightTitle?: string;
+  spotlightLines?: string[];
 };
 
 const Services = () => {
@@ -35,6 +43,16 @@ const Services = () => {
         "Monitoring, error handling & governance",
       ],
       cta: "Contact us",
+      href: "/automate",
+      linkLabel: "Workflow automation details",
+      anchorId: "powerautomatedesktop",
+      secondaryHref: "/#powerautomatedesktop",
+      secondaryLinkLabel: "Power Automate Desktop",
+      spotlightTitle: "Power Automate Desktop",
+      spotlightLines: [
+        "Automations for heavy repetitions.",
+        "Migrate from RPA tools like UiPath when a Microsoft-first stack makes more sense.",
+      ],
     },
     {
       icon: Settings,
@@ -55,6 +73,10 @@ const Services = () => {
         "Copilot Studio (when it adds value)",
       ],
       cta: "Contact us",
+      href: "/powerapps",
+      linkLabel: "Custom Power Apps details",
+      secondaryHref: "/turnkey-pp",
+      secondaryLinkLabel: "Turnkey IT Projects",
     },
     {
       icon: Building2,
@@ -75,6 +97,10 @@ const Services = () => {
         "Governance & rollout strategy",
       ],
       cta: "Contact us",
+      href: "/crm",
+      linkLabel: "Dynamics CRM solutions",
+      secondaryHref: "/integration-d365",
+      secondaryLinkLabel: "D365 & Power Platform",
     },
   ];
 
@@ -102,6 +128,7 @@ const Services = () => {
             return (
               <Card
                 key={index}
+                id={service.anchorId}
                 className={`surface-panel h-full transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 ${
                   index === 2 ? 'md:col-span-2 xl:col-span-1' : ''
                 }`}
@@ -133,6 +160,26 @@ const Services = () => {
 
                   <CardContent className="p-5 sm:p-6 pt-5 flex-1 flex flex-col">
                     <div className="space-y-5">
+                      {service.href && service.linkLabel ? (
+                        <Link
+                          to={service.href}
+                          className="inline-flex items-center gap-2 text-sm font-medium text-primary transition-colors hover:text-primary/80"
+                        >
+                          {service.linkLabel}
+                          <ArrowRight className="h-4 w-4" />
+                        </Link>
+                      ) : null}
+
+                      {service.secondaryHref && service.secondaryLinkLabel ? (
+                        <Link
+                          to={service.secondaryHref}
+                          className="inline-flex items-center gap-2 text-sm font-medium text-primary/80 transition-colors hover:text-primary"
+                        >
+                          {service.secondaryLinkLabel}
+                          <ArrowRight className="h-4 w-4" />
+                        </Link>
+                      ) : null}
+
                       <div>
                         <h4 className="text-xs sm:text-sm font-semibold text-foreground mb-2">
                           Benefits
@@ -166,6 +213,19 @@ const Services = () => {
                           ))}
                         </ul>
                       </div>
+
+                      {service.spotlightTitle && service.spotlightLines ? (
+                        <div className="rounded-2xl border border-primary/15 bg-primary/5 p-4">
+                          <h4 className="mb-2 text-sm font-semibold text-foreground">
+                            {service.spotlightTitle}
+                          </h4>
+                          <div className="space-y-2 text-xs leading-6 text-muted-foreground sm:text-sm">
+                            {service.spotlightLines.map((line) => (
+                              <p key={line}>{line}</p>
+                            ))}
+                          </div>
+                        </div>
+                      ) : null}
                     </div>
 
                     {/* CTA pinned consistently at bottom (horizontal alignment across cards) */}

@@ -94,6 +94,92 @@ const SEOHead: React.FC<SEOHeadProps> = ({
       "publisher": {
         "@id": "https://www.polped.com/#organization"
       }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "@id": "https://www.polped.com/#primary-navigation",
+      "name": "Primary site navigation",
+      "itemListElement": [
+        {
+          "@type": "SiteNavigationElement",
+          "position": 1,
+          "name": "Services",
+          "url": "https://www.polped.com/services"
+        },
+        {
+          "@type": "SiteNavigationElement",
+          "position": 2,
+          "name": "Dynamics CRM Solutions",
+          "url": "https://www.polped.com/crm"
+        },
+        {
+          "@type": "SiteNavigationElement",
+          "position": 3,
+          "name": "System Migrations",
+          "url": "https://www.polped.com/migration"
+        },
+        {
+          "@type": "SiteNavigationElement",
+          "position": 4,
+          "name": "Custom Power Apps",
+          "url": "https://www.polped.com/powerapps"
+        },
+        {
+          "@type": "SiteNavigationElement",
+          "position": 5,
+          "name": "Dynamics Support",
+          "url": "https://www.polped.com/support"
+        },
+        {
+          "@type": "SiteNavigationElement",
+          "position": 6,
+          "name": "Get a Turnkey Quote",
+          "url": "https://www.polped.com/contact-d365"
+        },
+        {
+          "@type": "SiteNavigationElement",
+          "position": 7,
+          "name": "Dedicated Consultant",
+          "url": "https://www.polped.com/about-d365"
+        },
+        {
+          "@type": "SiteNavigationElement",
+          "position": 8,
+          "name": "D365 & Power Platform",
+          "url": "https://www.polped.com/integration-d365"
+        },
+        {
+          "@type": "SiteNavigationElement",
+          "position": 9,
+          "name": "Turnkey IT Projects",
+          "url": "https://www.polped.com/turnkey-pp"
+        },
+        {
+          "@type": "SiteNavigationElement",
+          "position": 10,
+          "name": "Workflow Automation",
+          "url": "https://www.polped.com/automate"
+        },
+        {
+          "@type": "SiteNavigationElement",
+          "position": 11,
+          "name": "Power Automate Desktop",
+          "url": "https://www.polped.com/#powerautomatedesktop"
+        },
+        {
+          "@type": "SiteNavigationElement",
+          "position": 12,
+          "name": "Blog",
+          "url": "https://www.polped.com/blog"
+        },
+        {
+          "@type": "SiteNavigationElement",
+          "position": 13,
+          "name": "Contact",
+          "url": "https://www.polped.com/#contact"
+        }
+      ]
     }
   ];
 

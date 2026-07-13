@@ -1,0 +1,194 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import SEOHead from '@/components/SEOHead';
+import CTA from '@/components/CTA';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { ArrowRight, CheckCircle2, LucideIcon } from 'lucide-react';
+import { CONTACT_ROUTE } from '@/utils/contact';
+
+type DynamicsLandingPageProps = {
+  pageUrl: string;
+  title: string;
+  seoTitle: string;
+  description: string;
+  keywords: string;
+  eyebrow: string;
+  headline: string;
+  subheadline: string;
+  intro: string;
+  primaryCtaLabel: string;
+  secondaryCtaLabel: string;
+  secondaryCtaHref: string;
+  secondaryCtaIcon: LucideIcon;
+  highlights: string[];
+  sectionTitle: string;
+  bodyParagraphs: string[];
+  detailTitle: string;
+  detailItems: string[];
+  serviceName: string;
+  serviceType: string;
+  detailIcon: LucideIcon;
+};
+
+const DynamicsLandingPage = ({
+  pageUrl,
+  title,
+  seoTitle,
+  description,
+  keywords,
+  eyebrow,
+  headline,
+  subheadline,
+  intro,
+  primaryCtaLabel,
+  secondaryCtaLabel,
+  secondaryCtaHref,
+  secondaryCtaIcon: SecondaryCtaIcon,
+  highlights,
+  sectionTitle,
+  bodyParagraphs,
+  detailTitle,
+  detailItems,
+  serviceName,
+  serviceType,
+  detailIcon: DetailIcon,
+}: DynamicsLandingPageProps) => {
+  const structuredData = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: seoTitle,
+      description,
+      isPartOf: {
+        '@id': 'https://www.polped.com/#website',
+      },
+      about: {
+        '@type': 'Service',
+        name: serviceName,
+        provider: {
+          '@id': 'https://www.polped.com/#organization',
+        },
+      },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      '@id': `${pageUrl}#service`,
+      name: serviceName,
+      description,
+      serviceType,
+      url: pageUrl,
+      provider: {
+        '@id': 'https://www.polped.com/#organization',
+      },
+      areaServed: ['Portugal', 'Europe', 'United Kingdom', 'United States'],
+    },
+  ];
+
+  return (
+    <div className="min-h-screen bg-background">
+      <SEOHead
+        title={seoTitle}
+        description={description}
+        url={pageUrl}
+        canonicalUrl={pageUrl}
+        keywords={keywords}
+        structuredData={structuredData}
+      />
+      <Navbar />
+
+      <main>
+        <section className="relative overflow-hidden bg-gradient-hero px-4 pb-16 pt-36 sm:px-6 sm:pb-24 sm:pt-40 lg:px-8 lg:pt-28">
+          <div className="absolute left-[-6rem] top-16 size-72 rounded-full bg-primary/12 blur-3xl" />
+          <div className="absolute bottom-[-8rem] right-[-5rem] size-80 rounded-full bg-accent/10 blur-3xl" />
+          <div className="relative mx-auto max-w-6xl">
+            <div className="max-w-3xl">
+              <p className="mb-4 text-sm font-semibold uppercase tracking-[0.3em] text-primary/80">
+                {eyebrow}
+              </p>
+              <h1 className="mb-6 text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+                {headline}
+              </h1>
+              <p className="mb-4 text-lg leading-relaxed text-muted-foreground sm:text-xl">
+                {subheadline}
+              </p>
+              <p className="max-w-2xl text-base leading-relaxed text-muted-foreground/90 sm:text-lg">
+                {intro}
+              </p>
+
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Button asChild size="lg" className="shadow-lg">
+                  <Link to={CONTACT_ROUTE}>
+                    {primaryCtaLabel}
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+                <Button asChild variant="outline" size="lg" className="bg-background/80">
+                  <Link to={secondaryCtaHref}>
+                    {secondaryCtaLabel}
+                    <SecondaryCtaIcon className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+          <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-3">
+            {highlights.map((item) => (
+              <Card key={item} className="surface-panel border-border/70">
+                <CardContent className="flex items-start gap-3 p-6">
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-primary" />
+                  <p className="text-sm leading-6 text-muted-foreground sm:text-base">{item}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </section>
+
+        <section className="bg-secondary/35 px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+          <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
+            <div>
+              <h2 className="mb-4 text-3xl font-bold text-foreground sm:text-4xl">
+                {sectionTitle}
+              </h2>
+              <div className="space-y-4 text-muted-foreground">
+                {bodyParagraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </div>
+
+            <Card className="surface-panel border-border/70">
+              <CardContent className="p-6 sm:p-8">
+                <div className="mb-5 flex items-center gap-3">
+                  <DetailIcon className="h-6 w-6 text-primary" />
+                  <h3 className="text-xl font-semibold text-foreground">{detailTitle}</h3>
+                </div>
+                <ul className="space-y-3 text-sm leading-6 text-muted-foreground sm:text-base">
+                  {detailItems.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
+        <section className="pt-4 sm:pt-6">
+          <CTA />
+        </section>
+      </main>
+
+      <Footer />
+    </div>
+  );
+};
+
+export default DynamicsLandingPage;
