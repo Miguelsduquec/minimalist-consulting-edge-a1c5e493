@@ -71,20 +71,24 @@ const TurnkeyPP = () => {
             <div className="mx-auto max-w-3xl text-center sm:mx-0 sm:text-left">
               <PartnerAvailabilityBadge />
               <GradientHeadline lead="From concept to full" accent="deployment." />
-              <p className="mb-3 text-base leading-relaxed text-muted-foreground sm:mb-4 sm:text-xl">
+              <p className="mx-auto mb-3 max-w-[22rem] px-2 text-[clamp(1.1rem,4.4vw,1.45rem)] leading-relaxed text-muted-foreground min-[390px]:max-w-[23rem] min-[430px]:max-w-[25rem] sm:mb-4 sm:max-w-3xl sm:px-0 sm:text-lg md:text-xl">
                 Hassle-free development for B2B.
               </p>
-              <p className="max-w-2xl text-sm leading-6 text-muted-foreground/90 sm:text-lg sm:leading-relaxed">
+              <p className="mx-auto max-w-[20.5rem] px-2 text-[0.95rem] text-muted-foreground/80 min-[390px]:max-w-[22rem] min-[390px]:text-base min-[430px]:max-w-[24rem] sm:max-w-2xl sm:px-0 md:text-lg">
                 POLPED can take ownership of delivery from discovery and solution design through
                 implementation, testing, rollout, and handover, so internal teams are not left
                 coordinating multiple moving parts.
               </p>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Button asChild size="lg" className="w-full shadow-lg sm:w-auto">
+              <div className="mx-auto mt-8 flex w-full max-w-[21rem] flex-col items-stretch justify-center gap-3 px-1 min-[390px]:max-w-[22rem] min-[430px]:max-w-[24rem] sm:mx-0 sm:max-w-none sm:flex-row sm:items-center sm:gap-4 sm:px-0">
+                <Button
+                  asChild
+                  size="lg"
+                  className="w-full rounded-lg px-4 py-4 text-sm font-medium leading-tight shadow-lg transition-all hover:-translate-y-0.5 min-[390px]:text-base sm:w-auto sm:px-6 sm:py-5 md:px-8 md:py-6 md:text-lg"
+                >
                   <Link to={CONTACT_ROUTE}>
-                    Start a project
-                    <ArrowRight className="ml-2 h-4 w-4" />
+                    <span className="whitespace-normal sm:whitespace-nowrap">Start a project</span>
+                    <ArrowRight className="ml-2 h-4 w-4 flex-shrink-0 sm:h-5 sm:w-5" />
                   </Link>
                 </Button>
               </div>
