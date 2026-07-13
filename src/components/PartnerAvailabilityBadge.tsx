@@ -11,11 +11,11 @@ const PartnerAvailabilityBadge = () => {
           <rect x="12" y="12" width="11" height="11" fill="#FFB900" />
         </svg>
       </div>
-      <span className="text-[11px] font-medium text-muted-foreground min-[390px]:text-xs sm:text-sm">
+      <span className="text-xs font-medium text-muted-foreground min-[390px]:text-[13px] sm:text-sm">
         Microsoft Partner
       </span>
       <div className="size-1.5 animate-pulse rounded-full bg-accent" />
-      <span className="text-[11px] font-medium text-muted-foreground min-[390px]:text-xs sm:text-sm">
+      <span className="text-xs font-medium text-muted-foreground min-[390px]:text-[13px] sm:text-sm">
         Available for Projects
       </span>
     </div>
