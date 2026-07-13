@@ -1,5 +1,5 @@
 import React from 'react';
-import { Database, Layers3 } from 'lucide-react';
+import { Database } from 'lucide-react';
 import DynamicsLandingPage from '@/components/DynamicsLandingPage';
 
 const Crm = () => (
@@ -9,14 +9,10 @@ const Crm = () => (
     seoTitle="Dynamics CRM Solutions | POLPED"
     description="Tailored CRM system setup for Microsoft Dynamics 365. Optimize your sales and operations with a governed, business-ready CRM implementation."
     keywords="dynamics crm solutions, microsoft dynamics 365 crm consulting, tailored crm system setup, dynamics sales implementation, b2b crm partner"
-    eyebrow="Dynamics CRM Solutions"
     headline="Tailored CRM system setup."
     subheadline="Optimize your sales & operations."
     intro="POLPED designs Dynamics 365 CRM implementations around pipeline visibility, process discipline, and the operating needs of B2B teams that need more than a generic rollout."
     primaryCtaLabel="Discuss your CRM"
-    secondaryCtaLabel="See integrations"
-    secondaryCtaHref="/integration-d365"
-    secondaryCtaIcon={Layers3}
     highlights={[
       'Sales process design aligned to your real commercial workflow',
       'Entity, form, and automation setup tailored to operations and reporting',

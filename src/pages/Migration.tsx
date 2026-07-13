@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRightFromSquare, RefreshCcw } from 'lucide-react';
+import { RefreshCcw } from 'lucide-react';
 import DynamicsLandingPage from '@/components/DynamicsLandingPage';
 
 const Migration = () => (
@@ -9,14 +9,10 @@ const Migration = () => (
     seoTitle="System Migrations | POLPED"
     description="Smooth move to Dynamics 365 with secure data transfer and integration. Migration planning, cutover support, and transition delivery for B2B teams."
     keywords="system migrations, dynamics 365 migration consulting, secure data transfer, crm migration, microsoft platform transition"
-    eyebrow="System Migrations"
     headline="Smooth move to Dynamics 365."
     subheadline="Secure data transfer & integration."
     intro="POLPED plans and executes migrations into Dynamics 365 with attention to data quality, cutover risks, connected systems, and the operational continuity your teams need during transition."
     primaryCtaLabel="Plan your migration"
-    secondaryCtaLabel="See CRM solutions"
-    secondaryCtaHref="/crm"
-    secondaryCtaIcon={ArrowUpRightFromSquare}
     highlights={[
       'Structured migration planning before records are moved',
       'Secure transfer of business-critical data and process context',

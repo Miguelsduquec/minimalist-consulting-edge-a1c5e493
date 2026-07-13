@@ -1,5 +1,5 @@
 import React from 'react';
-import { CalendarCheck2, FileText } from 'lucide-react';
+import { CalendarCheck2 } from 'lucide-react';
 import DynamicsLandingPage from '@/components/DynamicsLandingPage';
 
 const ContactD365 = () => (
@@ -9,14 +9,10 @@ const ContactD365 = () => (
     seoTitle="Get a Turnkey Quote | POLPED"
     description="Ready to start your project? Fill out our form for a proposal for Microsoft Dynamics 365, Power Platform, and automation delivery."
     keywords="get a turnkey quote, dynamics 365 proposal, microsoft project quote, power platform quote, automation proposal"
-    eyebrow="Get a Turnkey Quote"
     headline="Ready to start your project?"
     subheadline="Fill out our form for a proposal."
     intro="Use this route when you already know you need a Dynamics 365, Power Platform, or automation partner and want to move into scoping, timelines, and delivery approach quickly."
     primaryCtaLabel="Open contact form"
-    secondaryCtaLabel="See turnkey projects"
-    secondaryCtaHref="/turnkey-pp"
-    secondaryCtaIcon={FileText}
     highlights={[
       'Focused route for proposal-driven Dynamics and Microsoft platform work',
       'Useful for implementation, migration, integration, and support requests',

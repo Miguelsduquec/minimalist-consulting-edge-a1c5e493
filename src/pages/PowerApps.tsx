@@ -6,8 +6,9 @@ import SEOHead from '@/components/SEOHead';
 import CTA from '@/components/CTA';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { ArrowRight, CheckCircle2, LayoutDashboard, Workflow } from 'lucide-react';
+import { ArrowRight, CheckCircle2, LayoutDashboard } from 'lucide-react';
 import { CONTACT_ROUTE } from '@/utils/contact';
+import PartnerAvailabilityBadge from '@/components/PartnerAvailabilityBadge';
 
 const PowerApps = () => {
   const pageUrl = 'https://www.polped.com/powerapps';
@@ -61,14 +62,20 @@ const PowerApps = () => {
       <Navbar />
 
       <main>
-        <section className="relative overflow-hidden bg-gradient-hero px-3 pb-12 pt-[17.5rem] min-[390px]:pt-[18.5rem] min-[430px]:pt-[19rem] sm:px-6 sm:pb-24 sm:pt-[12.5rem] lg:px-8 lg:pt-28">
+        <section className="relative overflow-hidden bg-gradient-hero px-3 pb-12 pt-[11.75rem] min-[390px]:pt-[12.5rem] min-[430px]:pt-[13rem] sm:px-6 sm:pb-24 sm:pt-[13.5rem] lg:px-8 lg:pt-28">
           <div className="absolute left-[-5rem] top-14 size-72 rounded-full bg-primary/12 blur-3xl" />
           <div className="absolute bottom-[-7rem] right-[-4rem] size-80 rounded-full bg-accent/10 blur-3xl" />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-transparent to-background/50" />
+          <div
+            className="absolute inset-0 opacity-[0.14]"
+            style={{
+              backgroundImage: 'radial-gradient(circle at 1px 1px, hsl(var(--muted-foreground)) 1px, transparent 0)',
+              backgroundSize: '40px 40px',
+            }}
+          />
           <div className="relative mx-auto max-w-6xl">
             <div className="mx-auto max-w-3xl text-center sm:mx-0 sm:text-left">
-              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.24em] text-primary/80 sm:mb-4 sm:text-sm sm:tracking-[0.3em]">
-                Custom Power Apps
-              </p>
+              <PartnerAvailabilityBadge />
               <h1 className="mb-4 text-3xl font-bold tracking-tight text-foreground sm:mb-6 sm:text-5xl lg:text-6xl">
                 Bespoke low-code applications.
               </h1>
@@ -85,12 +92,6 @@ const PowerApps = () => {
                   <Link to={CONTACT_ROUTE}>
                     Discuss your app
                     <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
-                <Button asChild variant="outline" size="lg" className="w-full bg-background/80 sm:w-auto">
-                  <Link to="/automate">
-                    Explore workflow automation
-                    <Workflow className="ml-2 h-4 w-4" />
                   </Link>
                 </Button>
               </div>

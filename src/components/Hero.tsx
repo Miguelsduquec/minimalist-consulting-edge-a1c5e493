@@ -2,6 +2,7 @@ import React from 'react';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Calendar } from 'lucide-react';
 import { scrollToContactSection } from '@/utils/contact';
+import PartnerAvailabilityBadge from '@/components/PartnerAvailabilityBadge';
 
 const Hero = () => {
   const scrollToServices = () => {
@@ -26,19 +27,7 @@ const Hero = () => {
       />
 
       <div className="relative z-10 mx-auto w-full max-w-[26rem] px-1 text-center min-[390px]:max-w-[27rem] min-[430px]:max-w-[29rem] sm:max-w-5xl sm:px-4">
-        <div className="surface-panel mb-5 inline-flex max-w-full flex-wrap items-center justify-center gap-1.5 rounded-full px-3 py-2 sm:mb-8 sm:gap-2 sm:px-4 sm:py-2.5">
-          <div className="flex items-center gap-1">
-            <svg width="16" height="16" className="sm:w-5 sm:h-5" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="11" height="11" fill="#F25022"/>
-              <rect x="12" width="11" height="11" fill="#7FBA00"/>
-              <rect y="12" width="11" height="11" fill="#00A4EF"/>
-              <rect x="12" y="12" width="11" height="11" fill="#FFB900"/>
-            </svg>
-          </div>
-          <span className="text-[11px] font-medium text-muted-foreground min-[390px]:text-xs sm:text-sm">Microsoft Partner</span>
-          <div className="size-1.5 rounded-full bg-accent animate-pulse" />
-          <span className="text-[11px] font-medium text-muted-foreground min-[390px]:text-xs sm:text-sm">Available for Projects</span>
-        </div>
+        <PartnerAvailabilityBadge />
 
         <h1 className="mx-auto mb-4 max-w-[10.5ch] px-1 text-[clamp(2.45rem,10vw,4.5rem)] font-bold leading-[0.98] tracking-tight min-[390px]:max-w-[11ch] sm:mb-6 sm:max-w-none sm:px-2 sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl">
           <span className="text-foreground">Automate. Integrate.</span>

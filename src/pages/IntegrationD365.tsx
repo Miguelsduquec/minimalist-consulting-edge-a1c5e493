@@ -1,5 +1,5 @@
 import React from 'react';
-import { Cable, Waypoints } from 'lucide-react';
+import { Waypoints } from 'lucide-react';
 import DynamicsLandingPage from '@/components/DynamicsLandingPage';
 
 const IntegrationD365 = () => (
@@ -9,14 +9,10 @@ const IntegrationD365 = () => (
     seoTitle="D365 & Power Platform | POLPED"
     description="Extend Dynamics with low-code. Connect custom apps and automation across Dynamics 365, Power Apps, Dataverse, and Microsoft workflows."
     keywords="d365 and power platform, dynamics 365 integrations, extend dynamics with low-code, custom apps and automation, dataverse integration"
-    eyebrow="D365 & Power Platform"
     headline="Extend Dynamics with low-code."
     subheadline="Connect custom apps & automation."
     intro="POLPED connects Dynamics 365 with Power Apps, Power Automate, Dataverse, and surrounding business systems so your CRM becomes part of a wider operational platform instead of a silo."
     primaryCtaLabel="Plan an integration"
-    secondaryCtaLabel="Explore Power Apps"
-    secondaryCtaHref="/powerapps"
-    secondaryCtaIcon={Cable}
     highlights={[
       'Custom apps that extend Dynamics without creating platform chaos',
       'Automation and data flows that reduce duplicate entry and manual handoffs',
