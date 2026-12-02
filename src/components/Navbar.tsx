@@ -1,4 +1,5 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
+import { Menu, X } from 'lucide-react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { CONTACT_HASH, CONTACT_ROUTE, scrollToContactSection } from '@/utils/contact';
@@ -7,6 +8,27 @@ import { scrollToSelectorWithOffset } from '@/utils/scroll';
 const Navbar = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  // Close the mobile menu on route change, on Escape, and when resizing to desktop.
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname, location.hash]);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const onBreakpoint = () => desktop.matches && setMenuOpen(false);
+    window.addEventListener('keydown', onKeyDown);
+    desktop.addEventListener('change', onBreakpoint);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      desktop.removeEventListener('change', onBreakpoint);
+    };
+  }, [menuOpen]);
 
   const scrollToHash = (hash: string) => {
     if (hash === CONTACT_HASH) {
@@ -80,71 +102,109 @@ const Navbar = () => {
     { name: 'Contact', href: CONTACT_ROUTE, action: scrollToContact },
   ];
 
+  const handleNavClick = (href: string, action?: () => void) => {
+    setMenuOpen(false);
+    scrollToSection(href, action);
+  };
+
+  const handleContactClick = () => {
+    setMenuOpen(false);
+    scrollToContact();
+  };
+
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border/80 bg-background/80 backdrop-blur-xl">
-      <div className="mx-auto w-full max-w-[29rem] px-3 py-2.5 min-[430px]:max-w-[31rem] min-[430px]:px-4 sm:max-w-4xl sm:px-4 lg:max-w-7xl lg:px-8">
-        <div className="flex flex-col gap-2.5 lg:grid lg:grid-cols-[auto_1fr_auto] lg:items-center lg:gap-4">
-          <div className="flex items-center justify-between gap-2.5">
-            <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-              <button
-                onClick={scrollToHero}
-                className="group flex min-w-0 items-center gap-2 text-left transition-colors duration-200 sm:gap-2.5"
-              >
-                <img
-                  src="/logo-polped.png"
-                  alt="Polped logo"
-                  className="h-8 w-auto min-[390px]:h-9 sm:h-11"
-                />
-                <span className="truncate text-[0.95rem] font-bold tracking-[0.16em] text-foreground transition-colors duration-200 group-hover:text-primary min-[390px]:text-base sm:text-lg sm:tracking-[0.18em]">
-                  POLPED
-                </span>
-              </button>
-              <div className="hidden items-center gap-1 rounded-full border border-border/80 bg-background/70 px-2 py-1 shadow-sm md:flex">
-                <svg width="12" height="12" className="sm:w-3.5 sm:h-3.5" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect width="11" height="11" fill="#F25022"/>
-                  <rect x="12" width="11" height="11" fill="#7FBA00"/>
-                  <rect y="12" width="11" height="11" fill="#00A4EF"/>
-                  <rect x="12" y="12" width="11" height="11" fill="#FFB900"/>
-                </svg>
-                <span className="hidden text-[10px] text-muted-foreground md:inline">
-                  Microsoft Partner
-                </span>
-              </div>
-            </div>
-
-            <Button
-              className="h-auto min-h-[2.5rem] shrink-0 rounded-xl px-3 py-2 text-[11px] shadow-sm lg:hidden min-[390px]:px-3.5 min-[390px]:text-xs md:text-sm"
-              onClick={scrollToContact}
-            >
-              <span className="hidden sm:inline">Contact Polped</span>
-              <span className="sm:hidden">Call</span>
-            </Button>
-          </div>
-
-          <div className="lg:flex lg:justify-center">
-            <div className="grid w-full auto-rows-fr grid-cols-3 gap-1 rounded-[1.35rem] border border-border/80 bg-background/70 p-1 shadow-sm min-[390px]:gap-1.5 min-[390px]:rounded-[1.5rem] min-[390px]:p-1.5 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-2">
-              {navItems.map((item) => (
-                <button
-                  key={item.name}
-                  onClick={() => scrollToSection(item.href, item.action)}
-                  className="flex min-h-[2.45rem] h-full min-w-0 items-center justify-center rounded-full px-2 py-1.5 text-center text-[11px] font-medium leading-[1.15] text-muted-foreground transition-colors duration-200 hover:bg-secondary/80 hover:text-foreground min-[390px]:min-h-[2.7rem] min-[390px]:px-2.5 min-[390px]:py-2 min-[390px]:text-xs sm:px-4 sm:text-sm"
-                >
-                  {item.name}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="hidden lg:flex lg:justify-end">
-            <Button
-              className="px-4 py-2 text-sm shadow-sm xl:px-6"
-              onClick={scrollToContact}
-            >
-              <span className="whitespace-nowrap">Contact Polped</span>
-            </Button>
+    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border/80 bg-background/85 backdrop-blur-xl">
+      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:h-[4.5rem] sm:px-6 lg:px-8">
+        {/* Brand */}
+        <div className="flex min-w-0 items-center gap-3">
+          <button
+            onClick={scrollToHero}
+            className="group flex min-w-0 items-center gap-2.5 rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            aria-label="Polped home"
+          >
+            <img src="/logo-polped.png" alt="" className="h-9 w-auto sm:h-10" />
+            <span className="truncate text-base font-bold tracking-[0.16em] text-foreground transition-colors duration-200 group-hover:text-primary sm:text-lg">
+              POLPED
+            </span>
+          </button>
+          <div className="hidden items-center gap-1.5 rounded-full border border-border/80 bg-background/70 px-2.5 py-1 xl:flex">
+            <svg width="12" height="12" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="11" height="11" fill="#F25022"/>
+              <rect x="12" width="11" height="11" fill="#7FBA00"/>
+              <rect y="12" width="11" height="11" fill="#00A4EF"/>
+              <rect x="12" y="12" width="11" height="11" fill="#FFB900"/>
+            </svg>
+            <span className="text-[11px] text-muted-foreground">Microsoft Partner</span>
           </div>
         </div>
+
+        {/* Desktop links */}
+        <ul className="hidden items-center gap-1 lg:flex">
+          {navItems.map((item) => (
+            <li key={item.name}>
+              <button
+                onClick={() => handleNavClick(item.href, item.action)}
+                className="rounded-full px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors duration-200 hover:bg-secondary/80 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring xl:px-4"
+              >
+                {item.name}
+              </button>
+            </li>
+          ))}
+        </ul>
+
+        {/* Actions */}
+        <div className="flex shrink-0 items-center gap-2">
+          <Button
+            className="hidden h-10 px-4 text-sm shadow-sm sm:inline-flex xl:px-5"
+            onClick={handleContactClick}
+          >
+            Contact Polped
+          </Button>
+          <button
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border/80 bg-background/80 text-foreground transition-colors hover:bg-secondary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
+          >
+            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
+
+      {/* Mobile & tablet menu: vertical list below the bar */}
+      {menuOpen ? (
+        <>
+          <div
+            className="fixed inset-0 top-16 -z-10 bg-foreground/10 sm:top-[4.5rem] lg:hidden"
+            aria-hidden="true"
+            onClick={() => setMenuOpen(false)}
+          />
+          <div
+            id="mobile-menu"
+            className="absolute inset-x-0 top-full border-b border-border/80 bg-background shadow-lg lg:hidden"
+          >
+            <ul className="mx-auto flex max-w-7xl flex-col px-4 py-3 sm:px-6">
+              {navItems.map((item) => (
+                <li key={item.name}>
+                  <button
+                    onClick={() => handleNavClick(item.href, item.action)}
+                    className="flex w-full items-center rounded-xl px-3 py-3.5 text-left text-base font-medium text-foreground transition-colors hover:bg-secondary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    {item.name}
+                  </button>
+                </li>
+              ))}
+              <li className="mt-2 border-t border-border/70 pt-4 pb-1">
+                <Button className="h-12 w-full text-base" onClick={handleContactClick}>
+                  Contact Polped
+                </Button>
+              </li>
+            </ul>
+          </div>
+        </>
+      ) : null}
     </nav>
   );
 };

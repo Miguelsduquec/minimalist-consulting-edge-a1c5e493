@@ -35,8 +35,8 @@ const MAPS_URL =
 
 const SOLUTIONS = [
   'Microsoft Dynamics 365',
-  'Power Platform',
-  'Power Automate',
+  'Power Platform / Power Apps',
+  'Dynamics 365',
   'Azure Integrations',
   'Intelligent Automation',
   'Business Process Optimisation',
