@@ -6,11 +6,12 @@ import PartnerAvailabilityBadge from '@/components/PartnerAvailabilityBadge';
 import { scrollToSelectorWithOffset } from '@/utils/scroll';
 
 // Client logos: set `logo` to a file in /public/images/clients to show the image instead of the name.
-const clients: { name: string; logo?: string }[] = [
-  { name: 'Galp' },
-  { name: 'Vallourec' },
-  { name: 'Zurich Seguros' },
-  { name: 'Seguradora Balta' },
+const clients: { name: string; logo?: string; size?: string }[] = [
+  { name: 'Galp', logo: '/images/clients/galp.svg', size: 'h-8 sm:h-10' },
+  { name: 'Caixa Geral de Depósitos', logo: '/images/clients/cgd.png', size: 'h-9 sm:h-11' },
+  { name: 'Zurich Seguros', logo: '/images/clients/zurich.png', size: 'h-10 sm:h-12' },
+  { name: 'Vallourec', logo: '/images/clients/vallourec.png', size: 'h-7 sm:h-9' },
+  { name: 'Seguradora Balta', logo: '/images/clients/balta.png', size: 'h-12 sm:h-14' },
 ];
 
 const Hero = () => {
@@ -75,17 +76,17 @@ const Hero = () => {
           </p>
           <ul
             aria-label="Companies I have worked with"
-            className="mx-auto mb-6 grid max-w-[22rem] grid-cols-2 items-center gap-x-6 gap-y-4 min-[430px]:max-w-[26rem] sm:mb-8 sm:flex sm:max-w-none sm:flex-wrap sm:justify-center sm:gap-x-10 md:gap-x-14"
+            className="mx-auto flex max-w-[22rem] flex-wrap items-center justify-center gap-x-8 gap-y-5 min-[430px]:max-w-[26rem] sm:max-w-none sm:gap-x-12 md:gap-x-16"
           >
             {clients.map((client) => (
-              <li key={client.name} className="flex h-10 items-center justify-center sm:h-12">
+              <li key={client.name} className="flex h-12 items-center justify-center sm:h-14">
                 {client.logo ? (
                   <img
                     src={client.logo}
                     alt={client.name}
                     loading="lazy"
                     decoding="async"
-                    className="max-h-full w-auto max-w-[8.5rem] object-contain opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0 sm:max-w-[10rem]"
+                    className={`${client.size ?? 'h-10'} w-auto max-w-[9rem] object-contain sm:max-w-[11rem]`}
                   />
                 ) : (
                   <span className="text-center text-sm font-bold uppercase leading-tight tracking-[0.08em] text-foreground/55 sm:whitespace-nowrap sm:text-lg sm:tracking-[0.14em]">
@@ -95,12 +96,6 @@ const Hero = () => {
               </li>
             ))}
           </ul>
-          <div className="mx-auto flex max-w-[21rem] flex-wrap justify-center gap-2.5 text-[11px] text-muted-foreground/60 min-[390px]:max-w-[23rem] min-[390px]:gap-3 min-[390px]:text-xs min-[430px]:max-w-[24rem] sm:max-w-none sm:gap-4 sm:text-sm md:gap-6">
-            <span className="rounded-lg border border-border/70 bg-background/70 px-3 py-1.5 shadow-sm sm:px-4 sm:py-2">Insurance</span>
-            <span className="rounded-lg border border-border/70 bg-background/70 px-3 py-1.5 shadow-sm sm:px-4 sm:py-2">Energy & Utilities</span>
-            <span className="rounded-lg border border-border/70 bg-background/70 px-3 py-1.5 shadow-sm sm:px-4 sm:py-2">Manufacturing</span>
-            <span className="rounded-lg border border-border/70 bg-background/70 px-3 py-1.5 shadow-sm sm:px-4 sm:py-2">Healthcare</span>
-          </div>
         </div>
       </div>
     </section>
