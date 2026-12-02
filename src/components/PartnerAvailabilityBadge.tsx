@@ -1,6 +1,13 @@
 import React from 'react';
+import { useCopy } from '@/i18n';
+
+const copy = {
+  en: { partner: 'Microsoft Partner', available: 'Available for Projects' },
+  pt: { partner: 'Parceiro Microsoft', available: 'Disponível para projetos' },
+};
 
 const PartnerAvailabilityBadge = () => {
+  const t = useCopy(copy);
   return (
     <div className="surface-panel mb-5 inline-flex max-w-full flex-wrap items-center justify-center gap-1.5 rounded-full px-3 py-2 sm:mb-8 sm:gap-2 sm:px-4 sm:py-2.5">
       <div className="flex items-center gap-1">
@@ -12,11 +19,11 @@ const PartnerAvailabilityBadge = () => {
         </svg>
       </div>
       <span className="text-xs font-medium text-muted-foreground min-[390px]:text-[13px] sm:text-sm">
-        Microsoft Partner
+        {t.partner}
       </span>
       <div className="size-1.5 animate-pulse rounded-full bg-accent" />
       <span className="text-xs font-medium text-muted-foreground min-[390px]:text-[13px] sm:text-sm">
-        Available for Projects
+        {t.available}
       </span>
     </div>
   );

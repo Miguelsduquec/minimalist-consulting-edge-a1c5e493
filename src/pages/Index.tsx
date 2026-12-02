@@ -27,7 +27,7 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <SEOHead />
+      <SEOHead path="/" />
       <Navbar />
       <Hero />
       <Services />

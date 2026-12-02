@@ -3,12 +3,14 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import Index from "./pages/Index";
 import CookieConsentBanner from "./components/CookieConsentBanner";
 import CookieConsentRouteTracker from "./components/CookieConsentRouteTracker";
 import { CookieConsentProvider } from "./components/CookieConsentProvider";
+import LanguageRedirect from "./i18n/LanguageRedirect";
+import { PT_PREFIX } from "./i18n";
 const About = lazy(() => import("./pages/About"));
 const AboutD365 = lazy(() => import("./pages/AboutD365"));
 const Automate = lazy(() => import("./pages/Automate"));
@@ -34,6 +36,26 @@ const withSuspense = (node: React.ReactNode) => (
   <Suspense fallback={<RouteFallback />}>{node}</Suspense>
 );
 
+// Pages available in English (/path) and Portuguese (/pt/path).
+const localizedRoutes: { path: string; element: React.ReactNode; ptElement?: React.ReactNode }[] = [
+  { path: '/', element: <Index /> },
+  // Legacy pages: the Portuguese version sends visitors to the matching homepage section.
+  { path: '/about', element: withSuspense(<About />), ptElement: <Navigate to="/pt#about" replace /> },
+  { path: '/about-d365', element: withSuspense(<AboutD365 />) },
+  { path: '/automate', element: withSuspense(<Automate />) },
+  { path: '/contact-d365', element: withSuspense(<ContactD365 />) },
+  { path: '/crm', element: withSuspense(<Crm />) },
+  { path: '/integration-d365', element: withSuspense(<IntegrationD365 />) },
+  { path: '/migration', element: withSuspense(<Migration />) },
+  { path: '/powerapps', element: withSuspense(<PowerApps />) },
+  { path: '/services', element: withSuspense(<Services />), ptElement: <Navigate to="/pt#services" replace /> },
+  { path: '/support', element: withSuspense(<SupportD365 />) },
+  { path: '/contact', element: withSuspense(<Contact />) },
+  { path: '/privacy', element: withSuspense(<Privacy />) },
+  { path: '/terms', element: withSuspense(<Terms />) },
+  { path: '/turnkey-pp', element: withSuspense(<TurnkeyPP />) },
+];
+
 const App = () => (
   <HelmetProvider>
     <QueryClientProvider client={queryClient}>
@@ -43,27 +65,22 @@ const App = () => (
         <BrowserRouter>
           <CookieConsentProvider>
             <CookieConsentRouteTracker />
+            <LanguageRedirect />
             <Routes>
-              <Route path="/" element={<Index />} />
-              <Route path="/about" element={withSuspense(<About />)} />
-              <Route path="/about-d365" element={withSuspense(<AboutD365 />)} />
-              <Route path="/automate" element={withSuspense(<Automate />)} />
+              {localizedRoutes.flatMap(({ path, element, ptElement }) => [
+                <Route key={path} path={path} element={element} />,
+                <Route
+                  key={`pt${path}`}
+                  path={path === '/' ? PT_PREFIX : `${PT_PREFIX}${path}`}
+                  element={ptElement ?? element}
+                />,
+              ])}
               <Route path="/blog" element={withSuspense(<Blog />)} />
               <Route path="/blog/:slug" element={withSuspense(<BlogArticle />)} />
               <Route path="/blog/:year/:month/:slug" element={withSuspense(<BlogArticle />)} />
               <Route path="/blog/:category/:slug" element={withSuspense(<BlogArticle />)} />
-              <Route path="/contact-d365" element={withSuspense(<ContactD365 />)} />
-              <Route path="/crm" element={withSuspense(<Crm />)} />
               <Route path="/editorial-calendar" element={withSuspense(<EditorialCalendar />)} />
-              <Route path="/integration-d365" element={withSuspense(<IntegrationD365 />)} />
-              <Route path="/migration" element={withSuspense(<Migration />)} />
-              <Route path="/powerapps" element={withSuspense(<PowerApps />)} />
-              <Route path="/services" element={withSuspense(<Services />)} />
-              <Route path="/support" element={withSuspense(<SupportD365 />)} />
-              <Route path="/contact" element={withSuspense(<Contact />)} />
-              <Route path="/privacy" element={withSuspense(<Privacy />)} />
-              <Route path="/terms" element={withSuspense(<Terms />)} />
-              <Route path="/turnkey-pp" element={withSuspense(<TurnkeyPP />)} />
+              <Route path={`${PT_PREFIX}/*`} element={withSuspense(<NotFound />)} />
               <Route path="*" element={withSuspense(<NotFound />)} />
             </Routes>
             <CookieConsentBanner />

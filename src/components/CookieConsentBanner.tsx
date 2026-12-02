@@ -12,8 +12,62 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Switch } from '@/components/ui/switch';
+import { localizePath, useCopy, useLang } from '@/i18n';
+
+const copy = {
+  en: {
+    title: 'But first, cookies',
+    intro:
+      "We use essential cookies to keep Polped running. We'd also like to use optional cookies to measure website traffic and improve your experience, but only if you accept. Learn more about your choices in our",
+    privacy: 'Privacy Policy',
+    acceptAll: 'Accept all',
+    reject: 'Reject non-essential',
+    manage: 'Manage preferences',
+    settings: 'Cookie settings',
+    dialogTitle: 'Manage your preferences',
+    dialogDesc:
+      'Choose which optional cookies Polped can use. Necessary cookies stay enabled so the website works properly.',
+    necessaryTitle: 'Necessary cookies',
+    necessaryDesc: 'Required for core navigation, security and form handling. These are always on.',
+    alwaysOn: 'Always on',
+    analyticsTitle: 'Analytics cookies',
+    analyticsDesc: 'Helps Polped understand visits and page performance through Google Analytics 4.',
+    analyticsAria: 'Enable analytics cookies',
+    marketingTitle: 'Marketing cookies',
+    marketingDesc:
+      'Reserved for future Google Ads and remarketing activity. You can keep this off for now if you only want analytics.',
+    marketingAria: 'Enable marketing cookies',
+    save: 'Save preferences',
+  },
+  pt: {
+    title: 'Antes de mais, cookies',
+    intro:
+      'Usamos cookies essenciais para o site da Polped funcionar. Gostaríamos também de usar cookies opcionais para medir o tráfego e melhorar a sua experiência, mas só se aceitar. Saiba mais sobre as suas opções na nossa',
+    privacy: 'Política de Privacidade',
+    acceptAll: 'Aceitar todos',
+    reject: 'Rejeitar não essenciais',
+    manage: 'Gerir preferências',
+    settings: 'Definições de cookies',
+    dialogTitle: 'Gerir as suas preferências',
+    dialogDesc:
+      'Escolha que cookies opcionais a Polped pode usar. Os cookies necessários ficam sempre ativos para o site funcionar corretamente.',
+    necessaryTitle: 'Cookies necessários',
+    necessaryDesc: 'Necessários para a navegação, a segurança e o envio de formulários. Estão sempre ativos.',
+    alwaysOn: 'Sempre ativos',
+    analyticsTitle: 'Cookies de análise',
+    analyticsDesc: 'Ajudam a Polped a perceber as visitas e o desempenho das páginas através do Google Analytics 4.',
+    analyticsAria: 'Ativar cookies de análise',
+    marketingTitle: 'Cookies de marketing',
+    marketingDesc:
+      'Reservados para futuras campanhas Google Ads e remarketing. Pode mantê-los desligados se só quiser permitir a análise.',
+    marketingAria: 'Ativar cookies de marketing',
+    save: 'Guardar preferências',
+  },
+};
 
 const CookieConsentBanner = () => {
+  const t = useCopy(copy);
+  const lang = useLang();
   const {
     hasMadeChoice,
     isPreferencesOpen,
@@ -36,14 +90,12 @@ const CookieConsentBanner = () => {
               <div className="space-y-1.5">
                 <h2 className="flex items-center gap-2 text-xl font-semibold tracking-tight text-foreground sm:text-[1.75rem]">
                   <ShieldCheck className="h-4 w-4 text-primary/80" />
-                  But first, cookies
+                  {t.title}
                 </h2>
                 <p className="max-w-6xl text-sm leading-6 text-slate-700 sm:text-[0.98rem]">
-                  We use essential cookies to keep Polped running. We&apos;d also like to use
-                  optional cookies to measure website traffic and improve your experience, but only
-                  if you accept. Learn more about your choices in our{' '}
-                  <Link to="/privacy" className="font-medium text-slate-800 underline underline-offset-4 hover:text-primary">
-                    Privacy Policy
+                  {t.intro}{' '}
+                  <Link to={localizePath('/privacy', lang)} className="font-medium text-slate-800 underline underline-offset-4 hover:text-primary">
+                    {t.privacy}
                   </Link>
                   .
                 </p>
@@ -54,21 +106,21 @@ const CookieConsentBanner = () => {
                   onClick={acceptAll}
                   className="h-auto min-h-[2.65rem] rounded-2xl border border-black/10 bg-[#e8f0fd] px-3 py-2.5 whitespace-normal text-center text-[11px] leading-tight font-semibold text-foreground shadow-none hover:bg-[#dce9fd] sm:min-h-[2.85rem] sm:px-5 sm:text-sm"
                 >
-                  Accept all
+                  {t.acceptAll}
                 </Button>
                 <Button
                   variant="ghost"
                   onClick={rejectNonEssential}
                   className="h-auto min-h-[2.65rem] rounded-2xl px-2 py-2.5 whitespace-normal text-center text-[11px] leading-tight font-semibold text-foreground hover:bg-[#dce9fd]/70 sm:min-h-[2.85rem] sm:px-4 sm:text-sm"
                 >
-                  Reject non-essential
+                  {t.reject}
                 </Button>
                 <Button
                   variant="ghost"
                   onClick={openPreferences}
                   className="h-auto min-h-[2.65rem] rounded-2xl px-2 py-2.5 whitespace-normal text-center text-[11px] leading-tight font-semibold text-foreground hover:bg-[#dce9fd]/70 sm:min-h-[2.85rem] sm:px-4 sm:text-sm"
                 >
-                  Manage preferences
+                  {t.manage}
                 </Button>
               </div>
             </div>
@@ -92,15 +144,14 @@ const CookieConsentBanner = () => {
             <DialogHeader className="space-y-3 text-left">
               <div className="inline-flex w-fit items-center gap-2 rounded-full border border-border/80 bg-secondary/60 px-3 py-1 text-xs font-semibold uppercase tracking-[0.24em] text-primary">
                 <ShieldCheck className="h-3.5 w-3.5" />
-                Cookie settings
+                {t.settings}
               </div>
               <div className="space-y-2">
                 <DialogTitle className="text-2xl font-semibold tracking-tight text-foreground">
-                  Manage your preferences
+                  {t.dialogTitle}
                 </DialogTitle>
                 <DialogDescription className="text-sm leading-7 text-muted-foreground sm:text-base">
-                  Choose which optional cookies Polped can use. Necessary cookies stay enabled so
-                  the website works properly.
+                  {t.dialogDesc}
                 </DialogDescription>
               </div>
             </DialogHeader>
@@ -110,13 +161,13 @@ const CookieConsentBanner = () => {
             <div className="rounded-[1.5rem] border border-border/75 bg-secondary/30 p-4">
               <div className="flex items-start justify-between gap-4">
                 <div className="space-y-1">
-                  <h3 className="text-base font-semibold text-foreground">Necessary cookies</h3>
+                  <h3 className="text-base font-semibold text-foreground">{t.necessaryTitle}</h3>
                   <p className="text-sm leading-6 text-muted-foreground">
-                    Required for core navigation, security and form handling. These are always on.
+                    {t.necessaryDesc}
                   </p>
                 </div>
                 <span className="rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-                  Always on
+                  {t.alwaysOn}
                 </span>
               </div>
             </div>
@@ -124,15 +175,15 @@ const CookieConsentBanner = () => {
             <div className="rounded-[1.5rem] border border-border/75 bg-background/80 p-4">
               <div className="flex items-start justify-between gap-4">
                 <div className="space-y-1">
-                  <h3 className="text-base font-semibold text-foreground">Analytics cookies</h3>
+                  <h3 className="text-base font-semibold text-foreground">{t.analyticsTitle}</h3>
                   <p className="text-sm leading-6 text-muted-foreground">
-                    Helps Polped understand visits and page performance through Google Analytics 4.
+                    {t.analyticsDesc}
                   </p>
                 </div>
                 <Switch
                   checked={draftPreferences.analytics}
                   onCheckedChange={setAnalyticsPreference}
-                  aria-label="Enable analytics cookies"
+                  aria-label={t.analyticsAria}
                 />
               </div>
             </div>
@@ -140,16 +191,15 @@ const CookieConsentBanner = () => {
             <div className="rounded-[1.5rem] border border-border/75 bg-background/80 p-4">
               <div className="flex items-start justify-between gap-4">
                 <div className="space-y-1">
-                  <h3 className="text-base font-semibold text-foreground">Marketing cookies</h3>
+                  <h3 className="text-base font-semibold text-foreground">{t.marketingTitle}</h3>
                   <p className="text-sm leading-6 text-muted-foreground">
-                    Reserved for future Google Ads and remarketing activity. You can keep this off
-                    for now if you only want analytics.
+                    {t.marketingDesc}
                   </p>
                 </div>
                 <Switch
                   checked={draftPreferences.marketing}
                   onCheckedChange={setMarketingPreference}
-                  aria-label="Enable marketing cookies"
+                  aria-label={t.marketingAria}
                 />
               </div>
             </div>
@@ -158,13 +208,13 @@ const CookieConsentBanner = () => {
           <DialogFooter className="gap-2 border-t border-border/70 px-5 py-5 sm:flex-row sm:justify-between sm:px-6">
             <div className="flex flex-col gap-2 sm:flex-row">
               <Button variant="outline" onClick={rejectNonEssential}>
-                Reject non-essential
+                {t.reject}
               </Button>
               <Button variant="secondary" onClick={acceptAll}>
-                Accept all
+                {t.acceptAll}
               </Button>
             </div>
-            <Button onClick={savePreferences}>Save preferences</Button>
+            <Button onClick={savePreferences}>{t.save}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

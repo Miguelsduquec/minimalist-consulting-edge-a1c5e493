@@ -3,20 +3,60 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useCookieConsent } from '@/components/CookieConsentProvider';
 import { CONTACT_HASH, scrollToContactSection } from '@/utils/contact';
 import { scrollToSelectorWithOffset } from '@/utils/scroll';
+import { localizePath, stripLangPrefix, useCopy, useLang } from '@/i18n';
+
+const copy = {
+  en: {
+    tagline: 'Microsoft Dynamics 365 and Copilot Studio consultancy, based in Lisbon and working worldwide.',
+    company: 'Company',
+    services: 'Services',
+    caseStudies: 'Case Studies',
+    about: 'About',
+    blog: 'Blog',
+    contact: 'Contact',
+    support: 'Dynamics 365 Support',
+    automation: 'Workflow Automation',
+    turnkey: 'Turnkey Projects',
+    rights: 'All rights reserved.',
+    privacy: 'Privacy Policy',
+    terms: 'Terms of Service',
+    cookies: 'Cookie Settings',
+    footerNav: 'Footer navigation',
+  },
+  pt: {
+    tagline: 'Consultora de Microsoft Dynamics 365 e Copilot Studio, sediada em Lisboa e a trabalhar em todo o mundo.',
+    company: 'Empresa',
+    services: 'Serviços',
+    caseStudies: 'Casos de estudo',
+    about: 'Sobre',
+    blog: 'Blog',
+    contact: 'Contacto',
+    support: 'Suporte Dynamics 365',
+    automation: 'Automação de processos',
+    turnkey: 'Projetos chave na mão',
+    rights: 'Todos os direitos reservados.',
+    privacy: 'Política de Privacidade',
+    terms: 'Termos de Serviço',
+    cookies: 'Definições de cookies',
+    footerNav: 'Navegação do rodapé',
+  },
+};
 
 const Footer = () => {
+  const t = useCopy(copy);
+  const lang = useLang();
   const navigate = useNavigate();
   const location = useLocation();
   const { openPreferences } = useCookieConsent();
 
   const scrollToSection = (href: string) => {
     if (!href.startsWith('#')) {
-      navigate(href);
+      navigate(localizePath(href, lang));
       return;
     }
 
-    if (location.pathname !== '/') {
-      navigate(`/${href}`);
+    if (stripLangPrefix(location.pathname) !== '/') {
+      navigate(localizePath(`/${href}`, lang));
       return;
     }
 
@@ -29,20 +69,20 @@ const Footer = () => {
   };
 
   const companyLinks = [
-    { label: 'Services', href: '#services' },
-    { label: 'Case Studies', href: '#use-cases' },
-    { label: 'About', href: '#about' },
-    { label: 'Blog', href: '/blog' },
-    { label: 'Contact', href: CONTACT_HASH },
+    { label: t.services, href: '#services' },
+    { label: t.caseStudies, href: '#use-cases' },
+    { label: t.about, href: '#about' },
+    { label: t.blog, href: '/blog' },
+    { label: t.contact, href: CONTACT_HASH },
   ];
 
   const serviceLinks = [
     { label: 'Dynamics 365', href: '/crm' },
     { label: 'Copilot Studio', href: '#copilotstudio' },
     { label: 'Power Apps', href: '/powerapps' },
-    { label: 'Workflow Automation', href: '/automate' },
-    { label: 'Dynamics 365 Support', href: '/support' },
-    { label: 'Turnkey Projects', href: '/turnkey-pp' },
+    { label: t.automation, href: '/automate' },
+    { label: t.support, href: '/support' },
+    { label: t.turnkey, href: '/turnkey-pp' },
   ];
 
   return (
@@ -55,8 +95,7 @@ const Footer = () => {
               <span className="text-xl font-bold tracking-[0.12em] text-foreground">POLPED</span>
             </div>
             <p className="mb-5 max-w-sm text-sm leading-6 text-muted-foreground sm:text-base">
-              Microsoft Dynamics 365 and Copilot Studio consultancy, based in Lisbon and working
-              worldwide.
+              {t.tagline}
             </p>
             <div className="flex flex-col gap-1.5 text-sm text-muted-foreground">
               <a href="mailto:info@polped.com" className="w-fit transition-colors hover:text-foreground">
@@ -68,8 +107,8 @@ const Footer = () => {
             </div>
           </div>
 
-          <nav aria-label="Footer navigation" className="min-w-0">
-            <h4 className="mb-4 text-sm font-semibold text-foreground sm:text-base">Company</h4>
+          <nav aria-label={t.footerNav} className="min-w-0">
+            <h4 className="mb-4 text-sm font-semibold text-foreground sm:text-base">{t.company}</h4>
             <ul className="space-y-2.5">
               {companyLinks.map((link) => (
                 <li key={link.label}>
@@ -84,8 +123,8 @@ const Footer = () => {
             </ul>
           </nav>
 
-          <nav aria-label="Services" className="min-w-0">
-            <h4 className="mb-4 text-sm font-semibold text-foreground sm:text-base">Services</h4>
+          <nav aria-label={t.services} className="min-w-0">
+            <h4 className="mb-4 text-sm font-semibold text-foreground sm:text-base">{t.services}</h4>
             <ul className="space-y-2.5">
               {serviceLinks.map((link) => (
                 <li key={link.label}>
@@ -104,17 +143,17 @@ const Footer = () => {
         <div className="border-t border-border/80 pt-6 sm:pt-8">
           <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs text-muted-foreground sm:text-sm">
-              &copy; {new Date().getFullYear()} Polped. All rights reserved.
+              &copy; {new Date().getFullYear()} Polped. {t.rights}
             </p>
             <div className="flex flex-wrap gap-x-4 gap-y-2 sm:gap-x-6">
-              <a href="/privacy" className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm">Privacy Policy</a>
-              <a href="/terms" className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm">Terms of Service</a>
+              <a href={localizePath('/privacy', lang)} className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm">{t.privacy}</a>
+              <a href={localizePath('/terms', lang)} className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm">{t.terms}</a>
               <button
                 type="button"
                 onClick={openPreferences}
                 className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm"
               >
-                Cookie Settings
+                {t.cookies}
               </button>
             </div>
           </div>

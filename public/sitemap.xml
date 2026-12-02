@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset
   xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd"
 >
@@ -9,6 +10,18 @@
     <lastmod>2026-05-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polped.com/"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.polped.com/pt"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polped.com/"/>
+  </url>
+  <url>
+    <loc>https://www.polped.com/pt</loc>
+    <lastmod>2026-05-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polped.com/"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.polped.com/pt"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polped.com/"/>
   </url>
   <url>
     <loc>https://www.polped.com/about</loc>
@@ -27,54 +40,162 @@
     <lastmod>2026-07-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polped.com/crm"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.polped.com/pt/crm"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polped.com/crm"/>
+  </url>
+  <url>
+    <loc>https://www.polped.com/pt/crm</loc>
+    <lastmod>2026-07-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polped.com/crm"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.polped.com/pt/crm"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polped.com/crm"/>
   </url>
   <url>
     <loc>https://www.polped.com/migration</loc>
     <lastmod>2026-07-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polped.com/migration"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.polped.com/pt/migration"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polped.com/migration"/>
+  </url>
+  <url>
+    <loc>https://www.polped.com/pt/migration</loc>
+    <lastmod>2026-07-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polped.com/migration"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.polped.com/pt/migration"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polped.com/migration"/>
   </url>
   <url>
     <loc>https://www.polped.com/powerapps</loc>
     <lastmod>2026-07-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polped.com/powerapps"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.polped.com/pt/powerapps"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polped.com/powerapps"/>
+  </url>
+  <url>
+    <loc>https://www.polped.com/pt/powerapps</loc>
+    <lastmod>2026-07-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polped.com/powerapps"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.polped.com/pt/powerapps"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polped.com/powerapps"/>
   </url>
   <url>
     <loc>https://www.polped.com/support</loc>
     <lastmod>2026-07-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polped.com/support"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.polped.com/pt/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polped.com/support"/>
+  </url>
+  <url>
+    <loc>https://www.polped.com/pt/support</loc>
+    <lastmod>2026-07-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polped.com/support"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.polped.com/pt/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polped.com/support"/>
   </url>
   <url>
     <loc>https://www.polped.com/contact-d365</loc>
     <lastmod>2026-07-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polped.com/contact-d365"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.polped.com/pt/contact-d365"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polped.com/contact-d365"/>
+  </url>
+  <url>
+    <loc>https://www.polped.com/pt/contact-d365</loc>
+    <lastmod>2026-07-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polped.com/contact-d365"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.polped.com/pt/contact-d365"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polped.com/contact-d365"/>
   </url>
   <url>
     <loc>https://www.polped.com/about-d365</loc>
     <lastmod>2026-07-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polped.com/about-d365"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.polped.com/pt/about-d365"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polped.com/about-d365"/>
+  </url>
+  <url>
+    <loc>https://www.polped.com/pt/about-d365</loc>
+    <lastmod>2026-07-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polped.com/about-d365"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.polped.com/pt/about-d365"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polped.com/about-d365"/>
   </url>
   <url>
     <loc>https://www.polped.com/integration-d365</loc>
     <lastmod>2026-07-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polped.com/integration-d365"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.polped.com/pt/integration-d365"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polped.com/integration-d365"/>
+  </url>
+  <url>
+    <loc>https://www.polped.com/pt/integration-d365</loc>
+    <lastmod>2026-07-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polped.com/integration-d365"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.polped.com/pt/integration-d365"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polped.com/integration-d365"/>
   </url>
   <url>
     <loc>https://www.polped.com/turnkey-pp</loc>
     <lastmod>2026-07-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polped.com/turnkey-pp"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.polped.com/pt/turnkey-pp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polped.com/turnkey-pp"/>
+  </url>
+  <url>
+    <loc>https://www.polped.com/pt/turnkey-pp</loc>
+    <lastmod>2026-07-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polped.com/turnkey-pp"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.polped.com/pt/turnkey-pp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polped.com/turnkey-pp"/>
   </url>
   <url>
     <loc>https://www.polped.com/automate</loc>
     <lastmod>2026-07-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polped.com/automate"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.polped.com/pt/automate"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polped.com/automate"/>
+  </url>
+  <url>
+    <loc>https://www.polped.com/pt/automate</loc>
+    <lastmod>2026-07-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polped.com/automate"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.polped.com/pt/automate"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polped.com/automate"/>
   </url>
   <url>
     <loc>https://www.polped.com/blog</loc>
@@ -87,12 +208,36 @@
     <lastmod>2026-05-14</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polped.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.polped.com/pt/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polped.com/privacy"/>
+  </url>
+  <url>
+    <loc>https://www.polped.com/pt/privacy</loc>
+    <lastmod>2026-05-14</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polped.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.polped.com/pt/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polped.com/privacy"/>
   </url>
   <url>
     <loc>https://www.polped.com/terms</loc>
     <lastmod>2026-05-14</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polped.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.polped.com/pt/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polped.com/terms"/>
+  </url>
+  <url>
+    <loc>https://www.polped.com/pt/terms</loc>
+    <lastmod>2026-05-14</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.polped.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.polped.com/pt/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.polped.com/terms"/>
   </url>
   <url>
     <loc>https://www.polped.com/blog/2026/05/when-erp-is-not-enough</loc>

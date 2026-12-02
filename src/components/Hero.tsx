@@ -5,6 +5,26 @@ import { scrollToContactSection } from '@/utils/contact';
 import PartnerAvailabilityBadge from '@/components/PartnerAvailabilityBadge';
 import { scrollToSelectorWithOffset } from '@/utils/scroll';
 import LogoCarousel from '@/components/LogoCarousel';
+import { useCopy } from '@/i18n';
+
+const copy = {
+  en: {
+    title: 'Make Microsoft work for your business.',
+    subtitle:
+      'Polped implements, extends and supports Microsoft Dynamics 365 and Copilot Studio. Miguel Duque leads every engagement personally, from the first call to go-live.',
+    contact: 'Contact Polped',
+    explore: 'Explore Services',
+    trusted: 'Trusted by enterprise environments across multiple industries',
+  },
+  pt: {
+    title: 'A Microsoft a trabalhar pelo seu negócio.',
+    subtitle:
+      'A Polped implementa, desenvolve e dá suporte a Microsoft Dynamics 365 e Copilot Studio. O Miguel Duque lidera pessoalmente cada projeto, da primeira chamada ao go-live.',
+    contact: 'Contactar a Polped',
+    explore: 'Ver serviços',
+    trusted: 'A confiança de grandes empresas em vários setores',
+  },
+};
 
 // Client logos (files in /public/images/clients). `size` sets the rendered height per logo.
 const clients: { name: string; logo: string; size: string }[] = [
@@ -16,6 +36,7 @@ const clients: { name: string; logo: string; size: string }[] = [
 ];
 
 const Hero = () => {
+  const t = useCopy(copy);
   const scrollToServices = () => {
     scrollToSelectorWithOffset('#services');
   };
@@ -38,12 +59,11 @@ const Hero = () => {
         <PartnerAvailabilityBadge />
 
         <h1 className="mx-auto mb-5 max-w-[14ch] px-1 sm:max-w-[20ch] text-[clamp(2.3rem,9vw,4.5rem)] font-bold leading-[1.02] tracking-tight text-foreground sm:mb-7 sm:px-2 lg:text-[4.5rem]">
-          Make Microsoft work for your business.
+          {t.title}
         </h1>
 
         <p className="mx-auto mb-8 max-w-[34rem] px-2 sm:max-w-[42rem] text-[clamp(1.02rem,3.9vw,1.25rem)] leading-relaxed text-muted-foreground sm:mb-10">
-          Polped implements, extends and supports Microsoft Dynamics 365 and Copilot Studio. Miguel Duque
-          leads every engagement personally, from the first call to go-live.
+          {t.subtitle}
         </p>
 
         <div className="mx-auto flex w-full max-w-[21rem] flex-col items-stretch justify-center gap-3 px-1 min-[390px]:max-w-[22rem] min-[430px]:max-w-[24rem] sm:max-w-none sm:flex-row sm:items-center sm:gap-4 sm:px-2">
@@ -53,7 +73,7 @@ const Hero = () => {
             onClick={() => scrollToContactSection()}
           >
             <Calendar className="mr-2 h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0" />
-            <span className="whitespace-normal sm:whitespace-nowrap">Contact Polped</span>
+            <span className="whitespace-normal sm:whitespace-nowrap">{t.contact}</span>
             <ArrowRight className="ml-2 h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0" />
           </Button>
           <Button 
@@ -62,13 +82,13 @@ const Hero = () => {
             className="w-full rounded-lg border-primary/15 bg-background/80 px-4 py-4 text-sm font-medium leading-tight text-foreground shadow-sm hover:bg-background min-[390px]:text-base sm:w-auto sm:px-6 sm:py-5 md:px-8 md:py-6 md:text-lg"
             onClick={scrollToServices}
           >
-            <span className="whitespace-normal sm:whitespace-nowrap">Explore Services</span>
+            <span className="whitespace-normal sm:whitespace-nowrap">{t.explore}</span>
           </Button>
         </div>
 
         <div className="mt-10 border-t border-border/50 px-2 pt-6 sm:mt-16 sm:pt-8">
           <p className="mb-4 text-xs text-muted-foreground min-[390px]:text-sm sm:mb-6">
-            Trusted by enterprise environments across multiple industries
+            {t.trusted}
           </p>
           {/* Mobile: single-line carousel that loops and can be swiped */}
           <LogoCarousel

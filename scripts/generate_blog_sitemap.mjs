@@ -10,13 +10,38 @@ const tempDir = await mkdtemp(path.join(os.tmpdir(), 'polped-sitemap-'));
 const bundlePath = path.join(tempDir, 'sitemap-bundle.mjs');
 const outputPath = path.join(projectRoot, 'public', 'sitemap.xml');
 
+// Pages that exist in English (/path) and Portuguese (/pt/path).
+const localizedRoutes = [
+  { path: '/', changefreq: 'weekly', priority: '1.0' },
+  { path: '/crm', changefreq: 'monthly', priority: '0.9' },
+  { path: '/migration', changefreq: 'monthly', priority: '0.8' },
+  { path: '/powerapps', changefreq: 'monthly', priority: '0.8' },
+  { path: '/support', changefreq: 'monthly', priority: '0.8' },
+  { path: '/contact-d365', changefreq: 'monthly', priority: '0.8' },
+  { path: '/about-d365', changefreq: 'monthly', priority: '0.8' },
+  { path: '/integration-d365', changefreq: 'monthly', priority: '0.8' },
+  { path: '/turnkey-pp', changefreq: 'monthly', priority: '0.8' },
+  { path: '/automate', changefreq: 'monthly', priority: '0.8' },
+  { path: '/privacy', changefreq: 'yearly', priority: '0.3' },
+  { path: '/terms', changefreq: 'yearly', priority: '0.3' },
+];
+
+const enUrl = (routePath) => `${siteUrl}${routePath}`;
+const ptUrl = (routePath) => `${siteUrl}/pt${routePath === '/' ? '' : routePath}`;
+const alternateLinks = (routePath) => [
+  `    <xhtml:link rel="alternate" hreflang="en" href="${enUrl(routePath)}"/>`,
+  `    <xhtml:link rel="alternate" hreflang="pt-PT" href="${ptUrl(routePath)}"/>`,
+  `    <xhtml:link rel="alternate" hreflang="x-default" href="${enUrl(routePath)}"/>`,
+];
+
 const baseRoutes = [
-  { loc: `${siteUrl}/`, changefreq: 'weekly', priority: '1.0' },
+  ...localizedRoutes.flatMap((route) => [
+    { ...route, loc: enUrl(route.path), alternates: alternateLinks(route.path) },
+    { ...route, loc: ptUrl(route.path), alternates: alternateLinks(route.path) },
+  ]),
   { loc: `${siteUrl}/about`, changefreq: 'monthly', priority: '0.8' },
   { loc: `${siteUrl}/services`, changefreq: 'monthly', priority: '0.9' },
   { loc: `${siteUrl}/blog`, changefreq: 'weekly', priority: '0.9' },
-  { loc: `${siteUrl}/privacy`, changefreq: 'yearly', priority: '0.3' },
-  { loc: `${siteUrl}/terms`, changefreq: 'yearly', priority: '0.3' },
 ];
 
 try {
@@ -49,6 +74,7 @@ try {
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset',
     '  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
+    '  xmlns:xhtml="http://www.w3.org/1999/xhtml"',
     '  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"',
     '  xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd"',
     '>',
@@ -59,6 +85,7 @@ try {
         `    <lastmod>${latestLastModified}</lastmod>`,
         `    <changefreq>${route.changefreq}</changefreq>`,
         `    <priority>${route.priority}</priority>`,
+        ...(route.alternates ?? []),
         '  </url>',
       ].join('\n'),
     ),

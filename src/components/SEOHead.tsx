@@ -1,5 +1,6 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
+import { absoluteUrl, useLang } from '@/i18n';
 
 interface SEOHeadProps {
   title?: string;
@@ -19,15 +20,38 @@ interface SEOHeadProps {
   language?: 'pt-PT' | 'en';
   structuredData?: object | object[];
   includeDefaultStructuredData?: boolean;
+  /**
+   * Page path without language prefix (e.g. "/crm"). When set, the page is treated as
+   * available in English and Portuguese: canonical, og:url, language and hreflang
+   * alternates are derived from the current route.
+   */
+  path?: string;
 }
 
+const DEFAULTS = {
+  en: {
+    title: 'POLPED | Microsoft Dynamics 365 & Intelligent Automation Consulting',
+    description:
+      'Microsoft Dynamics 365 and Intelligent Automation consulting for B2B operations. Polped designs scalable solutions across Power Platform, Power Automate, Azure integrations and process automation.',
+    keywords:
+      'polped, microsoft dynamics 365 consulting, intelligent automation consulting, power platform consultant, power automate consulting, azure integrations, process automation consulting, dynamics 365 field service, dynamics 365 sales, enterprise automation solutions',
+  },
+  pt: {
+    title: 'POLPED | Consultoria Microsoft Dynamics 365 e Copilot Studio',
+    description:
+      'Consultoria em Microsoft Dynamics 365, Copilot Studio e automação para empresas. A Polped implementa, desenvolve e dá suporte a soluções Dynamics 365, Power Platform e Power Automate.',
+    keywords:
+      'polped, consultoria microsoft dynamics 365, consultor dynamics 365 portugal, copilot studio, consultoria power platform, power automate, automação de processos, dynamics 365 sales, dynamics 365 field service, parceiro microsoft lisboa',
+  },
+};
+
 const SEOHead: React.FC<SEOHeadProps> = ({
-  title = "POLPED | Microsoft Dynamics 365 & Intelligent Automation Consulting",
-  description = "Microsoft Dynamics 365 and Intelligent Automation consulting for B2B operations. Polped designs scalable solutions across Power Platform, Power Automate, Azure integrations and process automation.",
-  keywords = "polped, microsoft dynamics 365 consulting, intelligent automation consulting, power platform consultant, power automate consulting, azure integrations, process automation consulting, dynamics 365 field service, dynamics 365 sales, enterprise automation solutions",
+  title: titleProp,
+  description: descriptionProp,
+  keywords: keywordsProp,
   image = "https://www.polped.com/logo-polped.png",
   imageAlt = 'Polped logo',
-  url = "https://www.polped.com",
+  url: urlProp,
   type = "website",
   canonicalUrl,
   robots = 'index,follow,max-image-preview:large',
@@ -36,12 +60,29 @@ const SEOHead: React.FC<SEOHeadProps> = ({
   publishedTime,
   modifiedTime,
   tags = [],
-  language = 'en',
+  language: languageProp,
   structuredData,
   includeDefaultStructuredData = true,
+  path,
 }) => {
+  const routeLang = useLang();
+  const isLocalized = path !== undefined;
+  const lang = isLocalized ? routeLang : languageProp === 'pt-PT' ? 'pt' : 'en';
+  const language = isLocalized ? (lang === 'pt' ? 'pt-PT' : 'en') : languageProp ?? 'en';
+  const defaults = DEFAULTS[lang];
+  const title = titleProp ?? defaults.title;
+  const description = descriptionProp ?? defaults.description;
+  const keywords = keywordsProp ?? defaults.keywords;
+  const url = isLocalized ? absoluteUrl(path, lang) : urlProp ?? 'https://www.polped.com';
+  const alternates = isLocalized
+    ? [
+        { hrefLang: 'en', href: absoluteUrl(path, 'en') },
+        { hrefLang: 'pt-PT', href: absoluteUrl(path, 'pt') },
+        { hrefLang: 'x-default', href: absoluteUrl(path, 'en') },
+      ]
+    : [];
   const brandLogo = "https://www.polped.com/favicon-polped.png";
-  const resolvedCanonicalUrl = canonicalUrl || url;
+  const resolvedCanonicalUrl = isLocalized ? url : canonicalUrl || url;
   const ogLocale = language === 'pt-PT' ? 'pt_PT' : 'en_GB';
   const htmlLang = language === 'pt-PT' ? 'pt-PT' : 'en';
 
@@ -226,6 +267,12 @@ const SEOHead: React.FC<SEOHeadProps> = ({
       <meta name="twitter:image:alt" content={imageAlt} />
 
       <link rel="canonical" href={resolvedCanonicalUrl} />
+      {alternates.map((alternate) => (
+        <link key={alternate.hrefLang} rel="alternate" hrefLang={alternate.hrefLang} href={alternate.href} />
+      ))}
+      {isLocalized ? (
+        <meta property="og:locale:alternate" content={lang === 'pt' ? 'en_GB' : 'pt_PT'} />
+      ) : null}
 
       <meta name="geo.region" content="PT" />
       <meta name="geo.placename" content="Lisbon" />

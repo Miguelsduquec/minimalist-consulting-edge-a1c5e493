@@ -4,11 +4,88 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { CONTACT_HASH, CONTACT_ROUTE, scrollToContactSection } from '@/utils/contact';
 import { scrollToSelectorWithOffset } from '@/utils/scroll';
+import { localizePath, storeLang, stripLangPrefix, useCopy, useLang, type Lang } from '@/i18n';
+
+const copy = {
+  en: {
+    home: 'Home',
+    services: 'Services',
+    caseStudies: 'Case Studies',
+    about: 'About',
+    blog: 'Blog',
+    contact: 'Contact',
+    contactCta: 'Contact Polped',
+    partner: 'Microsoft Partner',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+    homeLabel: 'Polped home',
+    language: 'Language',
+  },
+  pt: {
+    home: 'Início',
+    services: 'Serviços',
+    caseStudies: 'Casos de estudo',
+    about: 'Sobre',
+    blog: 'Blog',
+    contact: 'Contacto',
+    contactCta: 'Contactar a Polped',
+    partner: 'Parceiro Microsoft',
+    openMenu: 'Abrir menu',
+    closeMenu: 'Fechar menu',
+    homeLabel: 'Página inicial da Polped',
+    language: 'Idioma',
+  },
+};
+
+const LanguageSwitch = ({
+  lang,
+  label,
+  onChange,
+}: {
+  lang: Lang;
+  label: string;
+  onChange: (lang: Lang) => void;
+}) => (
+  <div
+    role="group"
+    aria-label={label}
+    className="flex h-10 items-center rounded-xl border border-border/80 bg-background/80 p-1 text-xs font-semibold"
+  >
+    {(['pt', 'en'] as const).map((option) => (
+      <button
+        key={option}
+        type="button"
+        lang={option === 'pt' ? 'pt-PT' : 'en'}
+        aria-pressed={lang === option}
+        onClick={() => onChange(option)}
+        className={`h-full rounded-lg px-2.5 uppercase transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+          lang === option
+            ? 'bg-foreground text-background'
+            : 'text-muted-foreground hover:text-foreground'
+        }`}
+      >
+        {option}
+      </button>
+    ))}
+  </div>
+);
 
 const Navbar = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
+  const lang = useLang();
+  const t = useCopy(copy);
+  const basePath = stripLangPrefix(location.pathname);
+  const homePath = localizePath('/', lang);
+  const goTo = (path: string) => navigate(localizePath(path, lang));
+
+  const switchLanguage = (next: Lang) => {
+    if (next === lang) return;
+    storeLang(next);
+    setMenuOpen(false);
+    navigate(`${localizePath(basePath, next)}${location.search}${location.hash}`);
+  };
 
   // Close the mobile menu on route change, on Escape, and when resizing to desktop.
   useEffect(() => {
@@ -43,7 +120,7 @@ const Navbar = () => {
   };
 
   useEffect(() => {
-    if (location.pathname === '/' && location.hash) {
+    if (basePath === '/' && location.hash) {
       const timer = window.setTimeout(() => scrollToHash(location.hash), 80);
       return () => window.clearTimeout(timer);
     }
@@ -52,8 +129,8 @@ const Navbar = () => {
   }, [location.hash, location.pathname]);
 
   const scrollToHero = () => {
-    if (location.pathname !== '/') {
-      navigate('/');
+    if (basePath !== '/') {
+      navigate(homePath);
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -75,31 +152,31 @@ const Navbar = () => {
     }
 
     if (href.startsWith('#')) {
-      if (location.pathname !== '/') {
-        navigate(`/${href}`);
+      if (basePath !== '/') {
+        goTo(`/${href}`);
       } else {
         scrollToHash(href);
       }
     } else {
-      navigate(href);
+      goTo(href);
     }
   };
 
   const scrollToContact = () => {
-    if (location.pathname !== '/') {
-      navigate(CONTACT_ROUTE);
+    if (basePath !== '/') {
+      goTo(CONTACT_ROUTE);
     } else {
       scrollToContactSection();
     }
   };
 
   const navItems = [
-    { name: 'Home', href: '#', action: scrollToHero },
-    { name: 'Services', href: '#services' },
-    { name: 'Case Studies', href: '#use-cases' },
-    { name: 'About', href: '#about' },
-    { name: 'Blog', href: '/blog', action: scrollToBlogTop },
-    { name: 'Contact', href: CONTACT_ROUTE, action: scrollToContact },
+    { name: t.home, href: '#', action: scrollToHero },
+    { name: t.services, href: '#services' },
+    { name: t.caseStudies, href: '#use-cases' },
+    { name: t.about, href: '#about' },
+    { name: t.blog, href: '/blog', action: scrollToBlogTop },
+    { name: t.contact, href: CONTACT_ROUTE, action: scrollToContact },
   ];
 
   const handleNavClick = (href: string, action?: () => void) => {
@@ -120,7 +197,7 @@ const Navbar = () => {
           <button
             onClick={scrollToHero}
             className="group flex min-w-0 items-center gap-2.5 rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            aria-label="Polped home"
+            aria-label={t.homeLabel}
           >
             <img src="/logo-polped.png" alt="" className="h-9 w-auto sm:h-10" />
             <span className="truncate text-base font-bold tracking-[0.16em] text-foreground transition-colors duration-200 group-hover:text-primary sm:text-lg">
@@ -134,7 +211,7 @@ const Navbar = () => {
               <rect y="12" width="11" height="11" fill="#00A4EF"/>
               <rect x="12" y="12" width="11" height="11" fill="#FFB900"/>
             </svg>
-            <span className="text-[11px] text-muted-foreground">Microsoft Partner</span>
+            <span className="text-[11px] text-muted-foreground">{t.partner}</span>
           </div>
         </div>
 
@@ -158,14 +235,15 @@ const Navbar = () => {
             className="hidden h-10 px-4 text-sm shadow-sm sm:inline-flex xl:px-5"
             onClick={handleContactClick}
           >
-            Contact Polped
+            {t.contactCta}
           </Button>
+          <LanguageSwitch lang={lang} label={t.language} onChange={switchLanguage} />
           <button
             type="button"
             onClick={() => setMenuOpen((open) => !open)}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-label={menuOpen ? t.closeMenu : t.openMenu}
             className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border/80 bg-background/80 text-foreground transition-colors hover:bg-secondary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -198,7 +276,7 @@ const Navbar = () => {
               ))}
               <li className="mt-2 border-t border-border/70 pt-4 pb-1">
                 <Button className="h-12 w-full text-base" onClick={handleContactClick}>
-                  Contact Polped
+                  {t.contactCta}
                 </Button>
               </li>
             </ul>

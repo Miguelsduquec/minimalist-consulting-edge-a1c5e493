@@ -10,9 +10,9 @@ import { ArrowRight, CheckCircle2, LucideIcon } from 'lucide-react';
 import { CONTACT_ROUTE } from '@/utils/contact';
 import PartnerAvailabilityBadge from '@/components/PartnerAvailabilityBadge';
 import GradientHeadline from '@/components/GradientHeadline';
+import { absoluteUrl, localizePath, useLang } from '@/i18n';
 
-type DynamicsLandingPageProps = {
-  pageUrl: string;
+export type DynamicsLandingContent = {
   title: string;
   seoTitle: string;
   description: string;
@@ -29,11 +29,20 @@ type DynamicsLandingPageProps = {
   detailItems: string[];
   serviceName: string;
   serviceType: string;
-  detailIcon: LucideIcon;
 };
 
-const DynamicsLandingPage = ({
-  pageUrl,
+type DynamicsLandingPageProps = {
+  /** Path without language prefix, e.g. "/crm". */
+  path: string;
+  detailIcon: LucideIcon;
+  en: DynamicsLandingContent;
+  pt: DynamicsLandingContent;
+};
+
+const DynamicsLandingPage = ({ path, detailIcon: DetailIcon, en, pt }: DynamicsLandingPageProps) => {
+  const lang = useLang();
+  const pageUrl = absoluteUrl(path, lang);
+  const {
   title,
   seoTitle,
   description,
@@ -50,8 +59,7 @@ const DynamicsLandingPage = ({
   detailItems,
   serviceName,
   serviceType,
-  detailIcon: DetailIcon,
-}: DynamicsLandingPageProps) => {
+  } = lang === 'pt' ? pt : en;
   const structuredData = [
     {
       '@context': 'https://schema.org',
@@ -83,6 +91,7 @@ const DynamicsLandingPage = ({
         '@id': 'https://www.polped.com/#organization',
       },
       areaServed: ['Portugal', 'Europe', 'United Kingdom', 'United States'],
+      inLanguage: lang === 'pt' ? 'pt-PT' : 'en',
     },
   ];
 
@@ -95,6 +104,7 @@ const DynamicsLandingPage = ({
         canonicalUrl={pageUrl}
         keywords={keywords}
         structuredData={structuredData}
+        path={path}
       />
       <Navbar />
 
@@ -127,7 +137,7 @@ const DynamicsLandingPage = ({
                   size="lg"
                   className="w-full rounded-lg px-4 py-4 text-sm font-medium leading-tight shadow-lg transition-all hover:-translate-y-0.5 min-[390px]:text-base sm:w-auto sm:px-6 sm:py-5 md:px-8 md:py-6 md:text-lg"
                 >
-                  <Link to={CONTACT_ROUTE}>
+                  <Link to={localizePath(CONTACT_ROUTE, lang)}>
                     <span className="whitespace-normal sm:whitespace-nowrap">{primaryCtaLabel}</span>
                     <ArrowRight className="ml-2 h-4 w-4 flex-shrink-0 sm:h-5 sm:w-5" />
                   </Link>

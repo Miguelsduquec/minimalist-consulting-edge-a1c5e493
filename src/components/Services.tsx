@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ArrowRight, Bot, Settings, Building2 } from "lucide-react";
 import { scrollToContactSection } from "@/utils/contact";
+import { localizePath, useCopy, useLang } from "@/i18n";
 
 type Service = {
   icon: React.ElementType;
@@ -15,37 +16,83 @@ type Service = {
   anchorId?: string;
 };
 
+type ServiceCopy = Omit<Service, 'icon' | 'href' | 'anchorId'>;
+
+const serviceMeta = [
+  { icon: Building2, href: '/crm' },
+  { icon: Bot, href: '/automate', anchorId: 'copilotstudio' },
+  { icon: Settings, href: '/powerapps' },
+];
+
+const copy: Record<'en' | 'pt', { heading: string; intro: string; cta: string; services: ServiceCopy[] }> = {
+  en: {
+    heading: 'Services',
+    intro:
+      'Practical Microsoft solutions focused on business outcomes — speed, reliability, and systems your teams actually use.',
+    cta: 'Contact us',
+    services: [
+      {
+        title: 'Dynamics 365',
+        description:
+          'Implementation, extension and support of Dynamics 365 Sales, Customer Service and Field Service, so your teams work from one reliable system.',
+        includes: ['Sales & pipeline', 'Field Service', 'Customisation & plugins', 'Support & evolution'],
+        linkLabel: 'Dynamics 365 solutions',
+      },
+      {
+        title: 'Copilot Studio & Automation',
+        description:
+          'AI agents and Power Automate flows that take repetitive requests and manual steps off your team, connected to your Dataverse data.',
+        includes: ['Copilot Studio agents', 'Power Automate', 'Monitoring & governance'],
+        linkLabel: 'Automation details',
+      },
+      {
+        title: 'Power Platform',
+        description:
+          'Model-driven and canvas Power Apps on Dataverse, built with security and long-term maintenance in mind.',
+        includes: ['Power Apps', 'Dataverse & security', 'Microsoft 365 & Azure integrations'],
+        linkLabel: 'Power Apps details',
+      },
+    ],
+  },
+  pt: {
+    heading: 'Serviços',
+    intro:
+      'Soluções Microsoft práticas, focadas em resultados: rapidez, fiabilidade e sistemas que as suas equipas usam de facto.',
+    cta: 'Fale connosco',
+    services: [
+      {
+        title: 'Dynamics 365',
+        description:
+          'Implementação, desenvolvimento e suporte de Dynamics 365 Sales, Customer Service e Field Service, para que as suas equipas trabalhem num único sistema fiável.',
+        includes: ['Vendas e pipeline', 'Field Service', 'Personalização e plugins', 'Suporte e evolução'],
+        linkLabel: 'Soluções Dynamics 365',
+      },
+      {
+        title: 'Copilot Studio e Automação',
+        description:
+          'Agentes de IA e fluxos Power Automate que tiram à sua equipa pedidos repetitivos e passos manuais, ligados aos seus dados no Dataverse.',
+        includes: ['Agentes Copilot Studio', 'Power Automate', 'Monitorização e governação'],
+        linkLabel: 'Saber mais sobre automação',
+      },
+      {
+        title: 'Power Platform',
+        description:
+          'Power Apps model-driven e canvas sobre Dataverse, construídas com segurança e manutenção a longo prazo em mente.',
+        includes: ['Power Apps', 'Dataverse e segurança', 'Integrações Microsoft 365 e Azure'],
+        linkLabel: 'Saber mais sobre Power Apps',
+      },
+    ],
+  },
+};
+
 const Services = () => {
-  const services: Service[] = [
-    {
-      icon: Building2,
-      title: "Dynamics 365",
-      description:
-        "Implementation, extension and support of Dynamics 365 Sales, Customer Service and Field Service, so your teams work from one reliable system.",
-      includes: ["Sales & pipeline", "Field Service", "Customisation & plugins", "Support & evolution"],
-      href: "/crm",
-      linkLabel: "Dynamics 365 solutions",
-    },
-    {
-      icon: Bot,
-      title: "Copilot Studio & Automation",
-      description:
-        "AI agents and Power Automate flows that take repetitive requests and manual steps off your team, connected to your Dataverse data.",
-      includes: ["Copilot Studio agents", "Power Automate", "Monitoring & governance"],
-      href: "/automate",
-      linkLabel: "Automation details",
-      anchorId: "copilotstudio",
-    },
-    {
-      icon: Settings,
-      title: "Power Platform",
-      description:
-        "Model-driven and canvas Power Apps on Dataverse, built with security and long-term maintenance in mind.",
-      includes: ["Power Apps", "Dataverse & security", "Microsoft 365 & Azure integrations"],
-      href: "/powerapps",
-      linkLabel: "Power Apps details",
-    },
-  ];
+  const t = useCopy(copy);
+  const lang = useLang();
+  const services: Service[] = t.services.map((service, index) => ({
+    ...service,
+    ...serviceMeta[index],
+    href: localizePath(serviceMeta[index].href, lang),
+  }));
 
   return (
     <section
@@ -55,11 +102,10 @@ const Services = () => {
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-14 sm:mb-16">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">
-            Services
+            {t.heading}
           </h2>
           <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto">
-            Practical Microsoft solutions focused on business outcomes — speed,
-            reliability, and systems your teams actually use.
+            {t.intro}
           </p>
         </div>
 
@@ -93,7 +139,7 @@ const Services = () => {
                   </CardHeader>
 
                   <CardContent className="flex flex-1 flex-col p-5 pt-5 sm:p-6 sm:pt-5">
-                    <ul className="flex flex-wrap gap-2" aria-label={`${service.title} includes`}>
+                    <ul className="flex flex-wrap gap-2" aria-label={service.title}>
                       {service.includes.map((item) => (
                         <li
                           key={item}
@@ -119,7 +165,7 @@ const Services = () => {
                         className="h-auto w-full justify-between border-border/80 bg-background/80 px-4 py-3 text-left text-xs leading-6 hover:bg-background sm:text-sm md:text-base"
                         onClick={() => scrollToContactSection()}
                       >
-                        Contact us
+                        {t.cta}
                         <ArrowRight className="ml-2 h-4 w-4" />
                       </Button>
                     </div>
