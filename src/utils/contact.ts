@@ -13,8 +13,11 @@ export const normalizeContactHref = (href: string) => {
   return href;
 };
 
+const CONTACT_FORM_SELECTOR = '#contact-form';
+
 export const scrollToContactSection = (behavior: ScrollBehavior = 'smooth') => {
   return (
+    scrollToSelectorWithOffset(CONTACT_FORM_SELECTOR, behavior) ||
     scrollToSelectorWithOffset(CONTACT_HASH, behavior) ||
     scrollToSelectorWithOffset(LEGACY_CALENDLY_HASH, behavior)
   );

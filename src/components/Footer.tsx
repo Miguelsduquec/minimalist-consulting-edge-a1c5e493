@@ -210,7 +210,7 @@ const Footer = () => {
         <div className="border-t border-border/80 pt-6 sm:pt-8">
           <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs text-muted-foreground sm:text-sm">
-              &copy; 2025 POLPED. All rights reserved.
+              &copy; {new Date().getFullYear()} Polped. All rights reserved.
             </p>
             <div className="flex flex-wrap gap-x-4 gap-y-2 sm:gap-x-6">
               <a href="/privacy" className="text-xs text-muted-foreground transition-colors hover:text-foreground sm:text-sm">Privacy Policy</a>

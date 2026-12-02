@@ -211,7 +211,7 @@ const CTA = () => {
 
             <div className="relative flex h-full flex-col">
               <div className="space-y-3 lg:space-y-3">
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-primary sm:text-sm sm:tracking-[0.28em]">
+                <p className="text-sm font-semibold text-primary">
                   Contact
                 </p>
                 <div className="space-y-2.5 lg:space-y-2.5">
@@ -236,7 +236,7 @@ const CTA = () => {
                     <MapPin className="h-4 w-4 sm:h-5 sm:w-5" />
                   </span>
                   <span className="min-w-0 space-y-1">
-                    <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground sm:text-sm sm:tracking-[0.18em]">
+                    <span className="block text-xs font-medium text-muted-foreground sm:text-sm">
                       Office
                     </span>
                     <span className="block text-sm font-medium text-foreground sm:text-base">
@@ -256,7 +256,7 @@ const CTA = () => {
                     <Phone className="h-4 w-4 sm:h-5 sm:w-5" />
                   </span>
                   <span className="min-w-0 space-y-1">
-                    <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground sm:text-sm sm:tracking-[0.18em]">
+                    <span className="block text-xs font-medium text-muted-foreground sm:text-sm">
                       Phone
                     </span>
                     <span className="block text-sm font-medium text-foreground sm:text-base">{CONTACT_PHONE}</span>
@@ -271,7 +271,7 @@ const CTA = () => {
                     <Mail className="h-4 w-4 sm:h-5 sm:w-5" />
                   </span>
                   <span className="min-w-0 space-y-1">
-                    <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground sm:text-sm sm:tracking-[0.18em]">
+                    <span className="block text-xs font-medium text-muted-foreground sm:text-sm">
                       Email
                     </span>
                     <span className="block break-all text-sm font-medium text-foreground sm:text-base">
@@ -309,9 +309,12 @@ const CTA = () => {
             </div>
           </div>
 
-          <div className="surface-panel-strong rounded-[1.5rem] px-4 py-5 sm:rounded-[2rem] sm:px-8 sm:py-9 lg:px-7 lg:py-6">
+          <div
+            id="contact-form"
+            className="surface-panel-strong scroll-mt-28 rounded-[1.5rem] px-4 py-5 sm:rounded-[2rem] sm:px-8 sm:py-9 lg:px-7 lg:py-6"
+          >
             <div className="mb-5 space-y-2.5 lg:mb-5 lg:space-y-2.5">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary sm:text-sm sm:tracking-[0.24em]">
+              <p className="text-sm font-semibold text-primary">
                 Start a conversation
               </p>
               <h3 className="text-[1.75rem] font-semibold tracking-tight text-foreground sm:text-4xl lg:text-[2.8rem]">
