@@ -164,8 +164,8 @@ const SEOHead: React.FC<SEOHeadProps> = ({
         {
           "@type": "SiteNavigationElement",
           "position": 11,
-          "name": "Power Automate Desktop",
-          "url": "https://www.polped.com/#powerautomatedesktop"
+          "name": "Copilot Studio",
+          "url": "https://www.polped.com/#copilotstudio"
         },
         {
           "@type": "SiteNavigationElement",

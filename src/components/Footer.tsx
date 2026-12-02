@@ -169,10 +169,10 @@ const Footer = () => {
               </li>
               <li>
                 <button
-                  onClick={() => scrollToSection('/#powerautomatedesktop')}
+                  onClick={() => scrollToSection('/#copilotstudio')}
                   className="w-full text-left text-sm leading-5 text-muted-foreground transition-colors hover:text-foreground sm:text-base sm:leading-6"
                 >
-                  Power Automate Desktop
+                  Copilot Studio
                 </button>
               </li>
               <li>
@@ -198,7 +198,7 @@ const Footer = () => {
               <li>D365 &amp; Power Platform</li>
               <li>Turnkey IT Projects</li>
               <li>Workflow Automation</li>
-              <li>Power Automate Desktop</li>
+              <li>Copilot Studio</li>
               <li>Dynamics 365 Field Service</li>
               <li>Dynamics 365 Sales</li>
               <li>Dynamics 365 Business Central</li>
