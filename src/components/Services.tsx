@@ -29,7 +29,7 @@ const Services = () => {
       title: "Intelligent Automation",
       subtitle: "Reduce manual work. Increase speed. Scale safely.",
       description:
-        "End-to-end automation of critical business processes — designed for reliability, governance, and scale.",
+        "End-to-end automation of critical business processes with Power Automate and Copilot Studio — designed for reliability, governance, and scale.",
       benefits: [
         "Less manual effort & rework",
         "Faster processing cycles",
@@ -46,8 +46,6 @@ const Services = () => {
       href: "/automate",
       linkLabel: "Workflow automation details",
       anchorId: "copilotstudio",
-      secondaryHref: "/#copilotstudio",
-      secondaryLinkLabel: "Copilot Studio",
       spotlightTitle: "Copilot Studio",
       spotlightLines: [
         "AI agents that answer, triage and act on requests across Teams, web and Dynamics 365.",
