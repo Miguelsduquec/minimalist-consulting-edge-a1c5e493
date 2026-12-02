@@ -63,7 +63,7 @@ const About = () => {
             <div className="relative w-full max-w-[220px] sm:max-w-[260px] lg:max-w-[240px] flex-shrink-0">
               <div className="w-full aspect-[4/5] overflow-hidden rounded-2xl border border-border/70 shadow-[0_34px_90px_-50px_rgba(15,23,42,0.35)]">
                 <img
-                  src="/images/miguel-duque-portrait.png"
+                  src="/images/miguel-duque-portrait.jpg"
                   alt="Portrait of Miguel Duque"
                   loading="lazy"
                   decoding="async"
