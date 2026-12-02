@@ -2,103 +2,48 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowRight, Zap, Settings, Building2 } from "lucide-react";
+import { ArrowRight, Bot, Settings, Building2 } from "lucide-react";
 import { scrollToContactSection } from "@/utils/contact";
 
 type Service = {
   icon: React.ElementType;
   title: string;
-  subtitle: string;
   description: string;
-  benefits: string[];
-  deliverables: string[];
-  cta: string;
-  href?: string;
-  linkLabel?: string;
+  includes: string[];
+  href: string;
+  linkLabel: string;
   anchorId?: string;
-  secondaryHref?: string;
-  secondaryLinkLabel?: string;
-  spotlightTitle?: string;
-  spotlightLines?: string[];
 };
 
 const Services = () => {
   const services: Service[] = [
     {
-      icon: Zap,
-      title: "Intelligent Automation",
-      subtitle: "Reduce manual work. Increase speed. Scale safely.",
+      icon: Building2,
+      title: "Dynamics 365",
       description:
-        "End-to-end automation of critical business processes with Power Automate and Copilot Studio — designed for reliability, governance, and scale.",
-      benefits: [
-        "Less manual effort & rework",
-        "Faster processing cycles",
-        "Lower operational risk",
-        "Scalable automation patterns",
-      ],
-      deliverables: [
-        "Process assessment & automation roadmap",
-        "Power Automate (cloud flows)",
-        "Copilot Studio agents for repetitive requests",
-        "Monitoring, error handling & governance",
-      ],
-      cta: "Contact us",
+        "Implementation, extension and support of Dynamics 365 Sales, Customer Service and Field Service, so your teams work from one reliable system.",
+      includes: ["Sales & pipeline", "Field Service", "Customisation & plugins", "Support & evolution"],
+      href: "/crm",
+      linkLabel: "Dynamics 365 solutions",
+    },
+    {
+      icon: Bot,
+      title: "Copilot Studio & Automation",
+      description:
+        "AI agents and Power Automate flows that take repetitive requests and manual steps off your team, connected to your Dataverse data.",
+      includes: ["Copilot Studio agents", "Power Automate", "Monitoring & governance"],
       href: "/automate",
-      linkLabel: "Workflow automation details",
+      linkLabel: "Automation details",
       anchorId: "copilotstudio",
-      spotlightTitle: "Copilot Studio",
-      spotlightLines: [
-        "AI agents that answer, triage and act on requests across Teams, web and Dynamics 365.",
-        "Connected to your Dataverse data and Power Automate flows, with governance built in.",
-      ],
     },
     {
       icon: Settings,
-      title: "Microsoft Power Platform",
-      subtitle: "Low-code solutions built to last.",
+      title: "Power Platform",
       description:
-        "Power Platform implementations focused on adoption, security, and long-term maintainability — not quick hacks.",
-      benefits: [
-        "Faster delivery with less technical debt",
-        "Secure & governed environments",
-        "Higher user adoption",
-        "Microsoft standards first",
-      ],
-      deliverables: [
-        "Power Apps (model-driven & canvas)",
-        "Dataverse data modeling & security",
-        "Custom connectors & workflows",
-        "Microsoft 365 & Azure integrations",
-      ],
-      cta: "Contact us",
+        "Model-driven and canvas Power Apps on Dataverse, built with security and long-term maintenance in mind.",
+      includes: ["Power Apps", "Dataverse & security", "Microsoft 365 & Azure integrations"],
       href: "/powerapps",
-      linkLabel: "Custom Power Apps details",
-      secondaryHref: "/turnkey-pp",
-      secondaryLinkLabel: "Turnkey IT Projects",
-    },
-    {
-      icon: Building2,
-      title: "Dynamics 365",
-      subtitle: "Make sales and operations predictable.",
-      description:
-        "Implementation and optimization of Dynamics 365 for Sales and Field Service — focused on visibility, execution, and adoption.",
-      benefits: [
-        "Clear pipeline & better forecasting",
-        "Improved service execution",
-        "Higher CRM adoption",
-        "Single source of truth",
-      ],
-      deliverables: [
-        "Sales: leads, opportunities, forecasting",
-        "Field Service: work orders & scheduling",
-        "Automation of key business workflows",
-        "Governance & rollout strategy",
-      ],
-      cta: "Contact us",
-      href: "/crm",
-      linkLabel: "Dynamics CRM solutions",
-      secondaryHref: "/integration-d365",
-      secondaryLinkLabel: "D365 & Power Platform",
+      linkLabel: "Power Apps details",
     },
   ];
 
@@ -133,98 +78,39 @@ const Services = () => {
               >
                 {/* Equal height + CTA pinned to bottom */}
                 <div className="h-full flex flex-col">
-                  <CardHeader className="p-5 sm:p-6 pb-0">
-                    <div className="flex items-start gap-3">
+                  <CardHeader className="p-5 pb-0 sm:p-6 sm:pb-0">
+                    <div className="mb-4 flex items-center gap-3">
                       <div className="flex-shrink-0 rounded-xl bg-primary/10 p-3 ring-1 ring-primary/10">
                         <Icon className="h-6 w-6 text-primary" />
                       </div>
-                      <div className="min-w-0">
-                        <CardTitle className="break-words text-lg font-bold text-foreground sm:text-xl">
-                          {service.title}
-                        </CardTitle>
-
-                        {/* More spacing here */}
-                        <p className="text-xs sm:text-sm text-muted-foreground mt-2 mb-4 leading-relaxed">
-                          {service.subtitle}
-                        </p>
-                      </div>
+                      <CardTitle className="break-words text-lg font-bold text-foreground sm:text-xl">
+                        {service.title}
+                      </CardTitle>
                     </div>
-
-                    {/* More separation from subtitle */}
-                    <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                    <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
                       {service.description}
                     </p>
                   </CardHeader>
 
-                  <CardContent className="p-5 sm:p-6 pt-5 flex-1 flex flex-col">
-                    <div className="space-y-5">
-                      {service.href && service.linkLabel ? (
-                        <Link
-                          to={service.href}
-                          className="inline-flex items-center gap-2 text-sm font-medium text-primary transition-colors hover:text-primary/80"
+                  <CardContent className="flex flex-1 flex-col p-5 pt-5 sm:p-6 sm:pt-5">
+                    <ul className="flex flex-wrap gap-2" aria-label={`${service.title} includes`}>
+                      {service.includes.map((item) => (
+                        <li
+                          key={item}
+                          className="rounded-full border border-border/80 bg-background/70 px-3 py-1 text-xs text-foreground/80 sm:text-sm"
                         >
-                          {service.linkLabel}
-                          <ArrowRight className="h-4 w-4" />
-                        </Link>
-                      ) : null}
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
 
-                      {service.secondaryHref && service.secondaryLinkLabel ? (
-                        <Link
-                          to={service.secondaryHref}
-                          className="inline-flex items-center gap-2 text-sm font-medium text-primary/80 transition-colors hover:text-primary"
-                        >
-                          {service.secondaryLinkLabel}
-                          <ArrowRight className="h-4 w-4" />
-                        </Link>
-                      ) : null}
-
-                      <div>
-                        <h4 className="text-xs sm:text-sm font-semibold text-foreground mb-2">
-                          Benefits
-                        </h4>
-                        <ul className="space-y-2">
-                          {service.benefits.map((b) => (
-                            <li
-                              key={b}
-                              className="flex items-start gap-2 text-xs sm:text-sm text-muted-foreground"
-                            >
-                              <span className="mt-2 w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" />
-                              <span>{b}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      <div>
-                        <h4 className="text-xs sm:text-sm font-semibold text-foreground mb-2">
-                          What you get
-                        </h4>
-                        <ul className="space-y-2">
-                          {service.deliverables.map((d) => (
-                            <li
-                              key={d}
-                              className="flex items-start gap-2 text-xs sm:text-sm text-muted-foreground"
-                            >
-                              <span className="mt-2 w-1.5 h-1.5 rounded-full bg-primary/60 flex-shrink-0" />
-                              <span>{d}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      {service.spotlightTitle && service.spotlightLines ? (
-                        <div className="rounded-2xl border border-primary/15 bg-primary/5 p-4">
-                          <h4 className="mb-2 text-sm font-semibold text-foreground">
-                            {service.spotlightTitle}
-                          </h4>
-                          <div className="space-y-2 text-xs leading-6 text-muted-foreground sm:text-sm">
-                            {service.spotlightLines.map((line) => (
-                              <p key={line}>{line}</p>
-                            ))}
-                          </div>
-                        </div>
-                      ) : null}
-                    </div>
+                    <Link
+                      to={service.href}
+                      className="mb-6 mt-5 inline-flex w-fit items-center gap-2 text-sm font-medium text-primary transition-colors hover:text-primary/80"
+                    >
+                      {service.linkLabel}
+                      <ArrowRight className="h-4 w-4" />
+                    </Link>
 
                     {/* CTA pinned consistently at bottom (horizontal alignment across cards) */}
                     <div className="mt-auto pt-6 border-t border-border">
@@ -233,7 +119,7 @@ const Services = () => {
                         className="h-auto w-full justify-between border-border/80 bg-background/80 px-4 py-3 text-left text-xs leading-6 hover:bg-background sm:text-sm md:text-base"
                         onClick={() => scrollToContactSection()}
                       >
-                        {service.cta}
+                        Contact us
                         <ArrowRight className="ml-2 h-4 w-4" />
                       </Button>
                     </div>

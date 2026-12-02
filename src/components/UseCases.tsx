@@ -1,5 +1,5 @@
 import React from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Shield, Zap, Factory } from 'lucide-react';
 import { scrollToContactSection } from '@/utils/contact';
@@ -8,83 +8,37 @@ const UseCases = () => {
   const caseStudies = [
     {
       icon: Shield,
-      industry: "Insurance Industry",
+      industry: "Insurance",
       title: "Intelligent Automation",
-      context: "Large organization in the insurance sector with high-volume, compliance-driven back-office operations.",
-      challenge: [
-        "Repetitive administrative work",
-        "Heavy email inbox management",
-        "High error rates",
-        "Limited scalability during peak periods"
-      ],
-      solution: [
-        "Power Automate for orchestration",
-        "Power Automate Desktop where manual data entry was required",
-        "Centralized monitoring and error handling",
-        "Full process ownership, not isolated task automation"
-      ],
-      results: [
-        "Significant reduction in processing time",
-        "Manual work reduced by 50%",
-        "Improved scalability without increasing headcount",
-        "Categorize claims and documents automatically",
-        "Reduced time to resolve claims by 50%"
-      ],
-      impact: "Automation became a core operational capability, not just a cost-saving initiative.",
-      cta: "Talk to Polped"
+      challenge:
+        "High-volume, compliance-driven back-office work done by hand, with heavy email traffic, frequent errors and no room to scale at peak times.",
+      solution:
+        "End-to-end processes orchestrated in Power Automate, desktop automation where data still had to be keyed in, and central monitoring and error handling.",
+      results: ["50% less manual work", "50% faster claim resolution", "Claims and documents sorted automatically"],
+      cta: "Talk to Polped",
     },
     {
       icon: Zap,
       industry: "Energy & Utilities",
       title: "Dynamics 365 Field Service",
-      context: "Enterprise organization managing complex field service operations across multiple teams and assets.",
-      challenge: [
-        "Manual work order handling",
-        "Limited visibility into field operations",
-        "Inefficient scheduling",
-        "Fragmented system landscape"
-      ],
-      solution: [
-        "Centralized work order management",
-        "Automated scheduling and dispatch",
-        "Asset and inventory tracking",
-        "Integration with internal enterprise systems"
-      ],
-      results: [
-        "Improved operational efficiency",
-        "Better utilization of technicians and assets",
-        "Reduced operational overhead",
-        "Increased service quality and reliability"
-      ],
-      impact: "Field operations shifted from reactive to proactive, data-driven execution.",
-      cta: "Discuss your field operation"
+      challenge:
+        "Work orders handled manually across several teams, little visibility into field operations and a fragmented system landscape.",
+      solution:
+        "Dynamics 365 Field Service centralising work orders, automating scheduling and dispatch, tracking assets and inventory, and integrated with internal systems.",
+      results: ["Better use of technicians and assets", "Lower operational overhead", "More reliable service"],
+      cta: "Discuss your field operation",
     },
     {
       icon: Factory,
       industry: "Industrial / Manufacturing",
       title: "Dynamics 365 Sales",
-      context: "Industrial organization with complex B2B sales cycles and long decision-making processes.",
-      challenge: [
-        "Poor pipeline visibility",
-        "Inconsistent sales processes",
-        "Low CRM adoption",
-        "Limited forecasting accuracy"
-      ],
-      solution: [
-        "Structure and standardize the sales pipeline",
-        "Automate lead and opportunity management",
-        "Integrate CRM with existing systems",
-        "Enable real-time sales visibility"
-      ],
-      results: [
-        "Improved forecasting accuracy",
-        "Higher pipeline transparency",
-        "Increased CRM adoption",
-        "Faster sales execution"
-      ],
-      impact: "Sales operations became measurable, predictable, and scalable.",
-      cta: "Discuss your sales operation"
-    }
+      challenge:
+        "Long B2B sales cycles with poor pipeline visibility, inconsistent processes, low CRM adoption and unreliable forecasts.",
+      solution:
+        "Dynamics 365 Sales with a standardised pipeline, automated lead and opportunity management, and integration with existing systems.",
+      results: ["More accurate forecasting", "Higher CRM adoption", "Faster sales execution"],
+      cta: "Discuss your sales operation",
+    },
   ];
 
   return (
@@ -99,83 +53,54 @@ const UseCases = () => {
           </p>
         </div>
 
-        <div className="space-y-6 sm:space-y-8">
-          {caseStudies.map((study, index) => (
-            <Card key={index} className="surface-panel overflow-hidden">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
-                <div className="flex flex-col justify-center bg-secondary/55 p-4 sm:p-6 lg:col-span-3 lg:p-8">
-                  <div className="flex items-center gap-3 mb-3 sm:mb-4">
-                    <div className="rounded-lg bg-primary/10 p-2.5 ring-1 ring-primary/10 sm:p-3">
-                      <study.icon className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
-                    </div>
+        <div className="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-3">
+          {caseStudies.map((study) => (
+            <Card key={study.title} className="surface-panel flex h-full flex-col overflow-hidden">
+              <div className="flex items-center gap-3 border-b border-border/70 bg-secondary/55 p-5 sm:p-6">
+                <div className="flex-shrink-0 rounded-lg bg-primary/10 p-2.5 ring-1 ring-primary/10">
+                  <study.icon className="h-5 w-5 text-primary" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs font-medium text-accent sm:text-sm">{study.industry}</p>
+                  <h3 className="break-words text-lg font-bold text-foreground sm:text-xl">{study.title}</h3>
+                </div>
+              </div>
+
+              <div className="flex flex-1 flex-col p-5 sm:p-6">
+                <dl className="space-y-4 text-sm leading-6">
+                  <div>
+                    <dt className="mb-1 font-semibold text-foreground">Challenge</dt>
+                    <dd className="text-muted-foreground">{study.challenge}</dd>
                   </div>
-                  <p className="text-xs sm:text-sm text-accent font-medium mb-1">{study.industry}</p>
-                  <h3 className="mb-2 break-words text-lg font-bold text-foreground sm:mb-3 sm:text-xl lg:text-2xl">{study.title}</h3>
-                  <p className="text-xs leading-6 text-muted-foreground sm:text-sm">{study.context}</p>
+                  <div>
+                    <dt className="mb-1 font-semibold text-foreground">What we did</dt>
+                    <dd className="text-muted-foreground">{study.solution}</dd>
+                  </div>
+                </dl>
+
+                <div className="mt-5 rounded-xl border border-accent/20 bg-accent/5 p-4">
+                  <p className="mb-2 text-sm font-semibold text-foreground">Results</p>
+                  <ul className="flex flex-wrap gap-2">
+                    {study.results.map((result) => (
+                      <li
+                        key={result}
+                        className="rounded-full bg-background px-3 py-1 text-xs font-medium text-foreground/85 ring-1 ring-border/70 sm:text-sm"
+                      >
+                        {result}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
-                {/* Content Section */}
-                <div className="min-w-0 p-4 sm:p-6 lg:col-span-9 lg:p-8">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-4 sm:mb-6">
-                    <div>
-                      <h4 className="text-xs sm:text-sm font-semibold text-foreground mb-2 sm:mb-3 flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-destructive flex-shrink-0" />
-                        Business Challenge
-                      </h4>
-                      <ul className="space-y-1.5 sm:space-y-2">
-                        {study.challenge.map((item, idx) => (
-                          <li key={idx} className="text-xs sm:text-sm text-muted-foreground flex items-start gap-2">
-                            <span className="text-muted-foreground/50 flex-shrink-0">•</span>
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div>
-                      <h4 className="text-xs sm:text-sm font-semibold text-foreground mb-2 sm:mb-3 flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-primary flex-shrink-0" />
-                        Solution
-                      </h4>
-                      <ul className="space-y-1.5 sm:space-y-2">
-                        {study.solution.map((item, idx) => (
-                          <li key={idx} className="text-xs sm:text-sm text-muted-foreground flex items-start gap-2">
-                            <span className="text-muted-foreground/50 flex-shrink-0">•</span>
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div>
-                      <h4 className="text-xs sm:text-sm font-semibold text-foreground mb-2 sm:mb-3 flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-accent flex-shrink-0" />
-                        Results
-                      </h4>
-                      <ul className="space-y-1.5 sm:space-y-2">
-                        {study.results.map((item, idx) => (
-                          <li key={idx} className="text-xs sm:text-sm text-muted-foreground flex items-start gap-2">
-                            <span className="text-muted-foreground/50 flex-shrink-0">•</span>
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-col items-start justify-between gap-3 border-t border-border pt-3 sm:flex-row sm:items-center sm:gap-4 sm:pt-4">
-                    <div className="flex min-w-0 flex-col gap-1 sm:flex-row sm:items-center sm:gap-2">
-                      <span className="text-xs sm:text-sm font-medium text-accent">Strategic Impact:</span>
-                      <span className="text-xs sm:text-sm text-muted-foreground">{study.impact}</span>
-                    </div>
-                    <Button 
-                      className="h-auto w-full shrink-0 bg-primary px-3 py-2 text-[11px] leading-tight text-primary-foreground hover:bg-primary/90 sm:w-auto sm:px-4 sm:py-2.5 sm:text-xs md:text-sm"
-                      onClick={() => scrollToContactSection()}
-                    >
-                      <span className="whitespace-normal sm:whitespace-nowrap">{study.cta}</span>
-                      <ArrowRight className="ml-2 h-3 w-3 sm:h-4 sm:w-4 flex-shrink-0" />
-                    </Button>
-                  </div>
+                <div className="mt-auto pt-6">
+                  <Button
+                    className="h-auto w-full justify-between px-4 py-3 text-sm"
+                    variant="outline"
+                    onClick={() => scrollToContactSection()}
+                  >
+                    <span className="whitespace-normal text-left">{study.cta}</span>
+                    <ArrowRight className="ml-2 h-4 w-4 flex-shrink-0" />
+                  </Button>
                 </div>
               </div>
             </Card>
