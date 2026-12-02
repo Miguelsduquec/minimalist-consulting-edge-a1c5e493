@@ -36,8 +36,8 @@ const Hero = () => {
       <div className="relative z-10 mx-auto w-full max-w-[26rem] px-1 text-center min-[390px]:max-w-[27rem] min-[430px]:max-w-[29rem] sm:max-w-5xl sm:px-4">
         <PartnerAvailabilityBadge />
 
-        <h1 className="mx-auto mb-5 max-w-[16ch] px-1 text-[clamp(2.1rem,8.4vw,4.25rem)] font-bold leading-[1.02] tracking-tight text-foreground sm:mb-7 sm:px-2 lg:text-[4.5rem]">
-          Dynamics 365 and Copilot Studio, built by the person you talk to.
+        <h1 className="mx-auto mb-5 max-w-[14ch] px-1 text-[clamp(2.3rem,9vw,4.5rem)] font-bold leading-[1.02] tracking-tight text-foreground sm:mb-7 sm:px-2 lg:text-[4.5rem]">
+          Dynamics 365 and Copilot Studio, done right.
         </h1>
 
         <p className="mx-auto mb-8 max-w-[34rem] px-2 sm:max-w-[42rem] text-[clamp(1.02rem,3.9vw,1.25rem)] leading-relaxed text-muted-foreground sm:mb-10">
