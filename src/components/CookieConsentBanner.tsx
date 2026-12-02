@@ -52,21 +52,21 @@ const CookieConsentBanner = () => {
               <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
                 <Button
                   onClick={acceptAll}
-                  className="h-auto min-h-[2.65rem] rounded-2xl border border-black/10 bg-[#e8f0fd] px-3 py-2.5 text-center text-[11px] font-semibold text-foreground shadow-none hover:bg-[#dce9fd] sm:min-h-[2.85rem] sm:px-5 sm:text-sm"
+                  className="h-auto min-h-[2.65rem] rounded-2xl border border-black/10 bg-[#e8f0fd] px-3 py-2.5 whitespace-normal text-center text-[11px] leading-tight font-semibold text-foreground shadow-none hover:bg-[#dce9fd] sm:min-h-[2.85rem] sm:px-5 sm:text-sm"
                 >
                   Accept all
                 </Button>
                 <Button
                   variant="ghost"
                   onClick={rejectNonEssential}
-                  className="h-auto min-h-[2.65rem] rounded-2xl px-2 py-2.5 text-center text-[11px] font-semibold text-foreground hover:bg-[#dce9fd]/70 sm:min-h-[2.85rem] sm:px-4 sm:text-sm"
+                  className="h-auto min-h-[2.65rem] rounded-2xl px-2 py-2.5 whitespace-normal text-center text-[11px] leading-tight font-semibold text-foreground hover:bg-[#dce9fd]/70 sm:min-h-[2.85rem] sm:px-4 sm:text-sm"
                 >
                   Reject non-essential
                 </Button>
                 <Button
                   variant="ghost"
                   onClick={openPreferences}
-                  className="h-auto min-h-[2.65rem] rounded-2xl px-2 py-2.5 text-center text-[11px] font-semibold text-foreground hover:bg-[#dce9fd]/70 sm:min-h-[2.85rem] sm:px-4 sm:text-sm"
+                  className="h-auto min-h-[2.65rem] rounded-2xl px-2 py-2.5 whitespace-normal text-center text-[11px] leading-tight font-semibold text-foreground hover:bg-[#dce9fd]/70 sm:min-h-[2.85rem] sm:px-4 sm:text-sm"
                 >
                   Manage preferences
                 </Button>

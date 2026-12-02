@@ -4,6 +4,7 @@ import { ArrowRight, Calendar } from 'lucide-react';
 import { scrollToContactSection } from '@/utils/contact';
 import PartnerAvailabilityBadge from '@/components/PartnerAvailabilityBadge';
 import { scrollToSelectorWithOffset } from '@/utils/scroll';
+import LogoCarousel from '@/components/LogoCarousel';
 
 // Client logos (files in /public/images/clients). `size` sets the rendered height per logo.
 const clients: { name: string; logo: string; size: string }[] = [
@@ -41,8 +42,8 @@ const Hero = () => {
         </h1>
 
         <p className="mx-auto mb-8 max-w-[34rem] px-2 sm:max-w-[42rem] text-[clamp(1.02rem,3.9vw,1.25rem)] leading-relaxed text-muted-foreground sm:mb-10">
-          Polped implements, extends and supports Microsoft Dynamics 365 and Copilot Studio. No hand-off
-          between whoever sells the project and whoever delivers it.
+          Polped implements, extends and supports Microsoft Dynamics 365 and Copilot Studio. Miguel Duque
+          leads every engagement personally, from the first call to go-live.
         </p>
 
         <div className="mx-auto flex w-full max-w-[21rem] flex-col items-stretch justify-center gap-3 px-1 min-[390px]:max-w-[22rem] min-[430px]:max-w-[24rem] sm:max-w-none sm:flex-row sm:items-center sm:gap-4 sm:px-2">
@@ -69,33 +70,16 @@ const Hero = () => {
           <p className="mb-4 text-xs text-muted-foreground min-[390px]:text-sm sm:mb-6">
             Trusted by enterprise environments across multiple industries
           </p>
-          {/* Mobile: single-line auto-scrolling carousel */}
-          <div
-            className="relative -mx-3 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] sm:hidden"
-            aria-label="Companies I have worked with"
-            role="region"
-          >
-            <ul className="flex w-max animate-marquee items-center motion-reduce:animate-none">
-              {[...clients, ...clients].map((client, i) => (
-                <li
-                  key={`${client.name}-${i}`}
-                  aria-hidden={i >= clients.length}
-                  className="flex h-12 flex-shrink-0 items-center justify-center px-6"
-                >
-                  <img
-                    src={client.logo}
-                    alt={i >= clients.length ? '' : client.name}
-                    decoding="async"
-                    className={`${client.size} w-auto max-w-[9rem] object-contain`}
-                  />
-                </li>
-              ))}
-            </ul>
-          </div>
+          {/* Mobile: single-line carousel that loops and can be swiped */}
+          <LogoCarousel
+            logos={clients}
+            speed={110}
+            className="-mx-3 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] sm:hidden"
+          />
 
           {/* Tablet & desktop: static row */}
           <ul
-            aria-label="Companies I have worked with"
+            aria-label="Companies we have worked with"
             className="hidden flex-wrap items-center justify-center gap-x-12 gap-y-5 sm:flex md:gap-x-16"
           >
             {clients.map((client) => (
