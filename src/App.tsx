@@ -13,6 +13,7 @@ import LanguageRedirect from "./i18n/LanguageRedirect";
 import { PT_PREFIX } from "./i18n";
 const AboutD365 = lazy(() => import("./pages/AboutD365"));
 const Automate = lazy(() => import("./pages/Automate"));
+const CopilotStudio = lazy(() => import("./pages/CopilotStudio"));
 const Blog = lazy(() => import("./pages/Blog"));
 const BlogArticle = lazy(() => import("./pages/BlogArticle"));
 const ContactD365 = lazy(() => import("./pages/ContactD365"));
@@ -41,6 +42,7 @@ const localizedRoutes: { path: string; element: React.ReactNode; ptElement?: Rea
   { path: '/about', element: <Navigate to="/#about" replace />, ptElement: <Navigate to="/pt#about" replace /> },
   { path: '/about-d365', element: withSuspense(<AboutD365 />) },
   { path: '/automate', element: withSuspense(<Automate />) },
+  { path: '/copilot-studio', element: withSuspense(<CopilotStudio />) },
   { path: '/contact-d365', element: withSuspense(<ContactD365 />) },
   { path: '/crm', element: withSuspense(<Crm />) },
   { path: '/integration-d365', element: withSuspense(<IntegrationD365 />) },

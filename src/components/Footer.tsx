@@ -78,7 +78,7 @@ const Footer = () => {
 
   const serviceLinks = [
     { label: 'Dynamics 365', href: '/crm' },
-    { label: 'Copilot Studio', href: '#copilotstudio' },
+    { label: 'Copilot Studio', href: '/copilot-studio' },
     { label: 'Power Apps', href: '/powerapps' },
     { label: t.automation, href: '/automate' },
     { label: t.support, href: '/support' },

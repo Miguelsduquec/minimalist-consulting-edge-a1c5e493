@@ -23,6 +23,7 @@ import {
 import { Textarea } from '@/components/ui/textarea';
 import { toast } from '@/hooks/use-toast';
 import { pushDataLayerEvent } from '@/utils/analytics';
+import { trackAdsConversion } from '@/utils/googleAds';
 import { CONTACT_HASH } from '@/utils/contact';
 import { useCopy, useLang } from '@/i18n';
 
@@ -262,6 +263,7 @@ const CTA = () => {
         solution: normalizedFormData.solution,
         submission_reference: submissionReference,
       });
+      trackAdsConversion('lead', { transactionId: submissionReference });
 
       toast({
         title: t.sentToastTitle,

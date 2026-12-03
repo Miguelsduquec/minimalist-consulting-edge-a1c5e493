@@ -20,7 +20,7 @@ type ServiceCopy = Omit<Service, 'icon' | 'href' | 'anchorId'>;
 
 const serviceMeta = [
   { icon: Building2, href: '/crm' },
-  { icon: Bot, href: '/automate', anchorId: 'copilotstudio' },
+  { icon: Bot, href: '/copilot-studio', anchorId: 'copilotstudio' },
   { icon: Settings, href: '/powerapps' },
 ];
 
@@ -43,7 +43,7 @@ const copy: Record<'en' | 'pt', { heading: string; intro: string; cta: string; s
         description:
           'AI agents and Power Automate flows that take repetitive requests and manual steps off your team, connected to your Dataverse data.',
         includes: ['Copilot Studio agents', 'Power Automate', 'Monitoring & governance'],
-        linkLabel: 'Automation details',
+        linkLabel: 'Copilot Studio details',
       },
       {
         title: 'Power Platform',
@@ -72,7 +72,7 @@ const copy: Record<'en' | 'pt', { heading: string; intro: string; cta: string; s
         description:
           'Agentes de IA e fluxos Power Automate que tiram à sua equipa pedidos repetitivos e passos manuais, ligados aos seus dados no Dataverse.',
         includes: ['Agentes Copilot Studio', 'Power Automate', 'Monitorização e governação'],
-        linkLabel: 'Saber mais sobre automação',
+        linkLabel: 'Saber mais sobre Copilot Studio',
       },
       {
         title: 'Power Platform',
