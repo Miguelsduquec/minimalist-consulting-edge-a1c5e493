@@ -7,7 +7,7 @@
     "dev": "vite",
     "blog:sync": "python3 scripts/sync_blog_calendar.py && node scripts/generate_blog_sitemap.mjs",
     "blog:sitemap": "node scripts/generate_blog_sitemap.mjs",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender-meta.mjs",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview"
