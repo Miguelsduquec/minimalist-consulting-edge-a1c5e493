@@ -11,7 +11,6 @@ import CookieConsentRouteTracker from "./components/CookieConsentRouteTracker";
 import { CookieConsentProvider } from "./components/CookieConsentProvider";
 import LanguageRedirect from "./i18n/LanguageRedirect";
 import { PT_PREFIX } from "./i18n";
-const About = lazy(() => import("./pages/About"));
 const AboutD365 = lazy(() => import("./pages/AboutD365"));
 const Automate = lazy(() => import("./pages/Automate"));
 const Blog = lazy(() => import("./pages/Blog"));
@@ -22,7 +21,6 @@ const EditorialCalendar = lazy(() => import("./pages/EditorialCalendar"));
 const IntegrationD365 = lazy(() => import("./pages/IntegrationD365"));
 const Migration = lazy(() => import("./pages/Migration"));
 const PowerApps = lazy(() => import("./pages/PowerApps"));
-const Services = lazy(() => import("./pages/Services"));
 const Contact = lazy(() => import("./pages/Contact"));
 const Privacy = lazy(() => import("./pages/Privacy"));
 const SupportD365 = lazy(() => import("./pages/SupportD365"));
@@ -39,8 +37,8 @@ const withSuspense = (node: React.ReactNode) => (
 // Pages available in English (/path) and Portuguese (/pt/path).
 const localizedRoutes: { path: string; element: React.ReactNode; ptElement?: React.ReactNode }[] = [
   { path: '/', element: <Index /> },
-  // Legacy pages: the Portuguese version sends visitors to the matching homepage section.
-  { path: '/about', element: withSuspense(<About />), ptElement: <Navigate to="/pt#about" replace /> },
+  // Legacy pages: send visitors to the matching homepage section.
+  { path: '/about', element: <Navigate to="/#about" replace />, ptElement: <Navigate to="/pt#about" replace /> },
   { path: '/about-d365', element: withSuspense(<AboutD365 />) },
   { path: '/automate', element: withSuspense(<Automate />) },
   { path: '/contact-d365', element: withSuspense(<ContactD365 />) },
@@ -48,7 +46,7 @@ const localizedRoutes: { path: string; element: React.ReactNode; ptElement?: Rea
   { path: '/integration-d365', element: withSuspense(<IntegrationD365 />) },
   { path: '/migration', element: withSuspense(<Migration />) },
   { path: '/powerapps', element: withSuspense(<PowerApps />) },
-  { path: '/services', element: withSuspense(<Services />), ptElement: <Navigate to="/pt#services" replace /> },
+  { path: '/services', element: <Navigate to="/#services" replace />, ptElement: <Navigate to="/pt#services" replace /> },
   { path: '/support', element: withSuspense(<SupportD365 />) },
   { path: '/contact', element: withSuspense(<Contact />) },
   { path: '/privacy', element: withSuspense(<Privacy />) },

@@ -39,8 +39,6 @@ const baseRoutes = [
     { ...route, loc: enUrl(route.path), alternates: alternateLinks(route.path) },
     { ...route, loc: ptUrl(route.path), alternates: alternateLinks(route.path) },
   ]),
-  { loc: `${siteUrl}/about`, changefreq: 'monthly', priority: '0.8' },
-  { loc: `${siteUrl}/services`, changefreq: 'monthly', priority: '0.9' },
   { loc: `${siteUrl}/blog`, changefreq: 'weekly', priority: '0.9' },
 ];
 

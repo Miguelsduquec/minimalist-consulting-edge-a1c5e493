@@ -11,7 +11,7 @@ const copy = {
   en: {
     title: 'Make Microsoft work for your business.',
     subtitle:
-      'Polped implements, extends and supports Microsoft Dynamics 365 and Copilot Studio. Miguel Duque leads every engagement personally, from the first call to go-live.',
+      'Polped implements, extends and supports Microsoft Dynamics 365 and Copilot Studio, from the first call to go-live, with one senior consultant accountable for the result.',
     contact: 'Contact Polped',
     explore: 'Explore Services',
     trusted: 'Trusted by enterprise environments across multiple industries',
@@ -19,7 +19,7 @@ const copy = {
   pt: {
     title: 'A Microsoft a trabalhar pelo seu negócio.',
     subtitle:
-      'A Polped implementa, desenvolve e dá suporte a Microsoft Dynamics 365 e Copilot Studio. O Miguel Duque lidera pessoalmente cada projeto, da primeira chamada ao go-live.',
+      'A Polped implementa, desenvolve e dá suporte a Microsoft Dynamics 365 e Copilot Studio, da primeira chamada ao go-live, com um consultor sénior responsável pelo resultado.',
     contact: 'Contactar a Polped',
     explore: 'Ver serviços',
     trusted: 'A confiança de grandes empresas em vários setores',
